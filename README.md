@@ -12,6 +12,12 @@ The ratio is zero at $\beta=1$, $(1-\beta)/2$ when $\alpha\le\beta<1$, and $(1-\
 
 If the capacity vector is prescribed in advance, finitely many linear programs give the exact ratio for $\beta<1$. At $\beta=1$ the ratio is zero for every such vector. [Prescribed capacities](proofs/k-bp-fixed-labels.md#2-fixed-capacities-and-a-finite-linear-program) · [Boundary cases](proofs/k-bp-fixed-labels.md#9-the-curvature-boundary)
 
+## Prescribed capacity proportions
+
+If two labels each have capacity $k$, the proof gives a lower bound valid for every $k$ and every tie rule. A family of instances approaches that bound within $O(1/k)$. At actual curvatures $(0.9,0.2)$, the sharp limiting guarantee is **33.30%** of the optimum with equal capacities and **31.07%** when capacities can vary freely.
+
+For every fixed label count, the worst-case ratio has a continuous limit as capacities grow in prescribed positive proportions. The proof characterizes which proportions attain the unrestricted guarantee for three or more labels. For two labels in the regime where near-worst cases earn a positive share after one label fills, the exact limit at a general fixed unequal proportion remains open. [Capacity theorems and proofs](proofs/k-bp-capacity-proportions.md) · [Reproduce the examples](code/k-bp-capacity-proportions/README.md)
+
 ## Companion notes
 
 | Result | Proof |
