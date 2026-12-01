@@ -22,4 +22,4 @@ If the capacity vector is prescribed in advance, finitely many linear programs g
 
 The proofs establish the guarantees and matching constructions. The programs evaluate the scalar equation and check examples, asymptotics, and linear programs. [Fixed-label reproduction](code/k-bp-fixed-labels/README.md) · [Two-label reproduction](code/k-bp-two-label-exact/README.md)
 
-These research notes expand a topic from the [mathematics notes collection](https://github.com/puzi12138/math-notes-e-and-grid-snakes). References and attribution appear in the proofs.
+References and attribution appear in the proofs. More topics and results are listed in the [mathematics research catalog](https://github.com/puzi12138/math-research).

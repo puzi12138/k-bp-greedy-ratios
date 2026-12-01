@@ -22,4 +22,4 @@ $\beta=1$ 时最坏比为零。$\alpha\le\beta<1$ 时为 $(1-\beta)/2$。$\alpha
 
 数学证明给出了保证和匹配构造。配套程序用于求解标量方程，复算实例、渐近式和线性规划。[固定标签数复核](code/k-bp-fixed-labels/README.md) · [两标签复核](code/k-bp-two-label-exact/README.md)
 
-这些研究笔记来自[数学笔记总仓库](https://github.com/puzi12138/math-notes-e-and-grid-snakes)。各份证明列出所用文献与已有结果。
+各份证明列出所用文献与已有结果。更多课题与成果见[数学研究目录](https://github.com/puzi12138/math-research/blob/main/README.zh-CN.md)。
