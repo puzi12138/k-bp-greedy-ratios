@@ -14,6 +14,10 @@ If the capacity vector is prescribed in advance, finitely many linear programs g
 
 ## Prescribed capacity proportions
 
+For every fixed $N\ge3$, every positive real vector $p$ and $0\le\beta<\alpha<1$, the sharp limiting ratio is now known whenever the integer capacities satisfy $C^{(n)}/n\to p$. The proof constructs instances at those same capacities in which every greedy choice is strict. A finite family of linear programs gives bounds at any prescribed accuracy. Among all proportions for the same number of labels, equal capacities maximize the limiting guarantee. [Theorem and matching construction](proofs/k-bp-fixed-n-directions/capacity-directions.md) · [Why equal capacities maximize the guarantee](proofs/k-bp-fixed-n-directions/refinement.md)
+
+For three equal labels at $(\alpha,\beta)=(0.9,0.2)$, the limiting guarantee is strictly between **30.7817% and 30.8038%** of optimum. The bounds come from exact rational certificates. [Proof of the interval](proofs/k-bp-fixed-n-directions/bracket.md) · [Reproduction instructions](code/k-bp-fixed-n-directions/README.md)
+
 If two labels each have capacity $k$, the proof gives a lower bound valid for every $k$ and every tie rule. A family of instances approaches that bound within $O(1/k)$. At actual curvatures $(0.9,0.2)$, the sharp limiting guarantee is **33.30%** of the optimum with equal capacities and **31.07%** when capacities can vary freely.
 
 For every fixed label count, the worst-case ratio has a continuous limit as capacities grow in prescribed positive proportions. The proof characterizes which proportions attain the unrestricted guarantee for three or more labels. [Capacity theorems and proofs](proofs/k-bp-capacity-proportions.md) · [Reproduce the examples](code/k-bp-capacity-proportions/README.md)

@@ -4,7 +4,7 @@
 
 [Reproduction instructions](../code/k-bp-capacity-proportions/README.md)
 
-A subsequent paper determines the exact limiting ratio for two unequal capacities in the curvature range $0\le\beta<\alpha<1$. [Fixed-ratio theorem](k-bp-fixed-ratio/fixed-ratio.md)
+Subsequent papers determine the exact limiting ratio at every prescribed positive capacity proportion in the curvature range $0\le\beta<\alpha<1$. [Two labels](k-bp-fixed-ratio/fixed-ratio.md) · [Three or more labels](k-bp-fixed-n-directions/capacity-directions.md)
 
 Let $\Gamma(C)$ be the infimum of greedy value divided by positive optimal value for a fixed vector $C$ of label capacities and fixed actual curvatures $(\alpha,\beta)$. For two labels of equal capacity, the limiting value is
 
