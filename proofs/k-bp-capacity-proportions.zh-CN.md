@@ -4,6 +4,8 @@
 
 [复现说明](../code/k-bp-capacity-proportions/README.md)
 
+后续定理已求得两标签在固定不等容量比例、曲率满足 $0\le\beta<\alpha<1$ 时的精确渐近最坏比。[固定不等容量比例的定理](k-bp-fixed-ratio/fixed-ratio.zh-CN.md)
+
 固定各标签容量向量 $C$ 和实际曲率 $(\alpha,\beta)$，令 $\Gamma(C)$ 为贪心值与正最优值之比的下确界。对于两个等容量标签，其极限为
 
 $$

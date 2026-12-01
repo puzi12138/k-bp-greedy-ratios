@@ -16,7 +16,9 @@ $\beta=1$ 时最坏比为零。$\alpha\le\beta<1$ 时为 $(1-\beta)/2$。$\alpha
 
 两个标签的容量均为 $k$ 时，证明给出对每个 $k$ 和每种平局处理都成立的下界，并构造出与下界只相差 $O(1/k)$ 的实例。实际曲率为 $(0.9,0.2)$ 时，等容量下的渐近最坏比为最优值的 **33.30%**，允许两个容量自由变化时为 **31.07%**。
 
-对每个固定标签数，容量按指定的正比例增长时，最坏比都有极限，且极限随比例连续变化。证明刻画了三个及以上标签在哪些比例下能达到容量不限的最坏比。对于两个标签，如果逼近最坏比时必须在首个标签满载后取得正比例的收益，那么一般固定不等容量比例下的精确极限仍待求出。[容量定理与证明](proofs/k-bp-capacity-proportions.zh-CN.md) · [例子的复算方法](code/k-bp-capacity-proportions/README.md)
+对每个固定标签数，容量按指定的正比例增长时，最坏比都有极限，且极限随比例连续变化。证明刻画了三个及以上标签在哪些比例下能达到容量不限的最坏比。[容量定理与证明](proofs/k-bp-capacity-proportions.zh-CN.md) · [例子的复算方法](code/k-bp-capacity-proportions/README.md)
+
+两个标签的容量取 $(n,\lfloor\rho n\rfloor)$ 时，对每个固定的 $1<\rho<\infty$ 和 $0\le\beta<\alpha<1$，变分公式给出精确的渐近最坏比，匹配实例在极限中达到该界。用有限个价格档就能按指定精度给出上下界。取 $(\alpha,\beta)=(0.9,0.2)$ 时，$\rho=1.10$ 的渐近最坏比约为 **32.64%**，$\rho=100$ 时约为 **31.10%**。[固定比例定理与算例](proofs/k-bp-fixed-ratio/fixed-ratio.zh-CN.md) · [误差界](proofs/k-bp-fixed-ratio/grid.zh-CN.md) · [复算说明](code/k-bp-fixed-ratio/README.md)
 
 ## 相关证明
 
