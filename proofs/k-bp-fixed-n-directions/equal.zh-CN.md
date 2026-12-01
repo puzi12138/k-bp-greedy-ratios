@@ -16,8 +16,8 @@
 \begin{aligned}
 b_1\ge\cdots\ge b_L,\qquad &\sum_{i=1}^L b_i=1,\qquad u\ge y_o,\\
 \sum_{o:d_o>i}w_{io}&\le\alpha b_i &&(1\le i\le L),\\
-\sum_{i<d_o}w_{io}&\le\alpha x_o &&(\forall o),\\
-x_o+y_o-\sum_{i<t}w_{io}&\le b_t &&(1\le t\le d_o).
+\sum_{i\lt d_o}w_{io}&\le\alpha x_o &&(\forall o),\\
+x_o+y_o-\sum_{i\lt t}w_{io}&\le b_t &&(1\le t\le d_o).
 \end{aligned}
 \tag{E1}
 ```
@@ -149,7 +149,7 @@ p_{j+1}&=\max\left\{p_j,\ \mu+\max_{0\le\theta\le1}
 ```math
 \begin{cases}
 \gamma_{2m+1}^{=}=\gamma_{2m}^{=}=\Gamma_{m+1},& r/q\le\mathcal R_m^0,\\
-\gamma_{2m+1}^{=}<\Gamma_{m+1}<\gamma_{2m}^{=},& r/q>\mathcal R_m^0 .
+\gamma_{2m+1}^{=}\lt \Gamma_{m+1}\lt \gamma_{2m}^{=},& r/q>\mathcal R_m^0 .
 \end{cases}
 \tag{E11}
 ```
@@ -180,7 +180,7 @@ k[2(1+a(\theta))-D(\theta)]=2(R+\beta-1).
 又 $`t<e^\alpha`$，$`D'=a'I\le0`$，故 $`D(\theta)\le1`$。于是 $`1/2-a(\theta)>q`$，即 $`\theta>2q`$。由 $`s-q<q(e^\alpha-1)<2\alpha q`$ 得
 
 ```math
-\frac{W}{\lambda_m}=\frac{\alpha Q(\theta)}{1-s}<w(\theta).
+\frac{W}{\lambda_m}=\frac{\alpha Q(\theta)}{1-s}\lt w(\theta).
 \tag{E14}
 ```
 
@@ -189,7 +189,7 @@ k[2(1+a(\theta))-D(\theta)]=2(R+\beta-1).
 ```math
 v_1=\frac{s W_n}{n},\qquad
 v_{i+1}=\max\left\{\frac{qW_n}{n},\left(1-\frac{\alpha}{n-i}\right)v_i\right\}
-\quad(1\le i<n).
+\quad(1\le i\lt n).
 \tag{E15}
 ```
 
@@ -198,7 +198,7 @@ v_{i+1}=\max\left\{\frac{qW_n}{n},\left(1-\frac{\alpha}{n-i}\right)v_i\right\}
 ```math
 \lim_{n\to\infty}\sum_{i=1}^n v_i
 =\int_0^1\max\{qW,sW(1-x)^\alpha\}\,dx
-<\int_0^1\max\{qW,sW e^{-\alpha x}\}\,dx.
+\lt \int_0^1\max\{qW,sW e^{-\alpha x}\}\,dx.
 \tag{E16}
 ```
 
@@ -218,8 +218,8 @@ M_n=\frac{1+\alpha}{1-\tfrac12\displaystyle\prod_{j=n}^{2n-1}(1-\alpha/j)} .
 在 $`(\alpha,\beta)=(0.9,0.2)`$ 处，两标签等容量极限约为 $`0.332987544759`$。三标签等容量的比满足
 
 ```math
-\Gamma_3<\gamma_3^{=}\le \frac{134574552}{436000531}
-=0.308656853447731\ldots < \Gamma_2.
+\Gamma_3\lt \gamma_3^{=}\le \frac{134574552}{436000531}
+=0.308656853447731\ldots \lt  \Gamma_2.
 \tag{E18}
 ```
 
@@ -236,7 +236,7 @@ M_n=\frac{1+\alpha}{1-\tfrac12\displaystyle\prod_{j=n}^{2n-1}(1-\alpha/j)} .
 四十个普通阶段比较列的初始报价均为 $`\pi_o=999999`$。最后二十个比较列按截止顺序取四个 $`999999`$、$`943749,887124`$、五个 $`835170`$、两个 $`580115`$、$`211826,180052,147642`$，以及四个 $`116674`$。取 $`x_o=(\pi_o-b_{d_o})_+/\alpha`$、$`y_o=\pi_o-x_o`$，两者均非负。在同比缩放到 $`\sum b_i=1`$ 之前，有理数数据满足
 
 ```math
-\sum_o(\pi_o-b_{\min(t,d_o)})_+\ \le\ \alpha\sum_{i<t} b_i
+\sum_o(\pi_o-b_{\min(t,d_o)})_+\ \le\ \alpha\sum_{i\lt t} b_i
 \qquad(1\le t\le40).
 \tag{E19}
 ```

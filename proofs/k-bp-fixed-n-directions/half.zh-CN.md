@@ -35,7 +35,7 @@ r\,h(O)\le r\sum_o x_o+\sum_o y_o
 给予第 $`j`$ 段的每一行和每一列质量 $`\mu_j=p_j/s`$，并将各自的价格或单点权重除以 $`\mu_j`$。列所属的阶段由其截止步决定。每条共享权重仍作为总量保留。若行 $`i`$ 在第 $`h`$ 段而列 $`o`$ 在第 $`j`$ 段截止，则只要 $`i`$ 至多为其截止步，就有 $`h\le j`$ 与 $`\mu_h\le\mu_j`$。新报价满足下式。
 
 ```math
-\frac{x_o+y_o-\sum_{t<i}w_{to}}{\mu_j}\le
+\frac{x_o+y_o-\sum_{t\lt i}w_{to}}{\mu_j}\le
 \frac{b_i}{\mu_j}\le\frac{b_i}{\mu_h}.
 \tag{H3}
 ```

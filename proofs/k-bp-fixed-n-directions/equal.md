@@ -16,8 +16,8 @@ Take nonnegative row prices $`b_i`$, comparison weights $`x_o,y_o`$, and shared 
 \begin{aligned}
 b_1\ge\cdots\ge b_L,\qquad &\sum_{i=1}^L b_i=1,\qquad u\ge y_o,\\
 \sum_{o:d_o>i}w_{io}&\le\alpha b_i &&(1\le i\le L),\\
-\sum_{i<d_o}w_{io}&\le\alpha x_o &&(\forall o),\\
-x_o+y_o-\sum_{i<t}w_{io}&\le b_t &&(1\le t\le d_o).
+\sum_{i\lt d_o}w_{io}&\le\alpha x_o &&(\forall o),\\
+x_o+y_o-\sum_{i\lt t}w_{io}&\le b_t &&(1\le t\le d_o).
 \end{aligned}
 \tag{E1}
 ```
@@ -149,7 +149,7 @@ Let $`M=\mathcal R_1^0=\max_{0\le\theta\le1}(2-\beta I(\theta))/J(\theta)`$. For
 ```math
 \begin{cases}
 \gamma_{2m+1}^{=}=\gamma_{2m}^{=}=\Gamma_{m+1},& r/q\le\mathcal R_m^0,\\
-\gamma_{2m+1}^{=}<\Gamma_{m+1}<\gamma_{2m}^{=},& r/q>\mathcal R_m^0 .
+\gamma_{2m+1}^{=}\lt \Gamma_{m+1}\lt \gamma_{2m}^{=},& r/q>\mathcal R_m^0 .
 \end{cases}
 \tag{E11}
 ```
@@ -180,7 +180,7 @@ The tail equation and (E12) now give
 Here $`t<e^\alpha`$ and $`D'=a'I\le0`$, so $`D(\theta)\le1`$. Thus $`1/2-a(\theta)>q`$, or $`\theta>2q`$. Since $`s-q<q(e^\alpha-1)<2\alpha q`$, it follows that
 
 ```math
-\frac{W}{\lambda_m}=\frac{\alpha Q(\theta)}{1-s}<w(\theta).
+\frac{W}{\lambda_m}=\frac{\alpha Q(\theta)}{1-s}\lt w(\theta).
 \tag{E14}
 ```
 
@@ -189,7 +189,7 @@ This strict bound makes the $`n`$ tail comparison singletons $`W/n`$ smaller tha
 ```math
 v_1=\frac{s W_n}{n},\qquad
 v_{i+1}=\max\left\{\frac{qW_n}{n},\left(1-\frac{\alpha}{n-i}\right)v_i\right\}
-\quad(1\le i<n).
+\quad(1\le i\lt n).
 \tag{E15}
 ```
 
@@ -198,7 +198,7 @@ One may take $`W_n`$ to be the full finite plateau share divided by $`1-s`$. The
 ```math
 \lim_{n\to\infty}\sum_{i=1}^n v_i
 =\int_0^1\max\{qW,sW(1-x)^\alpha\}\,dx
-<\int_0^1\max\{qW,sW e^{-\alpha x}\}\,dx.
+\lt \int_0^1\max\{qW,sW e^{-\alpha x}\}\,dx.
 \tag{E16}
 ```
 
@@ -218,8 +218,8 @@ Indeed the first $`n`$ rows of (E1) use exactly the two-label finite comparison 
 At $`(\alpha,\beta)=(0.9,0.2)`$, the two-label equal-capacity limit is about $`0.332987544759`$. The three-label equal-capacity ratio satisfies
 
 ```math
-\Gamma_3<\gamma_3^{=}\le \frac{134574552}{436000531}
-=0.308656853447731\ldots < \Gamma_2.
+\Gamma_3\lt \gamma_3^{=}\le \frac{134574552}{436000531}
+=0.308656853447731\ldots \lt  \Gamma_2.
 \tag{E18}
 ```
 
@@ -236,7 +236,7 @@ The last twenty are
 Give each of the forty ordinary comparison columns initial quote $`\pi_o=999999`$. In the final twenty columns, in deadline order, use four copies of $`999999`$, then $`943749,887124`$, five copies of $`835170`$, two copies of $`580115`$, then $`211826,180052,147642`$, and four copies of $`116674`$. Set $`x_o=(\pi_o-b_{d_o})_+/\alpha`$ and $`y_o=\pi_o-x_o`$. These are nonnegative. Before rescaling to $`\sum b_i=1`$, the rational data satisfy
 
 ```math
-\sum_o(\pi_o-b_{\min(t,d_o)})_+\ \le\ \alpha\sum_{i<t} b_i
+\sum_o(\pi_o-b_{\min(t,d_o)})_+\ \le\ \alpha\sum_{i\lt t} b_i
 \qquad(1\le t\le40).
 \tag{E19}
 ```

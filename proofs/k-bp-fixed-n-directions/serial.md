@@ -16,7 +16,7 @@ t=\min(c,K),\qquad u=K-t,\qquad D=m+t.
 Here $`t`$ counts the step entries of the last retained stage and $`u`$ counts its extra entries. Call $`\pi`$ admissible if
 
 ```math
-F\ge t\quad\text{when }t<c,\qquad
+F\ge t\quad\text{when }t\lt c,\qquad
 F\ge c-1\quad\text{when }t=c.
 \tag{S2}
 ```
@@ -36,8 +36,8 @@ over nonnegative prices $`b_1,\ldots,b_D`$, coverage singletons $`x_o`$, complem
 \begin{aligned}
 &b_1\ge\cdots\ge b_D,\qquad \sum_{h=1}^{D}b_h=1,\qquad y_o\le z\le1,\\
 &\sum_{o:\,d_o>h}w_{ho}\le\alpha b_h,\qquad
-  \sum_{h<d_o}w_{ho}\le\alpha x_o,\\
-&x_o+y_o-\sum_{h<j}w_{ho}\le b_j
+  \sum_{h\lt d_o}w_{ho}\le\alpha x_o,\\
+&x_o+y_o-\sum_{h\lt j}w_{ho}\le b_j
        \qquad(1\le j\le d_o,\ 1\le o\le P).
 \end{aligned}
 \tag{S4}

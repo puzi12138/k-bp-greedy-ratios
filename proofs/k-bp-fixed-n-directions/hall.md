@@ -81,7 +81,7 @@ For fixed $`z`$ satisfying (H6), the greedy label assignment with substitution m
 ```math
 \sum_{t\ge i}A_t^{\mathrm{row}}+\sum_{t\ge k}E_t
 \ \le\
-\sum_{j:D_j\ge k}u_j+\sum_{j:i\le D_j<k}z_j .
+\sum_{j:D_j\ge k}u_j+\sum_{j:i\le D_j\lt k}z_j .
 \tag{H7}
 ```
 

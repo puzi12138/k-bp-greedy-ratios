@@ -7,7 +7,7 @@
 对于质量为 $`m_o`$ 的比较列 $`o`$，若其元素也被贪心选中，令 $`d_o`$ 为该元素的贪心档与比较标签截止档的较小者。对于独立元素上的列，$`d_o`$ 等于比较标签的截止档。共同列的 $`d_o`$ 即其所在块的档号。单位质量的总覆盖损失为 $`\ell_o\in[0,\alpha b_{d_o}/q]`$。记该列单位质量在第 $`i`$ 档首、档末的累计需求为 $`U_o^-(i)`$、$`U_o^+(i)`$。普通列的两个需求均为 $`(b_{d_o}+\ell_o-b_{\min(i,d_o)})_+`$。对于共同列，设 $`v_o=r b_{d_o}+(1+\beta q/\alpha)\ell_o`$。截至第 $`d_o`$ 档首，累计需求为 $`(v_o-b_i)_+`$。该需求在第 $`d_o`$ 档末达到 $`\ell_o`$，此后保持这一数值。令 $`s_i`$ 为第 $`i`$ 档非共同质量乘以 $`\alpha b_i`$。可行条件包含两组累计预算
 
 ```math
-\sum_o m_o U_o^-(i)\le\sum_{k<i}s_k,\qquad
+\sum_o m_o U_o^-(i)\le\sum_{k\lt i}s_k,\qquad
 \sum_o m_o U_o^+(i)\le\sum_{k\le i}s_k.
 \tag{R1}
 ```
@@ -87,7 +87,7 @@ G_o(u,t)=
 
 ```math
 \frac{(J-e)(K+2)}{n^2}+\delta_a,\qquad
-0<\delta_a\le\frac1{n^2},
+0\lt \delta_a\le\frac1{n^2},
 \tag{R7}
 ```
 

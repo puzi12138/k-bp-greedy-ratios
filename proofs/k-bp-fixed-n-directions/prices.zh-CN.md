@@ -22,7 +22,7 @@ U_o^-(t)=U_o^+(t)=(b_{d_o}+\ell_o-b_{\min(t,d_o)})_+ .
 ```
 共同列取 $`j=d_o`$，令 $`v_o=r b_j+(1+\beta q/\alpha)\ell_o`$。第 $`j`$ 档之前的两种需求均为 $`(v_o-b_t)_+`$，第 $`j`$ 档开始时仍为 $`(v_o-b_j)_+`$，档末及以后均为 $`\ell_o`$。损失上限保证 $`(v_o-b_j)_+\le\ell_o`$。令每档供给为 $`s_i=\alpha b_i\sum_{a,k\ne a}m_{iak}`$。全部累计预算为
 ```math
-\sum_o m_o U^-_o(t)\le\sum_{i<t}s_i,\qquad
+\sum_o m_o U^-_o(t)\le\sum_{i\lt t}s_i,\qquad
 \sum_o m_o U^+_o(t)\le\sum_{i\le t}s_i .
 \tag{3}
 ```

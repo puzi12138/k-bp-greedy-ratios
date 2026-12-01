@@ -35,7 +35,7 @@ Assume $`L_k\le P/2`$. Start with the all-ordinary template for $`2k`$ equal cap
 Give the rows and columns of stage $`j`$ mass $`\mu_j=p_j/s`$ apiece, and divide their respective prices or singleton weights by $`\mu_j`$. A column belongs to the stage of its deadline. Keep each shared weight as a total. Suppose row $`i`$ is in stage $`h`$ and column $`o`$ expires in stage $`j`$. Whenever $`i`$ is at or before that deadline, $`h\le j`$ and $`\mu_h\le\mu_j`$. Its new price is bounded as follows.
 
 ```math
-\frac{x_o+y_o-\sum_{t<i}w_{to}}{\mu_j}\le
+\frac{x_o+y_o-\sum_{t\lt i}w_{to}}{\mu_j}\le
 \frac{b_i}{\mu_j}\le\frac{b_i}{\mu_h}.
 \tag{H3}
 ```

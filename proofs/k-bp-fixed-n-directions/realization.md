@@ -7,7 +7,7 @@ Fix $`N\ge2`$, a direction $`p\in(0,\infty)^N`$, and actual curvatures $`0\le\be
 For a comparison column $`o`$ of mass $`m_o`$, let $`d_o`$ be the minimum of its greedy element's level and its comparison label's cutoff, or the label cutoff alone on an independent element. For a common column, $`d_o`$ is its own block's level. The total loss per unit mass is $`\ell_o\in[0,\alpha b_{d_o}/q]`$. Its cumulative demand per unit mass at the start and end of each level is $`U_o^-(i)`$ and $`U_o^+(i)`$. For an ordinary column both are $`(b_{d_o}+\ell_o-b_{\min(i,d_o)})_+`$. For a common column, set $`v_o=r b_{d_o}+(1+\beta q/\alpha)\ell_o`$. The demand starts at $`(v_o-b_i)_+`$ up to and including level $`d_o`$. It reaches $`\ell_o`$ at the end of level $`d_o`$ and freezes at that value. Let $`s_i`$ be $`\alpha b_i`$ times the noncommon mass of level $`i`$. Feasibility includes the two cumulative budgets
 
 ```math
-\sum_o m_o U_o^-(i)\le\sum_{k<i}s_k,\qquad
+\sum_o m_o U_o^-(i)\le\sum_{k\lt i}s_k,\qquad
 \sum_o m_o U_o^+(i)\le\sum_{k\le i}s_k.
 \tag{R1}
 ```
@@ -87,7 +87,7 @@ Order all the finitely many blocks as prescribed and number them $`e=1,\ldots,J`
 
 ```math
 \frac{(J-e)(K+2)}{n^2}+\delta_a,\qquad
-0<\delta_a\le\frac1{n^2},
+0\lt \delta_a\le\frac1{n^2},
 \tag{R7}
 ```
 

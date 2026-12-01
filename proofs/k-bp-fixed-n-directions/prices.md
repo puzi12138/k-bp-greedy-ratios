@@ -22,7 +22,7 @@ U_o^-(t)=U_o^+(t)=(b_{d_o}+\ell_o-b_{\min(t,d_o)})_+ .
 ```
 For a common column write $`j=d_o`$, $`v_o=r b_j+(1+\beta q/\alpha)\ell_o`$. Before level $`j`$ both requirements are $`(v_o-b_t)_+`$. At the start of $`j`$ the requirement is still $`(v_o-b_j)_+`$. At its end and thereafter it is $`\ell_o`$. The loss bound gives $`(v_o-b_j)_+\le\ell_o`$. Define supply $`s_i=\alpha b_i\sum_{a,k\ne a}m_{iak}`$. The requirements on all boundary sums are
 ```math
-\sum_o m_o U^-_o(t)\le\sum_{i<t}s_i,\qquad
+\sum_o m_o U^-_o(t)\le\sum_{i\lt t}s_i,\qquad
 \sum_o m_o U^+_o(t)\le\sum_{i\le t}s_i .
 \tag{3}
 ```

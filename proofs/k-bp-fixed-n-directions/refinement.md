@@ -24,7 +24,7 @@ To prove this, use a feasible point of the equal-capacity program (E1) with capa
 
 Order the target capacities increasingly. Give every row $`i`$ of stage $`j`$ mass $`\mu_i=p_j/n`$, and every column $`o`$ expiring in stage $`j`$ mass $`\mu_o=p_j/n`$. A row now has price density $`b_i/\mu_i`$, and a column has cover and complementarity densities $`x_o/\mu_o,y_o/\mu_o`$. Keep $`w_{io}`$ as the **total** shared weight. Each row and column has its original total budget. For a competitor still available at row $`i`$, its stage is no earlier than that row's stage, so $`\mu_i\le\mu_o`$ and its price satisfies
 ```math
-\frac{x_o+y_o-\sum_{h<i}w_{ho}}{\mu_o}
+\frac{x_o+y_o-\sum_{h\lt i}w_{ho}}{\mu_o}
 \le\frac{b_i}{\mu_o}\le\frac{b_i}{\mu_i}.
 ```
 The rescaled row prices remain nonincreasing. In stage $`j\le m`$ use label $`j`$ for the rows and independent columns, and label $`m+j`$ for their alternatives. The latter need only $`p_j\le p_{m+j}`$ places. In odd dimension the extra stage uses greedy label $`m+1`$ and comparison label $`2m+1`$. Its earlier comparisons on label $`m+1`$ have already lost their elements, and it has no independent column on that label. All comparison actions cease to be available by the end of their designated stages. Fill unused greedy capacity at zero price.
