@@ -9,11 +9,11 @@ Fix a positive integer $`n`$ of slots per label and an integer $`m\ge1`$. Each e
 Put $`q=1-\alpha>0`$ and $`r=1-\beta>0`$. Then
 
 ```math
-\begin{aligned}
-E\le q &\quad\Longrightarrow\quad O=E,\\
-E>q &\quad\Longrightarrow\quad
-q\lt\frac{m+1}{m/E+1/q}\le O\lt E .
-\end{aligned}
+E\le q \quad\Longrightarrow\quad O=E.
+```
+
+```math
+E>q \quad\Longrightarrow\quad q\lt\frac{m+1}{m/E+1/q}\le O\lt E.
 ```
 
 Thus adding the label strictly lowers the guarantee exactly when the even-label guarantee exceeds $`1-\alpha`$. For the transition from two to three labels, the [finite formula for the two-label value](k-bp-finite-equal.md) makes this an explicit test at every capacity. Earlier [equal-capacity results](k-bp-fixed-n-directions/equal.md) give the corresponding criterion in the large-capacity limit in the interior curvature range.

@@ -9,11 +9,11 @@
 令 $`q=1-\alpha>0`$，$`r=1-\beta>0`$。则
 
 ```math
-\begin{aligned}
-E\le q &\quad\Longrightarrow\quad O=E,\\
-E>q &\quad\Longrightarrow\quad
-q\lt\frac{m+1}{m/E+1/q}\le O\lt E .
-\end{aligned}
+E\le q \quad\Longrightarrow\quad O=E.
+```
+
+```math
+E>q \quad\Longrightarrow\quad q\lt\frac{m+1}{m/E+1/q}\le O\lt E.
 ```
 
 因此，增加第 $`2m+1`$ 个标签使最坏保证严格下降，当且仅当原保证大于 $`1-\alpha`$。从两标签增到三标签时，可用[两标签的有限公式](k-bp-finite-equal.zh-CN.md) 对每个容量直接作判定。已有[等容量定理](k-bp-fixed-n-directions/equal.zh-CN.md) 给出了内点曲率范围中容量趋于无穷时的相应判据。
