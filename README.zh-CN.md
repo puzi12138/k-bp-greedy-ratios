@@ -14,6 +14,8 @@ $`\beta=1`$ 时最坏比为零。$`\alpha\le\beta<1`$ 时为 $`(1-\beta)/2`$。$
 
 次模曲率 $`\alpha=1`$ 时，任意预定正整数容量向量的精确最坏比均可通过对贪心价格降幅作标量递推得到。逆系数是关于互补曲率的有限仿射函数上包络。例如容量 (2, 2, 5)、$`\beta=1/2`$ 时，锐值为 **61/279**。[一般定理与算例](proofs/k-bp-alpha-one-capacities/general.zh-CN.md)
 
+在子模曲率为一时，容量 (3,5) 的两标签问题只有一个切换点 16/21。互补曲率为 1/2 时精确最坏比为 19/86，在切换点为 1/8。对一般预定容量，动态规划可还原最优价格链。三个及以上标签同比扩容时，容量子集和决定充分大倍数的精确逆系数。[两标签分支](proofs/k-bp-alpha-one-followup/two-label.zh-CN.md) · [动态规划](proofs/k-bp-alpha-one-followup/chain-dp.zh-CN.md) · [同比扩容](proofs/k-bp-alpha-one-followup/dilation.zh-CN.md) · [定理与复算](proofs/k-bp-alpha-one-followup/REPRODUCE.zh-CN.md)
+
 ## 预先指定标签容量比例
 
 对每个固定的 $`N\ge3`$、每个正实向量 $`p`$ 以及 $`0\le\beta<\alpha<1`$，只要整数容量满足 $`C^{(n)}/n\to p`$，就有精确的渐近最坏比。证明在同一列容量上构造出逼近下界的实例，每一步的贪心选择都是唯一的。有限多个线性规划可以按指定精度给出上下界。固定标签数后，各标签容量相等能使渐近保证达到最大。[定理与匹配构造](proofs/k-bp-fixed-n-directions/capacity-directions.zh-CN.md) · [等容量为何最优](proofs/k-bp-fixed-n-directions/refinement.zh-CN.md)
