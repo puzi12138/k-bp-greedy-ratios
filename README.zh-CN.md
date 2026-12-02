@@ -22,6 +22,8 @@ $`\beta=1`$ 时最坏比为零。$`\alpha\le\beta<1`$ 时为 $`(1-\beta)/2`$。$
 
 每个标签有相同的有限容量，且 $`\alpha,\beta\lt1`$ 时，给偶数个标签再增加一个标签会严格降低保证，当且仅当原保证大于 $`1-\alpha`$。[有限容量奇偶定理](proofs/k-bp-finite-parity.zh-CN.md)
 
+三个标签各有相同的有限容量时，现已给出两档价格构造达到精确最坏比的充要条件。曲率 (0.9, 0.2) 下，每标签两个名额时最坏比恰为 44/135，三个名额时同一构造严格高于最坏比。[三标签判据与证明](proofs/k-bp-three-two-level.zh-CN.md)
+
 对每个固定标签数，容量按指定的正比例增长时，最坏比都有极限，且极限随比例连续变化。证明刻画了三个及以上标签在哪些比例下能达到容量不限的最坏比。[容量定理与证明](proofs/k-bp-capacity-proportions.zh-CN.md) · [例子的复算方法](code/k-bp-capacity-proportions/README.md)
 
 两个标签的容量取 $`(n,\lfloor\rho n\rfloor)`$ 时，对每个固定的 $`1<\rho<\infty`$ 和 $`0\le\beta<\alpha<1`$，变分公式给出精确的渐近最坏比，匹配实例在极限中达到该界。用有限个价格档就能按指定精度给出上下界。取 $`(\alpha,\beta)=(0.9,0.2)`$ 时，$`\rho=1.10`$ 的渐近最坏比约为 **32.64%**，$`\rho=100`$ 时约为 **31.10%**。[固定比例定理与算例](proofs/k-bp-fixed-ratio/fixed-ratio.zh-CN.md) · [误差界](proofs/k-bp-fixed-ratio/grid.zh-CN.md) · [复算说明](code/k-bp-fixed-ratio/README.md)

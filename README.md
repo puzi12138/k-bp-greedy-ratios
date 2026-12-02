@@ -22,6 +22,8 @@ When both labels have capacity $`k`$, a finite formula gives the sharp ratio for
 
 With any finite equal capacity and $`\alpha,\beta\lt1`$, adding a label to an even number of labels lowers the sharp guarantee exactly when the previous guarantee exceeds $`1-\alpha`$. [Finite parity theorem](proofs/k-bp-finite-parity.md)
 
+For three labels of equal finite capacity, an exact test determines when two greedy price levels attain the worst-case ratio. At curvatures (0.9, 0.2) the ratio is exactly 44/135 with two slots per label. With three slots, the same construction gives a strictly higher ratio than the worst case. [Three-label criterion and proof](proofs/k-bp-three-two-level.md)
+
 For every fixed label count, the worst-case ratio has a continuous limit as capacities grow in prescribed positive proportions. The proof characterizes which proportions attain the unrestricted guarantee for three or more labels. [Capacity theorems and proofs](proofs/k-bp-capacity-proportions.md) · [Reproduce the examples](code/k-bp-capacity-proportions/README.md)
 
 For two labels with capacities $(n,\lfloor\rho n\rfloor)$, an exact variational formula gives the limiting worst-case ratio for every fixed $1<\rho<\infty$ and $0\le\beta<\alpha<1$. Matching instances realize the bound in the limit. A finite price grid gives upper and lower bounds at any prescribed accuracy. At $(\alpha,\beta)=(0.9,0.2)$ the limiting ratio is approximately **32.64%** at $\rho=1.10$ and **31.10%** at $\rho=100$. [Fixed-ratio theorem and examples](proofs/k-bp-fixed-ratio/fixed-ratio.md) · [Error bounds](proofs/k-bp-fixed-ratio/grid.md) · [Reproduction instructions](code/k-bp-fixed-ratio/README.md)
