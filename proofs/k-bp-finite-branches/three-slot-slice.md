@@ -20,11 +20,9 @@ For $`\alpha_L\le\alpha\le\alpha_U`$, write
 \begin{gathered}
 c=1-\alpha/6,\qquad
 H_*=(2\alpha^3+3\alpha^2-25\alpha+36)/6,\qquad
-W_*=\alpha(23-5\alpha-2\alpha^2)/6,\\
-R_{\mathrm I}=1+\frac{3c-\beta+(1-\beta/\alpha)W_*}{H_*},\qquad
+W_*=\alpha(23-5\alpha-2\alpha^2)/6,\\ R_{\mathrm I}=1+\frac{3c-\beta+(1-\beta/\alpha)W_*}{H_*},\qquad
 R_{\mathrm{II}}=\frac{3-4\beta/3}{1+q},\qquad
-R_{\mathrm{III}}=2-\beta/3,\\
-\beta_{12}=\frac{3\alpha(4\alpha^2+8\alpha-11)}{2\alpha^3+9\alpha^2+17\alpha-30},\qquad
+R_{\mathrm{III}}=2-\beta/3,\\ \beta_{12}=\frac{3\alpha(4\alpha^2+8\alpha-11)}{2\alpha^3+9\alpha^2+17\alpha-30},\qquad
 \beta_{23}=\frac{3(2\alpha-1)}{2+\alpha}.
 \end{gathered}
 ```
@@ -34,9 +32,7 @@ Then $`0\le\beta_{12}\lt \beta_{23}\lt \alpha`$, and the inverse coefficient is
 ```math
 \frac{r}{\Gamma_{3,3}(\alpha,\beta)}=
 \begin{cases}
-R_{\mathrm I},\qquad 0\le\beta\le\beta_{12},\\
-R_{\mathrm{II}},\qquad \beta_{12}\le\beta\le\beta_{23},\\
-R_{\mathrm{III}},\qquad \beta_{23}\le\beta\lt 1 .
+R_{\mathrm I},\qquad 0\le\beta\le\beta_{12},\\ R_{\mathrm{II}},\qquad \beta_{12}\le\beta\le\beta_{23},\\ R_{\mathrm{III}},\qquad \beta_{23}\le\beta\lt 1 .
 \end{cases}
 \tag{1}
 ```
@@ -72,10 +68,7 @@ Let $`s=\alpha/q`$. Four globally valid upper bounds on $`W`$ arise from (2) by 
 
 ```math
 \begin{gathered}
-C_A=6b_1-b_2-4b_3-b_4+s(b_5+b_6),\\
-C_B=5b_1-b_2-4b_3+s(b_4+b_5+b_6),\\
-C_C=\alpha b_1+5b_2-4b_3-b_4+s(b_5+b_6),\\
-C_D=\alpha(b_1+b_2+b_3)+2b_4-b_5-b_6 .
+C_A=6b_1-b_2-4b_3-b_4+s(b_5+b_6),\\ C_B=5b_1-b_2-4b_3+s(b_4+b_5+b_6),\\ C_C=\alpha b_1+5b_2-4b_3-b_4+s(b_5+b_6),\\ C_D=\alpha(b_1+b_2+b_3)+2b_4-b_5-b_6 .
 \end{gathered}
 \tag{4}
 ```
@@ -87,10 +80,8 @@ For a universal upper bound, let $`L=R_{\mathrm I}-1`$ and take the following we
 ```math
 \begin{gathered}
 w_D=\alpha\mu-qL,\qquad
-w_B=q(L+\mu-3w_D),\\
-w_A=\frac{L-\alpha\mu+\beta-(5-\alpha)w_B}{6-\alpha},\qquad
-w_C=\mu-w_A-w_B-w_D,\\
-\nu=L+\mu-6w_C-(1+\alpha)w_D .
+w_B=q(L+\mu-3w_D),\\ w_A=\frac{L-\alpha\mu+\beta-(5-\alpha)w_B}{6-\alpha},\qquad
+w_C=\mu-w_A-w_B-w_D,\\ \nu=L+\mu-6w_C-(1+\alpha)w_D .
 \end{gathered}
 \tag{5}
 ```

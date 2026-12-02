@@ -28,8 +28,7 @@ s=\left\lceil\frac{(2+\beta)(1+\alpha)}q\right\rceil.
 \sum_i b_i=1,\qquad
 w_{io}=0\quad(i\gt d_o),\qquad
 \sum_o w_{io}\le\alpha b_i,\qquad
-\sum_i w_{io}\le\alpha X_o,\\
-X_o+Y_o-\sum_{t\le i}w_{to}\le c_o b_i\qquad(i\le d_o).
+\sum_i w_{io}\le\alpha X_o,\\ X_o+Y_o-\sum_{t\le i}w_{to}\le c_o b_i\qquad(i\le d_o).
 \end{gathered}
 \tag{2}
 ```

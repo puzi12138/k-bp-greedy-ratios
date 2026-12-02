@@ -38,8 +38,7 @@ Normalize $`b_1=1`$ and let $`u_j=b_j-b_{j+1}`$, using $`b_{D+1}=0`$. Then $`u_j
 ```math
 T_{ek;j}=
 \begin{cases}
-\alpha j,\qquad j\lt e,\\
-\alpha(e-1)+(M(k)-M(j))_++(\alpha/q)(M(j)-M(k))_+,\qquad j\ge e.
+\alpha j,\qquad j\lt e,\\ \alpha(e-1)+(M(k)-M(j))_++(\alpha/q)(M(j)-M(k))_+,\qquad j\ge e.
 \end{cases}
 \qquad
 W=\min_{1\le e\le k\le D}T_{ek}\cdot u .

@@ -15,9 +15,7 @@ Thus $`1\le K\le P/2`$. The following upper bound on the inverse coefficient hol
 \frac{r}{\Gamma(C;1,\beta)}
 \le
 \begin{cases}
-2+r-\beta/K,\qquad P\ge 3K,\\
-2+r-3\beta/P,\qquad P\lt 3K,\ rP\ge\beta,\\
-2-\beta/K+r(P-2K)/K,\qquad P\lt 3K,\ rP\le\beta.
+2+r-\beta/K,\qquad P\ge 3K,\\ 2+r-3\beta/P,\qquad P\lt 3K,\ rP\ge\beta,\\ 2-\beta/K+r(P-2K)/K,\qquad P\lt 3K,\ rP\le\beta.
 \end{cases}
 \tag{1}
 ```
@@ -59,9 +57,7 @@ If $`P\lt 3K`$, then $`P/3\lt K`$. In the first range below use $`B\le2H`$ and t
 ```math
 \frac VH\le
 \begin{cases}
-2+r-\beta/H,\qquad H\le P/3,\\
-2\beta+(rP-\beta)/H,\qquad P/3\le H\le K,\\
-\beta+[rP+\beta(K-1)]/H,\qquad H\ge K .
+2+r-\beta/H,\qquad H\le P/3,\\ 2\beta+(rP-\beta)/H,\qquad P/3\le H\le K,\\ \beta+[rP+\beta(K-1)]/H,\qquad H\ge K .
 \end{cases}
 \tag{4}
 ```
@@ -128,8 +124,7 @@ Let $`\lambda_j=b_j-b_{j+1}`$, with $`b_{D+1}=0`$. Since $`B=2H`$, each $`\lambd
 
 ```math
 \begin{gathered}
-H=W\le\sum_{h=1}^v b_h+\sum_o (b_{v+1}-p_o)_+,\\
-0\le\sum_{j\gt v}(P+v-3j)\lambda_j\qquad (0\le v\lt D).
+H=W\le\sum_{h=1}^v b_h+\sum_o (b_{v+1}-p_o)_+,\\ 0\le\sum_{j\gt v}(P+v-3j)\lambda_j\qquad (0\le v\lt D).
 \end{gathered}
 \tag{9}
 ```

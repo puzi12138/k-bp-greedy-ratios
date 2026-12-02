@@ -8,8 +8,7 @@ For $`41/50\le\alpha\le\alpha_L`$, put
 
 ```math
 \begin{gathered}
-\beta_0=\frac{\alpha(12\alpha^2+41\alpha-42)}{\alpha^3+12\alpha^2+33\alpha-48},\\
-R_{\mathrm J}=\frac{3\alpha^2\beta-3\alpha^2+5\alpha\beta+6\alpha-44\beta+72}
+\beta_0=\frac{\alpha(12\alpha^2+41\alpha-42)}{\alpha^3+12\alpha^2+33\alpha-48},\\ R_{\mathrm J}=\frac{3\alpha^2\beta-3\alpha^2+5\alpha\beta+6\alpha-44\beta+72}
 {3\alpha^3+3\alpha^2-28\alpha+48}.
 \end{gathered}
 ```
@@ -19,10 +18,7 @@ Then $`0\le\beta_0\lt \beta_{12}\lt \beta_{23}\lt \alpha`$, and for $`0\le\beta\
 ```math
 \frac{r}{\Gamma_{3,3}(\alpha,\beta)}=
 \begin{cases}
-R_{\mathrm J},\qquad 0\le\beta\le\beta_0,\\
-R_{\mathrm I},\qquad \beta_0\le\beta\le\beta_{12},\\
-R_{\mathrm{II}},\qquad \beta_{12}\le\beta\le\beta_{23},\\
-R_{\mathrm{III}},\qquad \beta_{23}\le\beta\lt 1 .
+R_{\mathrm J},\qquad 0\le\beta\le\beta_0,\\ R_{\mathrm I},\qquad \beta_0\le\beta\le\beta_{12},\\ R_{\mathrm{II}},\qquad \beta_{12}\le\beta\le\beta_{23},\\ R_{\mathrm{III}},\qquad \beta_{23}\le\beta\lt 1 .
 \end{cases}
 \tag{A1}
 ```
@@ -43,8 +39,7 @@ This is nonincreasing. At the proposed prices $`b_5\lt qd\lt b_4=q`$ and $`b_6=q
 
 ```math
 \begin{gathered}
-C_E=\alpha(b_1+b_2+b_3)+b_4-b_5+(\alpha/q)b_6,\\
-C_F=\alpha(b_1+b_2+b_3+b_4)+b_5-b_6 .
+C_E=\alpha(b_1+b_2+b_3)+b_4-b_5+(\alpha/q)b_6,\\ C_F=\alpha(b_1+b_2+b_3+b_4)+b_5-b_6 .
 \end{gathered}
 \tag{A3}
 ```
@@ -96,4 +91,4 @@ At $`\alpha=41/50`$, all four intervals have positive length. Their switch point
 
 The greedy ratio at the first switch, where $`R_{\mathrm J}`$ and $`R_{\mathrm I}`$ agree, is $`1508081/3975450`$.
 
-[Companion proof for higher $`\alpha`$](three-slot-slice.md)
+[Companion proof for higher α](three-slot-slice.md)

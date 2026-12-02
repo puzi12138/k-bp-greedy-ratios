@@ -17,8 +17,7 @@
 ```math
 \begin{gathered}
 w=1-\frac{\alpha}{2n-1},\qquad
-U=qw,\qquad Z=U\left(1-\frac{\alpha}{n-1}\right),\\
-H_0=1+(n-1)w,\qquad T=(n-\alpha)U,\qquad
+U=qw,\qquad Z=U\left(1-\frac{\alpha}{n-1}\right),\\ H_0=1+(n-1)w,\qquad T=(n-\alpha)U,\qquad
 R=\frac{2n-2\beta+(r/q)T}{H_0+T}.
 \end{gathered}
 \tag{1}
@@ -28,10 +27,8 @@ R=\frac{2n-2\beta+(r/q)T}{H_0+T}.
 
 ```math
 \begin{gathered}
-v_D=r-qR,\qquad v_C=nqv_D,\\
-v_A=\frac{R-1+\beta-\alpha\mu}{2n-1-\alpha},\qquad
-v_B=\mu-v_A-v_C-v_D,\\
-s_j=\frac{\beta}{\alpha}(2n-j)-R(n-j)
+v_D=r-qR,\qquad v_C=nqv_D,\\ v_A=\frac{R-1+\beta-\alpha\mu}{2n-1-\alpha},\qquad
+v_B=\mu-v_A-v_C-v_D,\\ s_j=\frac{\beta}{\alpha}(2n-j)-R(n-j)
        +v_D[2n-j+\alpha(n-j)] (2\le j\lt n).
 \end{gathered}
 \tag{2}
@@ -80,8 +77,7 @@ C_e=\alpha\sum_{h\lt e}b_h+
 ```math
 T_{e,k;j}=
 \begin{cases}
-\alpha j,\qquad j\lt e,\\
-\alpha(e-1)+(M(k)-M(j))_++(\alpha/q)(M(j)-M(k))_+,\qquad j\ge e.
+\alpha j,\qquad j\lt e,\\ \alpha(e-1)+(M(k)-M(j))_++(\alpha/q)(M(j)-M(k))_+,\qquad j\ge e.
 \end{cases}
 \qquad
 W=\min_{1\le e\le k\le2n}T_{e,k}\cdot u .
@@ -159,8 +155,7 @@ T_E=qT_B+\alpha T_C,\qquad T_F=\alpha T_D+qT_E .
 
 ```math
 \begin{gathered}
-(H_0+T)(c_R-\alpha)=2-\alpha+wq(nq+\alpha^2)\gt 0,\\
-\partial_\beta s_2=(2n-2)(1/\alpha-c_D)+(n-2)(c_R-\alpha c_D)\gt 0 .
+(H_0+T)(c_R-\alpha)=2-\alpha+wq(nq+\alpha^2)\gt 0,\\ \partial_\beta s_2=(2n-2)(1/\alpha-c_D)+(n-2)(c_R-\alpha c_D)\gt 0 .
 \end{gathered}
 \tag{10a}
 ```

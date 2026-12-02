@@ -27,8 +27,7 @@ Associate to each column the height interval $`[p_o,b_1]`$. The portion of its s
 
 ```math
 \begin{gathered}
-C_e=\sum_{h\lt e}b_h+\sum_{j\gt e}m_j(b_e-b_j),\\
-W=\min_{1\le e\le D}C_e,\qquad V=B-\beta b_1+rW.
+C_e=\sum_{h\lt e}b_h+\sum_{j\gt e}m_j(b_e-b_j),\\ W=\min_{1\le e\le D}C_e,\qquad V=B-\beta b_1+rW.
 \end{gathered}
 \tag{2}
 ```
@@ -40,8 +39,7 @@ Normalize $`b_1=1`$. The cut coefficient at step $`e`$, evaluated on the unit st
 ```math
 T_{e;j}=
 \begin{cases}
-j,\qquad j\lt e,\\
-e-1+M(D)-M(j),\qquad j\ge e.
+j,\qquad j\lt e,\\ e-1+M(D)-M(j),\qquad j\ge e.
 \end{cases}
 \tag{3}
 ```

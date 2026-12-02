@@ -10,11 +10,7 @@ Set
 
 ```math
 \begin{gathered}
-\delta=\frac{\alpha}{2n},\qquad s=1-\delta,\qquad T=q[1+(n-1)\delta],\\
-b^*=(1,\underbrace{s,\ldots,s}_{n-1},q,\underbrace{qs,\ldots,qs}_{n-2},qT),\\
-H_*=1+(n-1)s+q+(n-2)qs+qT,\\
-W_*=(2n-1)\delta+\alpha[1+(n-2)s+T],\\
-R=\frac{H_*+ns-\beta+\mu W_*}{H_*}.
+\delta=\frac{\alpha}{2n},\qquad s=1-\delta,\qquad T=q[1+(n-1)\delta],\\ b^*=(1,\underbrace{s,\ldots,s}_{n-1},q,\underbrace{qs,\ldots,qs}_{n-2},qT),\\ H_*=1+(n-1)s+q+(n-2)qs+qT,\\ W_*=(2n-1)\delta+\alpha[1+(n-2)s+T],\\ R=\frac{H_*+ns-\beta+\mu W_*}{H_*}.
 \end{gathered}
 \tag{1}
 ```
@@ -23,8 +19,7 @@ Use the following coefficients.
 
 ```math
 \begin{gathered}
-S=q(R-1+\mu),\qquad \lambda_3=\mu-S,\qquad a=1-R-S+\alpha\lambda_3,\\
-\lambda_2=-\frac{(n-1)a+n(1-S)}{2n},\qquad
+S=q(R-1+\mu),\qquad \lambda_3=\mu-S,\qquad a=1-R-S+\alpha\lambda_3,\\ \lambda_2=-\frac{(n-1)a+n(1-S)}{2n},\qquad
 \lambda_1=S-\lambda_2,\qquad d=nq\lambda_3-\lambda_2.
 \end{gathered}
 \tag{2}
@@ -87,10 +82,7 @@ Write $`X=b_1`$, $`E=b_n`$, $`U=b_{n+1}`$, $`Q=\sum_{j=n+2}^{2n-1} b_j`$, $`Y=b_
 
 ```math
 \begin{gathered}
-L_1^{\rm cap}=2nX-A-nE+\frac{\alpha}{q}(U+Q+Y),\\
-L_1^{\rm lin}=2nX-A-nE+X-U+\frac{\alpha}{q}(Q+Y),\\
-L_2=(1+\alpha)X-A-nE+2n b_2-U+\frac{\alpha}{q}(Q+Y),\\
-L_3=\alpha A+(n-1)U-Q-Y .
+L_1^{\rm cap}=2nX-A-nE+\frac{\alpha}{q}(U+Q+Y),\\ L_1^{\rm lin}=2nX-A-nE+X-U+\frac{\alpha}{q}(Q+Y),\\ L_2=(1+\alpha)X-A-nE+2n b_2-U+\frac{\alpha}{q}(Q+Y),\\ L_3=\alpha A+(n-1)U-Q-Y .
 \end{gathered}
 \tag{7}
 ```
@@ -116,8 +108,7 @@ When all the inequalities in (3) are strict, the entire set of optimal prices wi
 
 ```math
 \begin{gathered}
-b=(1,\underbrace{s,\ldots,s}_{n-1},q,q\zeta_2,\ldots,q\zeta_n),\\
-s\ge \zeta_2\ge\cdots\ge\zeta_n,\qquad
+b=(1,\underbrace{s,\ldots,s}_{n-1},q,q\zeta_2,\ldots,q\zeta_n),\\ s\ge \zeta_2\ge\cdots\ge\zeta_n,\qquad
 \sum_{j=2}^n\zeta_j=(n-2)s+T,\qquad
 \zeta_2\ge1-\frac{\alpha}{n-1}.
 \end{gathered}
@@ -182,8 +173,7 @@ For $`n=3,\alpha=9/10`$, direct substitution gives $`s=17/20`$, $`T=13/100`$ and
 ```math
 \begin{gathered}
 \lambda_2=\frac{20(63-248\beta)}{13041},\qquad
-\lambda_3=\frac{25(126-151\beta)}{4347},\\
-d=\frac{25(125\beta+126)}{26082},\qquad
+\lambda_3=\frac{25(126-151\beta)}{4347},\\ d=\frac{25(125\beta+126)}{26082},\qquad
 \lambda_1-d=\frac{155\beta+504}{8694},\qquad
 -a-6\lambda_2=\frac{5(2617\beta+1386)}{8694}.
 \end{gathered}

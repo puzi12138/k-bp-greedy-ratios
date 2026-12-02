@@ -8,8 +8,7 @@
 
 ```math
 \begin{gathered}
-\beta_0=\frac{\alpha(12\alpha^2+41\alpha-42)}{\alpha^3+12\alpha^2+33\alpha-48},\\
-R_{\mathrm J}=\frac{3\alpha^2\beta-3\alpha^2+5\alpha\beta+6\alpha-44\beta+72}
+\beta_0=\frac{\alpha(12\alpha^2+41\alpha-42)}{\alpha^3+12\alpha^2+33\alpha-48},\\ R_{\mathrm J}=\frac{3\alpha^2\beta-3\alpha^2+5\alpha\beta+6\alpha-44\beta+72}
 {3\alpha^3+3\alpha^2-28\alpha+48}.
 \end{gathered}
 ```
@@ -19,10 +18,7 @@ R_{\mathrm J}=\frac{3\alpha^2\beta-3\alpha^2+5\alpha\beta+6\alpha-44\beta+72}
 ```math
 \frac{r}{\Gamma_{3,3}(\alpha,\beta)}=
 \begin{cases}
-R_{\mathrm J},\qquad 0\le\beta\le\beta_0,\\
-R_{\mathrm I},\qquad \beta_0\le\beta\le\beta_{12},\\
-R_{\mathrm{II}},\qquad \beta_{12}\le\beta\le\beta_{23},\\
-R_{\mathrm{III}},\qquad \beta_{23}\le\beta\lt 1 .
+R_{\mathrm J},\qquad 0\le\beta\le\beta_0,\\ R_{\mathrm I},\qquad \beta_0\le\beta\le\beta_{12},\\ R_{\mathrm{II}},\qquad \beta_{12}\le\beta\le\beta_{23},\\ R_{\mathrm{III}},\qquad \beta_{23}\le\beta\lt 1 .
 \end{cases}
 \tag{A1}
 ```
@@ -43,8 +39,7 @@ c=1-\alpha/6,\qquad d=\frac{24-2\alpha+\alpha^2}{6(4+\alpha)} .
 
 ```math
 \begin{gathered}
-C_E=\alpha(b_1+b_2+b_3)+b_4-b_5+(\alpha/q)b_6,\\
-C_F=\alpha(b_1+b_2+b_3+b_4)+b_5-b_6 .
+C_E=\alpha(b_1+b_2+b_3)+b_4-b_5+(\alpha/q)b_6,\\ C_F=\alpha(b_1+b_2+b_3+b_4)+b_5-b_6 .
 \end{gathered}
 \tag{A3}
 ```

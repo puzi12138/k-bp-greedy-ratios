@@ -38,8 +38,7 @@ For $`t\gt 0`$ let $`M(t)=\#\{o\in O:v_o\ge t\}`$ and $`J(t)=\#\{i:a_i\ge t\}`$.
 ```math
 \begin{gathered}
 M(t)\le\min\{P,m+s\},\qquad
-M(t)\le 2J(t),\\
-M(t)-J(t)\le \min\{P-m,s\}\le\min\{P-s,s\}\le K.
+M(t)\le 2J(t),\\ M(t)-J(t)\le \min\{P-m,s\}\le\min\{P-s,s\}\le K.
 \end{gathered}
 \tag{4}
 ```

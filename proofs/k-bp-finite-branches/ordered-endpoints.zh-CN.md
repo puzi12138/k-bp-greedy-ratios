@@ -27,8 +27,7 @@ R=\max_{1\le j\le D}\frac{M(j)-\beta}{j}.
 
 ```math
 \begin{gathered}
-C_e=\sum_{h\lt e}b_h+\sum_{j\gt e}m_j(b_e-b_j),\\
-W=\min_{1\le e\le D}C_e,\qquad V=B-\beta b_1+rW.
+C_e=\sum_{h\lt e}b_h+\sum_{j\gt e}m_j(b_e-b_j),\\ W=\min_{1\le e\le D}C_e,\qquad V=B-\beta b_1+rW.
 \end{gathered}
 \tag{2}
 ```
@@ -40,8 +39,7 @@ W=\min_{1\le e\le D}C_e,\qquad V=B-\beta b_1+rW.
 ```math
 T_{e;j}=
 \begin{cases}
-j,\qquad j\lt e,\\
-e-1+M(D)-M(j),\qquad j\ge e.
+j,\qquad j\lt e,\\ e-1+M(D)-M(j),\qquad j\ge e.
 \end{cases}
 \tag{3}
 ```
