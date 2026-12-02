@@ -26,6 +26,8 @@ $`\beta=1`$ 时最坏比为零。$`\alpha\le\beta<1`$ 时为 $`(1-\beta)/2`$。$
 
 三个标签各有两个名额且 $`0\le\beta\lt\alpha\lt1`$ 时，只需比较五个显式分式即可得到精确最坏贪心比。其余曲率也有闭式。在曲率 (0.8, 0.2) 下，精确值为 4096/11605。[精确公式与证明](proofs/k-bp-three-labels-two-slots.zh-CN.md)
 
+固定标签数、每个标签名额相同时，在 $`0\le\beta\lt\alpha\lt1`$ 的范围内，一份有限的候选价格清单给出精确最坏比。清单由容量和 $`\alpha`$ 决定，可用于该范围内的所有 $`\beta`$。三个标签各有三个名额、曲率为 (0.9, 0.2) 时，精确值为 **8694/27065**（约 **32.12%**）。这些有限容量保证也给出大容量极限的显式误差界。[有限容量公式与证明](proofs/k-bp-finite-branches/finite-branch-index.zh-CN.md)
+
 对每个固定标签数，容量按指定的正比例增长时，最坏比都有极限，且极限随比例连续变化。证明刻画了三个及以上标签在哪些比例下能达到容量不限的最坏比。[容量定理与证明](proofs/k-bp-capacity-proportions.zh-CN.md) · [例子的复算方法](code/k-bp-capacity-proportions/README.md)
 
 两个标签的容量取 $`(n,\lfloor\rho n\rfloor)`$ 时，对每个固定的 $`1<\rho<\infty`$ 和 $`0\le\beta<\alpha<1`$，变分公式给出精确的渐近最坏比，匹配实例在极限中达到该界。用有限个价格档就能按指定精度给出上下界。取 $`(\alpha,\beta)=(0.9,0.2)`$ 时，$`\rho=1.10`$ 的渐近最坏比约为 **32.64%**，$`\rho=100`$ 时约为 **31.10%**。[固定比例定理与算例](proofs/k-bp-fixed-ratio/fixed-ratio.zh-CN.md) · [误差界](proofs/k-bp-fixed-ratio/grid.zh-CN.md) · [复算说明](code/k-bp-fixed-ratio/README.md)
