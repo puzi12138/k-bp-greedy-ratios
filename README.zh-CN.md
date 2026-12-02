@@ -20,7 +20,7 @@ $`\beta=1`$ 时最坏比为零。$`\alpha\le\beta<1`$ 时为 $`(1-\beta)/2`$。$
 
 对每个固定的 $`N\ge3`$、每个正实向量 $`p`$ 以及 $`0\le\beta<\alpha<1`$，只要整数容量满足 $`C^{(n)}/n\to p`$，就有精确的渐近最坏比。证明在同一列容量上构造出逼近下界的实例，每一步的贪心选择都是唯一的。有限多个线性规划可以按指定精度给出上下界。固定标签数后，各标签容量相等能使渐近保证达到最大。[定理与匹配构造](proofs/k-bp-fixed-n-directions/capacity-directions.zh-CN.md) · [等容量为何最优](proofs/k-bp-fixed-n-directions/refinement.zh-CN.md)
 
-例如，三标签等容量、曲率 $`(\alpha,\beta)=(0.9,0.2)`$ 时，渐近最坏比严格介于最优值的 **30.7817% 与 30.8038%** 之间。两个端点都有精确的有理数证书。[区间证明](proofs/k-bp-fixed-n-directions/bracket.zh-CN.md) · [复算说明](code/k-bp-fixed-n-directions/README.md)
+固定任意奇数 $`N\ge3`$ 个等容量标签与曲率 $`0\le\beta\lt\alpha\lt1`$，大容量极限的精确最坏比可由 $`O(N)`$ 个实参数上的最大值求出。每阶段至多需要确定两个自由端点。三标签只需两个实参数和一个单调方程。在曲率 (0.9, 0.2)，极限比严格介于 **0.30792656294111 与 0.30792656294113** 之间。[奇数标签定理与证明](proofs/k-bp-odd-equal-limits/README.zh-CN.md) · [三标签根证书](proofs/k-bp-odd-equal-limits/three-label-two-arc.zh-CN.md) · [先前的有理数界](proofs/k-bp-fixed-n-directions/bracket.zh-CN.md) · [有理数界复算说明](code/k-bp-fixed-n-directions/README.md)
 
 两个标签各有 $`k`$ 个名额时，现有有限公式给出每个正整数 $`k`$ 和全部曲率下的精确最坏比。显式阈值决定哪个构造最坏，一阶修正给出有限容量与大容量极限的差距。在曲率 $`(0.9,0.2)`$ 下，每个标签有两个名额时保证为 **37.78%**，三个名额时为 **36.14%**，等容量极限为 **33.30%**。[有限公式与证明](proofs/k-bp-finite-equal.zh-CN.md)
 
