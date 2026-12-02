@@ -18,7 +18,9 @@ For every fixed $N\ge3$, every positive real vector $p$ and $0\le\beta<\alpha<1$
 
 For three equal labels at $(\alpha,\beta)=(0.9,0.2)$, the limiting guarantee is strictly between **30.7817% and 30.8038%** of optimum. The bounds come from exact rational certificates. [Proof of the interval](proofs/k-bp-fixed-n-directions/bracket.md) · [Reproduction instructions](code/k-bp-fixed-n-directions/README.md)
 
-If two labels each have capacity $k$, the proof gives a lower bound valid for every $k$ and every tie rule. A family of instances approaches that bound within $O(1/k)$. At actual curvatures $(0.9,0.2)$, the sharp limiting guarantee is **33.30%** of the optimum with equal capacities and **31.07%** when capacities can vary freely.
+When both labels have capacity $`k`$, a finite formula gives the sharp ratio for every positive integer $`k`$ and every curvature pair. Explicit thresholds determine the minimizing construction, and the first-order correction quantifies the gap to the large-capacity limit. At curvatures $`(0.9,0.2)`$, the finite guarantee is **37.78%** for two slots per label and **36.14%** for three. The equal-capacity limit is **33.30%**. [Finite formula and proof](proofs/k-bp-finite-equal.md)
+
+With any finite equal capacity and $`\alpha,\beta\lt1`$, adding a label to an even number of labels lowers the sharp guarantee exactly when the previous guarantee exceeds $`1-\alpha`$. [Finite parity theorem](proofs/k-bp-finite-parity.md)
 
 For every fixed label count, the worst-case ratio has a continuous limit as capacities grow in prescribed positive proportions. The proof characterizes which proportions attain the unrestricted guarantee for three or more labels. [Capacity theorems and proofs](proofs/k-bp-capacity-proportions.md) · [Reproduce the examples](code/k-bp-capacity-proportions/README.md)
 

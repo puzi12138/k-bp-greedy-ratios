@@ -4,6 +4,8 @@
 
 [复现说明](../code/k-bp-capacity-proportions/README.md)
 
+下文留下的两标签有限等容量问题已有精确公式，并给出了趋近容量极限的一阶修正。[后续证明](k-bp-finite-equal.zh-CN.md)
+
 后续定理已求得曲率满足 $`0\le\beta<\alpha<1`$ 时，各标签按任意指定正比例扩容的精确渐近最坏比。[两标签](k-bp-fixed-ratio/fixed-ratio.zh-CN.md) · [三个及以上标签](k-bp-fixed-n-directions/capacity-directions.zh-CN.md)
 
 固定各标签容量向量 $`C`$ 和实际曲率 $`(\alpha,\beta)`$，令 $`\Gamma(C)`$ 为贪心值与正最优值之比的下确界。对于两个等容量标签，其极限为
