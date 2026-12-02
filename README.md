@@ -12,6 +12,8 @@ The ratio is zero at $\beta=1$, $(1-\beta)/2$ when $\alpha\le\beta<1$, and $(1-\
 
 If the capacity vector is prescribed in advance, finitely many linear programs give the exact ratio for $\beta<1$. At $\beta=1$ the ratio is zero for every such vector. [Prescribed capacities](proofs/k-bp-fixed-labels.md#2-fixed-capacities-and-a-finite-linear-program) · [Boundary cases](proofs/k-bp-fixed-labels.md#9-the-curvature-boundary)
 
+When the submodular curvature is $`\alpha=1`$, a scalar recursion on the greedy price drops gives the exact finite ratio for every prescribed positive integer capacity vector. The inverse ratio coefficient is the upper envelope of finitely many affine functions of the complementary curvature. For example, the capacities (2, 2, 5) at $`\beta=1/2`$ have sharp ratio **61/279**. [General theorem and examples](proofs/k-bp-alpha-one-capacities/general.md)
+
 ## Prescribed capacity proportions
 
 For every fixed $N\ge3$, every positive real vector $p$ and $0\le\beta<\alpha<1$, the sharp limiting ratio is now known whenever the integer capacities satisfy $C^{(n)}/n\to p$. The proof constructs instances at those same capacities in which every greedy choice is strict. A finite family of linear programs gives bounds at any prescribed accuracy. Among all proportions for the same number of labels, equal capacities maximize the limiting guarantee. [Theorem and matching construction](proofs/k-bp-fixed-n-directions/capacity-directions.md) · [Why equal capacities maximize the guarantee](proofs/k-bp-fixed-n-directions/refinement.md)
