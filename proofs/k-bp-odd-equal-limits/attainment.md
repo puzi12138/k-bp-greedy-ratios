@@ -24,8 +24,7 @@ Write $`R_*`$ for the supremum over bounded profiles. It is finite since $`W\le 
 First consider a feasible profile of positive cost on an unbounded price support. Cap every row price at $`P`$, where $`P\gt \max_j a_j`$. The cutoff prices remain admissible since capping preserves both counts at every $`a_j`$. The cost falls by $`\Delta=\int(p-P)_+\,d\nu(p)\gt 0`$. For $`y\lt P`$, the capped height cut equals the old height cut minus $`\alpha\Delta`$. All changed row prices stay above $`y`$, so their only effect is on the prefix supply. At $`y=P`$, the capped cut is $`W(P)-\alpha\int_{p\gt P}p\,d\nu(p)`$. Above $`P`$ the capped cut is nondecreasing since the prefix supply is zero. Monotone convergence in the comparison terms gives
 
 ```math
-W(P)-\alpha\int_{p\gt P}p\,d\nu(p)\ \longrightarrow\
-\frac\alpha q\left(H+\sum_{j=1}^k a_j\right)\gt \alpha H\ge W.
+W(P)-\alpha\int_{p\gt P}p\,d\nu(p)\ \longrightarrow\ \frac\alpha q\left(H+\sum_{j=1}^k a_j\right)\gt \alpha H\ge W.
 \tag{A2}
 ```
 

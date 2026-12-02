@@ -24,8 +24,7 @@ K=\alpha H-W.
 先看成本为正、价格支撑无界的可行轨迹。取 $`P\gt \max_j a_j`$，将每个行价截到 $`P`$。由于每个截止价上下两侧的计数均保持，截止价仍可行。成本下降 $`\Delta=\int(p-P)_+\,d\nu(p)\gt 0`$。当 $`y\lt P`$ 时，截价后的高度割等于原高度割减 $`\alpha\Delta`$。每个改变的行价仍严格高于 $`y`$，所以只改变前缀供给。当 $`y=P`$ 时，新割为 $`W(P)-\alpha\int_{p\gt P}p\,d\nu(p)`$。在 $`P`$ 以上，新前缀供给为零，高度割非减。对比较列的贡献取单调极限得
 
 ```math
-W(P)-\alpha\int_{p\gt P}p\,d\nu(p)\ \longrightarrow\
-\frac\alpha q\left(H+\sum_{j=1}^k a_j\right)\gt \alpha H\ge W.
+W(P)-\alpha\int_{p\gt P}p\,d\nu(p)\ \longrightarrow\ \frac\alpha q\left(H+\sum_{j=1}^k a_j\right)\gt \alpha H\ge W.
 \tag{A2}
 ```
 
