@@ -1,6 +1,6 @@
 # A mixed-tail construction at capacity ratio $21/20$
 
-[Main results](fixed-ratio.md) · [简体中文](mixed-example.zh-CN.md) · [Exact ratio for proportions close to equality](near-equality.md) · [A certified ratio interval at $`(\alpha,\beta)=(0.9,0.2)`$](small-certificate.md)
+[Main results](fixed-ratio.md) · [简体中文](mixed-example.zh-CN.md) · [Exact ratio for proportions close to equality](near-equality.md) · [A certified ratio interval](small-certificate.md) at $`(\alpha,\beta)=(0.9,0.2)`$
 
 Fix $\alpha=9/10$, $\beta=1/5$, $q=1/10$, and $r=4/5$. Write $w(\theta)=(1-\theta/2)^\alpha$, $I(\theta)=\int_0^\theta w$, $Q=(1-\theta)w$, and $J=I+Q$. For capacity ratio $\rho=21/20$, the envelope obtained by letting the original prefix compete with a tail whose singletons are all bounded by its frozen price is
 

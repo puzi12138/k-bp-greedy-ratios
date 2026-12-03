@@ -1,6 +1,6 @@
 # An explicit threshold for the large-ratio formula
 
-[Main results](fixed-ratio.md) · [简体中文](threshold.zh-CN.md) · [The exact conditional value of a single-label tail](conditional-tail.md) · [An exact two-label formula for sufficiently unequal capacities](large-ratio.md) · [An explicit threshold for $`(\alpha,\beta)=(0.9,0.2)`$](large-certificate.md)
+[Main results](fixed-ratio.md) · [简体中文](threshold.zh-CN.md) · [The exact conditional value of a single-label tail](conditional-tail.md) · [An exact two-label formula for sufficiently unequal capacities](large-ratio.md) · [An explicit threshold](large-certificate.md) for $`(\alpha,\beta)=(0.9,0.2)`$
 
 Fix $`0\le\beta\lt \alpha\lt 1`$ and $`r/q\gt M`$, where $`q=1-\alpha`$, $`r=1-\beta`$, and $`M=\max_\theta(2-\beta I)/J`$. For $`0\le\theta\le1`$, use $`w(\theta)=(1-\theta/2)^\alpha`$, $`I(\theta)=\int_0^\theta w(x)\,dx`$, $`Q(\theta)=(1-\theta)w(\theta)`$, and $`J=I+Q`$. Write
 

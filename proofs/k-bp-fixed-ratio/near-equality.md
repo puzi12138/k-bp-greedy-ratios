@@ -1,6 +1,6 @@
 # Exact ratio for proportions close to equality
 
-[Main results](fixed-ratio.md) · [简体中文](near-equality.zh-CN.md) · [The right derivative at equal capacities](derivative.md) · [An explicit scalar equation for positive supermodular curvature](small-scalar.md) · [A certified ratio interval at $`(\alpha,\beta)=(0.9,0.2)`$](small-certificate.md)
+[Main results](fixed-ratio.md) · [简体中文](near-equality.zh-CN.md) · [The right derivative at equal capacities](derivative.md) · [An explicit scalar equation for positive supermodular curvature](small-scalar.md) · [A certified ratio interval](small-certificate.md) at $`(\alpha,\beta)=(0.9,0.2)`$
 
 Fix $0\le\beta<\alpha<1$ in the positive-tail region $r>qM$, where $q=1-\alpha$, $r=1-\beta$, and $M$ is the equal-capacity coefficient. There is $\delta_0>0$, depending on these curvatures, for which the following formula holds for $0<\delta<\delta_0$. For $F,U\ge0$, let $Y=Y_\delta(F,U)$ be the value at $x=1$ of the solution with $y(0)=0$ to
 

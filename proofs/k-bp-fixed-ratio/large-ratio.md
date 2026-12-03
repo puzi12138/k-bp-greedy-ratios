@@ -1,6 +1,6 @@
 # An exact two-label formula for sufficiently unequal capacities
 
-[Main results](fixed-ratio.md) · [简体中文](large-ratio.zh-CN.md) · [The exact conditional value of a single-label tail](conditional-tail.md) · [An explicit threshold for the large-ratio formula](threshold.md) · [An explicit threshold for $`(\alpha,\beta)=(0.9,0.2)`$](large-certificate.md)
+[Main results](fixed-ratio.md) · [简体中文](large-ratio.zh-CN.md) · [The exact conditional value of a single-label tail](conditional-tail.md) · [An explicit threshold for the large-ratio formula](threshold.md) · [An explicit threshold](large-certificate.md) for $`(\alpha,\beta)=(0.9,0.2)`$
 
 An action assigns an element to a label. A legal assignment contains at most one action per element. The total objective is $h=f+g$, where both components are normalized, nonnegative and monotone, $f$ has diminishing marginals and $g$ has increasing marginals under compatible extensions. The two curvatures are measured on the entire legal domain. Greedy selects a maximum-marginal action that still fits the individual capacities at each step and stops when no feasible action remains.
 

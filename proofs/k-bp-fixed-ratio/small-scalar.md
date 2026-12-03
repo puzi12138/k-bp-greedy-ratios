@@ -1,6 +1,6 @@
 # An explicit scalar equation for positive supermodular curvature
 
-[Main results](fixed-ratio.md) · [简体中文](small-scalar.zh-CN.md) · [Exact ratio for proportions close to equality](near-equality.md) · [The right derivative at equal capacities](derivative.md) · [A certified ratio interval at $`(\alpha,\beta)=(0.9,0.2)`$](small-certificate.md)
+[Main results](fixed-ratio.md) · [简体中文](small-scalar.zh-CN.md) · [Exact ratio for proportions close to equality](near-equality.md) · [The right derivative at equal capacities](derivative.md) · [A certified ratio interval](small-certificate.md) at $`(\alpha,\beta)=(0.9,0.2)`$
 
 Suppose $0<\beta<\alpha<1$ and $r>qM$. Keep $q=1-\alpha$, $r=1-\beta$, the equal-capacity coefficient $M$, and its optimizing angle $\theta_*$. Write $\rho=1+\delta>1$. The following formula gives the exact coefficient $R_\delta=r/\gamma_{1+\delta}$ for all sufficiently small $\delta>0$. It also certifies the coefficient at any particular positive $\delta$ for which the stated realization conditions hold.
 
