@@ -7,31 +7,39 @@ Let $`N=2k+1`$ with $`k\ge1`$. Each label has capacity $`n`$, and an element can
 ## The finite-parameter formula
 
 **Theorem.** For every odd $`N\ge3`$ and $`0\le\beta\lt \alpha\lt 1`$, including the positive-tail region $`\gamma_{2k}^{=}\gt q`$, the sharp limit is
+
+**(1)**
+
 ```math
 \frac{r}{\gamma_N^{=}}
 =1+\mu\alpha+
 \sup\frac{\sum_{j=1}^{D-1}a_j-\mu K}{H}.
-\tag{1}
 ```
 The supremum runs over the scalar trials below. Each of the $`D`$ stages needs at most two free endpoints, so the number of real parameters is $`O(N)`$, independent of the capacities. In exact real arithmetic, each trial requires finitely many scalar operations, powers, logarithms, and univariate polynomial sign tests. Trials yield asymptotically matching families with each prescribed equal capacity $`n`$, strict greedy choices, and the given actual curvatures. The supremum can also be taken as a maximum by admitting $`K=0`$ and allowing the initial piece at that boundary to be affine or of the form $`H-my+A y^2`$. [Attainment and the zero-deficit initial segment](attainment.md)
 
 Choose ordered prices $`1=a_0\ge a_1\ge\cdots\ge a_D=0`$, cumulative costs $`H_0=0,H_1,\ldots,H_D=H\gt 0`$ with $`a_j\le H_j-H_{j-1}\le a_{j-1}`$, and a positive deficit bound $`K`$. Define the obstacle $`G`$ and the height contribution $`g(y)`$ of the extra comparison columns by
+
+**(2)**
+
 ```math
 G(y)=\max_{0\le j\le D}(H_j-jy),\qquad
 g(y)=\sum_{j=1}^{D-1}\{\min(y,a_j/q)-\min(y,a_j)\},\qquad 0\le y\le1 .
-\tag{2}
 ```
 The trial reconstructs a continuous convex function $`J`$ on $`[0,1]`$, above $`G`$ and with $`J(a_j)=H_j-ja_j`$. Extend $`J`$ by zero from 1. It must satisfy the following height inequality, using the right derivative at each price.
+
+**(3)**
+
 ```math
 \mathcal L J(y):=(1+\alpha)J(y)-\alpha yJ'_+(y)
 \ \ge\ F_J(y):=\frac{J(qy)}q-\frac{\alpha^2H}{q}-K-g(y).
-\tag{3}
 ```
 
 For each stage of positive price width, write $`m_j=H_j-H_{j-1}`$. On $`[a_j,a_{j-1}]`$ either set $`J=G`$ throughout, or choose an open interval with endpoints $`a_j\le u_j\lt m_j\lt v_j\le a_{j-1}`$. Set $`J=G`$ outside this interval. On the open interval use
+
+**(4)**
+
 ```math
 \alpha yJ'(y)=(1+\alpha)J(y)-J(qy)/q+\alpha^2H/q+K+g(y).
-\tag{4}
 ```
 Require a contact interval of positive length starting at zero. Compute from left to right, with the incoming value of each arc determined by continuity. Retain the trial if $`J`$ is continuous and convex, has the prescribed contacts and supporting slopes $`-j`$ at $`a_j`$, and satisfies (3). Section 4 gives the finite tests for these conditions. When $`\gamma_{2k}^{=}\le q`$, the previously established even-label recursion gives the same value as (1). [Equal-capacity theorem and the positive-tail threshold](https://github.com/puzi12138/k-bp-greedy-ratios/blob/cdf882df616f94eb1475fa1c04013dfad5fa475c/proofs/k-bp-fixed-n-directions/equal.md)
 
@@ -40,10 +48,12 @@ Require a contact interval of positive length starting at zero. Compute from lef
 The finite standard deadline table has $`Dn`$ greedy rows, with one comparison action due at each row and $`n`$ extra comparison actions due at each row $`jn`$, $`1\le j\lt D`$. An action can still compete at its deadline. The table theorem gives the exact sharp coefficient for every tie rule. Coverage shared between pairs of actions and a complementarity term realize a feasible table. Vanishing private perturbations give strict greedy choices, and an independent pair of actions calibrates the actual curvatures. At fixed nonincreasing row prices $`b_i\ge0`$, the numerator of the inverse coefficient $`r/\Gamma_{N,n}`$ is the sum of all comparison deadline prices, plus $`\mu W`$ for the maximum allowed shared weight $`W`$, minus $`\beta b_1`$. The denominator is the sum of the row prices. [Finite deadline theorem, (E1)–(E2)](https://github.com/puzi12138/k-bp-greedy-ratios/blob/cdf882df616f94eb1475fa1c04013dfad5fa475c/proofs/k-bp-fixed-n-directions/equal.md) · [Fixed-price cut formula, §1](https://github.com/puzi12138/k-bp-greedy-ratios/blob/cdf882df616f94eb1475fa1c04013dfad5fa475c/proofs/k-bp-three-two-level.md#1-eliminating-shared-weights-at-fixed-prices)
 
 Divide counts by $`n`$ and scale prices into $`[0,1]`$. For the corresponding continuous problem, let the row prices of stage $`j`$ form a unit-mass measure $`\nu_j`$ supported on $`[a_j,a_{j-1}]`$, and write $`\nu=\sum_j\nu_j`$. The total row cost is $`H=\int p\,d\nu(p)`$. The extra comparison group at stage $`j\lt D`$ has unit mass and price $`a_j`$. The call function $`J(y)=\int(p-y)_+\,d\nu(p)`$ records the integrated upper tail of the prices. For a cut at height $`y`$, the deficit from the full row supply $`\alpha H`$ is
+
+**(5)**
+
 ```math
 K_\nu(y)=\alpha\int_{p\le y}p\,d\nu(p)
 -\int \min\{(y-p)_+,\,\alpha p/q\}\,d\nu(p)-g(y).
-\tag{5}
 ```
 At a plateau the cut at its beginning leaves all rows of that price below the cut, giving the weak inequality $`p\le y`$ in (5). Both subtracted terms are nondecreasing in $`y`$. Between consecutive row prices the first term is constant. For a discrete profile, maximizing (5) over heights gives exactly the largest deficit from the finite cuts after division by $`n`$.
 
@@ -60,10 +70,12 @@ For the price measures the top $`j`$ units of row mass cost $`H_j`$, so $`J(a_j)
 Conversely, let $`J`$ be convex with the specified contacts and $`J\ge G`$. Extend it to the right by zero from 1 and to the left by $`H-D y`$ from zero. The extensions preserve convexity because $`J\ge0`$, $`J(1)=0`$, $`J(0)=H`$, and $`J\ge H-D y`$. Its right derivative is minus the mass strictly above each price for a measure of total mass $`D`$ on $`[0,1]`$. At each $`a_j`$, the supporting slope $`-j`$ places $`j`$ between the masses strictly above and at or above that price. Distributing boundary atoms in descending stage order assigns the top $`j`$ units to the first $`j`$ stages. This includes repeated prices, zero, and 1. The differences of adjacent contact costs give the total costs of the resulting unit-mass measures.
 
 Fix feasible prices, costs, and $`K\gt 0`$. For a fixed continuous source $`F`$ on $`[0,1]`$, let
+
+**(6)**
+
 ```math
 S_F(y)=\max_{y\le s\le1}
 \left\{(y/s)^cG(s)+y^c\int_y^s\frac{F(u)}{\alpha u^{c+1}}\,du\right\}.
-\tag{6}
 ```
 Here $`c=(1+\alpha)/\alpha`$ and $`0\lt y\le1`$. The integrating factor $`y^{-c}`$ shows that any continuous, locally Lipschitz supersolution of $`\mathcal L X\ge F`$ above $`G`$ dominates $`S_F`$. The choice $`s=y`$ gives $`S_F\ge G`$. Write $`y^{-c}S_F(y)+\int_1^yF(u)/(\alpha u^{c+1})\,du`$ as the running future maximum of the same expression with $`G`$ in place of $`S_F`$. This maximum is nonincreasing, so the upper right derivative of $`S_F`$ is at most $`[(1+\alpha)S_F-F]/(\alpha y)`$. Where $`S_F(y)\gt G(y)`$, a maximizer $`s`$ is separated from $`y`$, and the future maximum is constant on a neighborhood of $`y`$. Equality in the differential bound holds there.
 
@@ -80,10 +92,12 @@ Iterate $`J_0=G`$ and $`J_{h+1}=S_{F_{J_h}}`$ with these endpoint values. The it
 On the price interval $`[a_j,a_{j-1}]`$ the stage means $`m_i=H_i-H_{i-1}`$ for $`i\lt j`$ are at least $`y`$, and the means for $`i\gt j`$ are at most $`y`$. Hence $`G(y)=\sum_i(m_i-y)_+=H_{j-1}-(j-1)y+(m_j-y)_+`$. Its only possible interior corner is $`m_j`$. On each side the nonnegative difference $`J_*-G`$ is convex and vanishes at the exterior price endpoint. If it also vanishes at $`m_j`$, the entire stage is a contact interval. Otherwise its positive set is one open arc containing $`m_j`$. Equation (6) gives equality in (3) along this arc, yielding (4). A zero-width interval has no arc, and a stage mean at a price endpoint gives full contact by convexity. This proves the bound of $`D`$ open arcs in total and at most two free endpoints per stage.
 
 The initial affine piece of $`G`$ has the form $`H-j_*y`$, with $`j_*=\min\{j:H_j=H\}`$. Choose $`\eta\gt 0`$ within that piece with $`D\eta\le K/2`$. Since $`J_*(qy)\le H`$ and $`g(y)\ge0`$, we have $`\mathcal L G-F_{J_*}\ge K/2`$ there. For $`0\lt y\le\eta/2`$ and a choice of $`s\ge\eta`$ in (6), the gain over choosing $`s=y`$ is bounded by
+
+**(7)**
+
 ```math
 (y/\eta)^c [J_*(\eta)-G(\eta)]
 -\frac{K}{2(1+\alpha)}[1-(y/\eta)^c]\le0 .
-\tag{7}
 ```
 The first term follows from (6) at $`\eta`$, and the second from integrating the bound on $`\mathcal L G-F_{J_*}`$ between $`y`$ and $`\eta`$. For the sign use $`J_*(\eta)-G(\eta)\le D\eta`$ and $`2^c-1\gt 1+\alpha`$. A choice of $`s`$ between $`y`$ and $`\eta`$ also gives no gain by the same bound. Thus $`J_*=G`$ on the initial interval $`[0,\eta/2]`$.
 
@@ -98,10 +112,12 @@ Every retained trial produces a feasible call function and the construction of �
 ## 5. A finite-capacity error bound
 
 For every odd $`N\ge3`$ and integer $`n\ge1`$,
+
+**(8)**
+
 ```math
 0\le \frac{r}{\gamma_N^{=}}-\frac r{\Gamma_{N,n}}
 \le \frac{(\alpha-\beta)(1+\alpha)+\beta}{q n}.
-\tag{8}
 ```
 To prove the upper bound, take a near-optimal continuous profile with $`T=\sum_{j\lt D}a_j-\mu K\gt 0`$. Such profiles exist since putting all first-stage mass at price one and all later mass at zero gives inverse coefficient 2, while $`1+\mu\alpha\lt 2`$. The condition $`T\gt 0`$ gives $`a_1\gt 0`$, so rescale to $`a_1=1`$. Cap all prices at $`B=1/q`$. For $`y\lt B`$ this leaves (5) unchanged. At $`y=B`$ the first stage has mass one and contributes at most $`\alpha B`$ to the deficit before counting the extra comparisons. The first extra group contributes exactly $`\alpha B`$ with a minus sign. All other row prices are at most one and contribute nonpositively, since $`B\ge p/q`$ implies their column kernels equal $`\alpha p/q`$. At larger heights the deficit cannot increase. Thus capping preserves the bound $`K`$, and lowering the cost can only improve $`T/H`$.
 

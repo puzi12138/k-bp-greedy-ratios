@@ -12,9 +12,10 @@ s=\left\lceil\frac{(2+\beta)(1+\alpha)}q\right\rceil.
 
 For every integer $`n\gt s`$, the exact ratio at that capacity brackets the limit with relative error at most $`s/n`$ measured against $`\Gamma_{N,n}`$.
 
+**(1)**
+
 ```math
 \boxed{(1-s/n)\Gamma_{N,n}\ \le\ \gamma_N^{\rm eq}\ \le\ \Gamma_{N,n}.}
-\tag{1}
 ```
 
 The interval width is at most $`rs/[n(2-\beta/(kn))]`$, and hence at most $`rs/[n(2-\beta)]`$. The error constant can therefore be chosen independently of $`N`$. In particular, the finite ordered-cut formula gives both endpoints of (1) by evaluating the ratio at a single prescribed integer capacity. [Finite ordered-cut formula](three-ordered-profiles.md)
@@ -23,6 +24,8 @@ The interval width is at most $`rs/[n(2-\beta/(kn))]`$, and hence at most $`rs/[
 
 Use $`n`$ bands of rows in each of $`\lceil N/2\rceil`$ stages, with a nonincreasing nonnegative price $`b_i`$ on each band. Every band $`i`$ has a comparison group of size $`c_o=1`$ due at $`d_o=i`$. At the end of each of the first $`k`$ stages there is an additional group of size $`c_o=n`$. Let $`X_o,Y_o`$ be the two singleton sums for group $`o`$, and let $`w_{io}`$ be the shared coverage from row $`i`$ to that group. These variables are nonnegative. The band-end program maximizes $`V=\sum_o(rX_o+Y_o)`$ subject to
 
+**(2)**
+
 ```math
 \begin{gathered}
 \sum_i b_i=1,\qquad
@@ -30,7 +33,6 @@ w_{io}=0\quad(i\gt d_o),\qquad
 \sum_o w_{io}\le\alpha b_i,\qquad
 \sum_i w_{io}\le\alpha X_o,\\ X_o+Y_o-\sum_{t\le i}w_{to}\le c_o b_i\qquad(i\le d_o).
 \end{gathered}
-\tag{2}
 ```
 
 The time-grid theorem shows that $`R=\max V`$ satisfies $`R\ge r/\gamma_N^{\rm eq}`$. The maximum exists because row prices, shares, and singleton sums are bounded by (2). Setting all first-stage row prices to $`1/n`$, giving its $`2n`$ comparison actions complementarity singleton $`1/n`$, and setting all other weights to zero gives $`R\ge2`$. [Time-grid theorem](../k-bp-fixed-n-directions/time.md)
@@ -41,9 +43,10 @@ Take a maximizer in (2). Delete its first $`s`$ rows and the size-one groups due
 
 Every deleted group contributes at most its deadline price plus its incoming shares, by (2) and $`r\le1`$. A surviving group loses at most the shares it received from the deleted rows. The two charges use disjoint shares and their sum is at most $`\alpha H_0`$. The surviving value $`V_1`$ satisfies
 
+**(3)**
+
 ```math
 V_1\ge R-(1+\alpha)H_0=R H_1+(R-1-\alpha)H_0.
-\tag{3}
 ```
 
 We have $`H_1\gt 0`$. If $`H_1=0`$, all surviving prices and row supplies vanish. Their band-end quote constraints then force every surviving singleton to vanish, in contradiction with (3) and $`R\ge2\gt 1+\alpha`$.
@@ -54,9 +57,10 @@ Write $`a_i`$ for the resulting prices, where $`a_1=b_{s+1}`$. Set the new first
 
 Let $`H'`$ be the new total price and $`A=n/(n-s)`$. The price shifts add $`c-a_D\le c`$, where $`D=\lceil N/2\rceil n`$. Monotonicity of the original prices also gives $`H_0\ge s a_1`$. Thus
 
+**(4)**
+
 ```math
 H'\le A H_1+c,\qquad H_0\ge s a_1.
-\tag{4}
 ```
 
 ## Realization at the prescribed integer capacity
@@ -65,9 +69,10 @@ Use one actual greedy action per row. Replace every size-$`n`$ group by $`n`$ co
 
 On $`R\ge2`$, the increasing function $`(R-1-\alpha)/(R+\beta)`$ is at least $`q/(2+\beta)`$. The definition of $`s`$ and (4) give $`(R-1-\alpha)H_0\ge(R+\beta)c`$. Combined with (3) and $`A\ge1`$, this yields
 
+**(5)**
+
 ```math
 V_1-\beta c\ge R H_1+R c\ge R H'/A.
-\tag{5}
 ```
 
 It follows that $`r/\Gamma_{N,n}\ge R/A`$, while $`R\ge r/\gamma_N^{\rm eq}`$. This proves the first inequality in (1). For the other inequality, the integer-ray theorem gives $`\gamma_N^{\rm eq}=\inf_{\ell\ge1}\Gamma_{N,\ell}`$. [Capacity-direction limit, §3](../k-bp-capacity-proportions.md#3-convergence-for-fixed-capacity-proportions)

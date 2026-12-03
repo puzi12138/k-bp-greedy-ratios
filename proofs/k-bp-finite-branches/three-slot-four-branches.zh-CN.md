@@ -15,12 +15,13 @@
 
 此时 $`0\le\beta_0\lt \beta_{12}\lt \beta_{23}\lt \alpha`$。对 $`0\le\beta\lt 1`$，有
 
+**(A1)**
+
 ```math
 \frac{r}{\Gamma_{3,3}(\alpha,\beta)}=
 \begin{cases}
 R_{\mathrm J},\qquad 0\le\beta\le\beta_0,\\ R_{\mathrm I},\qquad \beta_0\le\beta\le\beta_{12},\\ R_{\mathrm{II}},\qquad \beta_{12}\le\beta\le\beta_{23},\\ R_{\mathrm{III}},\qquad \beta_{23}\le\beta\lt 1 .
 \end{cases}
-\tag{A1}
 ```
 
 相邻两个公式在切换点取同值。当 $`\alpha=\alpha_L`$ 时，第一个区间缩为单点 $`\{0\}`$。下界对每种平局规则成立。同一实际曲率和容量下，严格贪心实例逼近这些下界。当 $`\beta=1`$ 时下确界为零。
@@ -29,19 +30,21 @@ R_{\mathrm J},\qquad 0\le\beta\le\beta_0,\\ R_{\mathrm I},\qquad \beta_0\le\beta
 
 沿用配套证明式 (2) 及式 (4) 的切口 $`C_A,C_B,C_C,C_D`$。当 $`0\le\beta\lt \alpha`$ 时记 $`\mu=1-\beta/\alpha`$。新分支的匹配向量为
 
+**(A2)**
+
 ```math
 b'=(1,c,d,q,q(1-\alpha/2),q^2),\qquad
 c=1-\alpha/6,\qquad d=\frac{24-2\alpha+\alpha^2}{6(4+\alpha)} .
-\tag{A2}
 ```
 
 价格非增，且 $`b_5\lt qd\lt b_4=q`$、$`b_6=qb_4`$，所以式 (4) 所用自变量都取到各步所要求的最小值。由 $`b_4=q b_1`$ 得第一步的两个切口上界相等，由 $`6c=6-\alpha`$ 得第二步切口与它们相等。$`d`$ 的定义使第四步切口也与它们相等。式 (2) 另给出两个上界
+
+**(A3)**
 
 ```math
 \begin{gathered}
 C_E=\alpha(b_1+b_2+b_3)+b_4-b_5+(\alpha/q)b_6,\\ C_F=\alpha(b_1+b_2+b_3+b_4)+b_5-b_6 .
 \end{gathered}
-\tag{A3}
 ```
 
 在式 (A2) 上，因 $`b_6=qb_4`$，有 $`C_E=C_D`$。因 $`b_6\ge qb_5`$，$`C_F`$ 是第五步的真实切口。由 $`2b_5=(2-\alpha)b_4`$ 得 $`C_F=C_D`$。第三步切口比第二步增加 $`\alpha c+5(d-c)\gt 0`$，因为 $`d-c=-\alpha(2-\alpha)/[3(4+\alpha)]`$ 且所用区间内 $`c\gt 5(2-\alpha)/[3(4+\alpha)]`$。第六步切口比第五步增加 $`\alpha q^2/2\gt 0`$。因此其余切口都不小于上述共同值。行价格和与最大共享量分别为
@@ -57,9 +60,10 @@ W'=\frac{\alpha(36-7\alpha-3\alpha^2)}{2(4+\alpha)}.
 
 令 $`L=R_{\mathrm J}-1`$。取 $`M`$ 的各列依次为 $`C_A,\ldots,C_F`$ 中 $`b_1,\ldots,b_6`$ 的系数。其行列式为 $`6\alpha(3\alpha^2+7\alpha-36)/q^2\ne0`$。令 $`w`$ 满足
 
+**(A4)**
+
 ```math
 Mw=(L+\beta,\ L,\ L-3,\ L,\ L,\ L)^{\mathsf T}.
-\tag{A4}
 ```
 
 将式 (A2) 代入得到 $`W'\sum_i w_i=LH'-3d+\beta=\mu W'`$，即 $`\sum_i w_i=\mu`$。若 $`w\ge0`$，用这六个切口上界可得 $`3b_3-\beta b_1+\mu W\le LH`$，所以 $`R_{\mathrm J}`$ 是普适的倒数系数上界。

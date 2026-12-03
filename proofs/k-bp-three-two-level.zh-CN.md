@@ -25,23 +25,29 @@ P(t)=(n-1)[R-1-\mu\alpha+\mu(1+\alpha)t]+n(\mu t-1).
 
 则有精确判据
 
+**(1)**
+
 ```math
 \Gamma_{3,n}=\frac rR
-\quad\Longleftrightarrow\quad t_0\le1\ \land\ P(t_0)\le0 .\tag{1}
+\quad\Longleftrightarrow\quad t_0\le1\ \land\ P(t_0)\le0 .
 ```
 
 判据失败时，$`\Gamma_{3,n}\lt r/R`$。判据成立时，对每个有限实例及每种平局处理有相应下界，同一组整数容量的严格贪心实例能任意逼近它。容量 $`n=1`$ 的值已由[单步截止公式](k-bp-finite-parity.zh-CN.md)给出，其分母系数（即 $`r/\Gamma_{3,1}`$）为 $`\max\{2-\beta,(2+r-\beta)/(1+q)\}`$。
 
 这一区域在 $`\alpha`$ 轴上的投影恰好是 $`[n/(n+1),1)`$。在左端点只有一个 $`\beta`$ 达到该式；其右侧每个 $`\alpha`$ 都对应一段有正长度的 $`\beta`$ 区间。特别地，对**每一个** $`n\ge2`$，以下非空开区间属于式 (1) 的相等情形，且其值严格低于相同 $`n`$ 的两标签最坏比：
 
+**(2)**
+
 ```math
-0\lt 1-\beta\lt \frac1{4n},\qquad 0\lt 1-\alpha\lt \frac{1-\beta}{4}. \tag{2}
+0\lt 1-\beta\lt \frac1{4n},\qquad 0\lt 1-\alpha\lt \frac{1-\beta}{4}.
 ```
 
 式 (1) 覆盖的区域可以更大。例如 $`n=2,\alpha=9/10,\beta=1/5`$ 时得到 $`44/135`$。如果固定任意 $`0\le\beta\lt \alpha\lt 1`$ 再令 $`n\to\infty`$，则
 
+**(3)**
+
 ```math
-\boxed{\displaystyle \gamma_3(1,1,1)\lt \frac{r(1+q)}{2+r}.} \tag{3}
+\boxed{\displaystyle \gamma_3(1,1,1)\lt \frac{r(1+q)}{2+r}.}
 ```
 
 下面给出固定价格时的共享量闭式，然后检验两档价格的全部可行扰动。
@@ -58,10 +64,11 @@ P(t)=(n-1)[R-1-\mu\alpha+\mu(1+\alpha)t]+n(\mu t-1).
 V(b)=B-\beta b_1+\mu W(b).
 ```
 
+**(4)**
+
 ```math
 W(b)=\min_{1\le e\le D}\left\{\alpha\sum_{h\lt e}b_h+
       \sum_o\min\!\left((b_e-p_o)_+,\,\frac{\alpha}{q}p_o\right)\right\}.
-\tag{4}
 ```
 
 这一消元也适用于任何含一个首步截止列的普通串行截止表。在 $`e`$ 固定时，只需把 $`d_o\gt e`$ 的列计入核函数；对这些列 $`b_e-p_o\ge0`$。因此每个切割量都是价格锥上的凹分段线性函数。
@@ -84,17 +91,21 @@ W(b)=\min_{1\le e\le D}\left\{\alpha\sum_{h\lt e}b_h+
 
 任何这样的有限方向在充分小的正 $`\varepsilon`$ 下都可实现。记 $`A=\sum_i a_i,\ C=\sum_i c_i,\ C_-=\sum_i\min(c_i,0)`$。两条取等切割的单侧导数分别为
 
+**(5)**
+
 ```math
 L_1=A+n a_n-C+C_-/q,\qquad
-L_2=-\alpha A+n c_1-C. \tag{5}
+L_2=-\alpha A+n c_1-C.
 ```
 
 第一条中每个尾列的增量为 $`\min(-c_i,\alpha c_i/q)=-c_i+\min(c_i,0)/q`$。第二条在尾段首步检查，尚未使用任何尾行供给；后续尾列能靠本段再分享的总量至多为各自相对尾段首价的价差之和。漏掉此切割会改变临界参数。
 
 写 $`F=V-RH`$，基准点有 $`F=0`$，其单侧导数为
 
+**(6)**
+
 ```math
-F'=(R-1)A-n a_n-(R-1)C+\mu\min(L_1,L_2). \tag{6}
+F'=(R-1)A-n a_n-(R-1)C+\mu\min(L_1,L_2).
 ```
 
 由 (4) 的凹性，全部方向上 $`F'\le0`$ 足以保证全局 $`F\le0`$。若某方向上 $`F'\gt 0`$，充分小的正扰动就给出严格更高的比较系数。整数容量串行定理将这一改进提升为相同容量、相同实际曲率的严格贪心实例。

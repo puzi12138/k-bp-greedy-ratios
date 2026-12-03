@@ -14,11 +14,12 @@ A(\eta)=(1+2\eta/p_{\min})(1+(1+P)\eta).
 
 将 $`B`$ 个价格 $`\eta,\eta(1+\eta),\ldots,\eta(1+\eta)^L`$ 按递减顺序使用，所得系数记为 $`\mathcal R_\eta(p)`$。对每个标签选定截止档 $`D_a\in\{1,\ldots,B\}`$，便得到一个线性规划。允许截止档没有贪心行，并要求标签 $`a`$ 的贪心行都在 $`D_a`$ 或更早的档。只需考虑 $`\max_a D_a=B`$，所以至多有 $`B^N-(B-1)^N\le NB^{N-1}`$ 个规划。若各标签容量相同，可以按截止档重排标签，将数量降到 $`\binom{B+N-2}{N-1}`$。每个规划有 $`O(N^2B^2)`$ 个变量和约束。精确最优值给出
 
+**(G1)**
+
 ```math
 \mathcal R_\eta(p)\le\mathcal R(p)\le A(\eta)\mathcal R_\eta(p),
 \qquad
 \frac{r}{A(\eta)\mathcal R_\eta(p)}\le\gamma(p)\le\frac{r}{\mathcal R_\eta(p)}.
-\tag{G1}
 ```
 
 区间宽度至多 $`r[A(\eta)-1]/2`$。给定绝对误差 $`\varepsilon`$，只需预先选取 $`O_{p,\alpha,\beta}(\varepsilon^{-1}\log(1/\varepsilon))`$ 档。等价地，使用 $`B`$ 档的截断误差为 $`O_{p,\alpha,\beta}(\log B/B)`$。证明允许多个标签共用一个价格档，包括它们的最后贪心行同价的情形。
@@ -43,30 +44,33 @@ r(b_{d_o}+\ell_o)\le b_{d_o}+(1-\beta/\alpha)\ell_o.
 
 删去前缀的质量小于每个标签容量，所以删去的比较列都在对应贪心行所在档截止。它的单位有效比较值至多为行价格加覆盖损失。被删行提供的共享量至多为 $`\alpha H_{\rm hi}`$，每份共享量至多支出一次，用于删列的损失或保留列的价值扣减。因此保留的比较值满足
 
+**(G2)**
+
 ```math
 V'\ge R_0-(1+\alpha)H_{\rm hi}\ge R_0 H'.
-\tag{G2}
 ```
 
 若 $`H'=0`$，所有保留的正质量贪心行价格为零。各保留比较列的截止价也为零，无论截止来自同元素被占用还是标签满载。由曲率界，其损失均为零。这使 $`V'=0`$，与 $`V'\ge R_0-(1+\alpha)>0`$ 矛盾，故 $`H'>0`$。
 
 对每个标签 $`a`$，把删去的质量 $`\delta_a`$ 补回该标签最后一个正质量贪心档。这些贪心行没有同元素比较动作，所在档不晚于 $`D_a`$。原比较列保留截止和共享分配，比较质量仍满足各标签容量。记新增的贪心收益为 $`H_{\rm add}`$。若标签 $`a`$ 的最后保留占用档价格为 $`b`$，则其余下 $`p_a-\delta_a`$ 单位质量的价格都至少为 $`b`$。因此
 
+**(G3)**
+
 ```math
 H_{\rm add}\le H'\sum_{a=1}^N\frac{\delta_a}{p_a-\delta_a}
 \le\frac{2t}{p_{\min}}H',
 \qquad
 \frac{V'}{H'+H_{\rm add}}\ge\frac{R_0}{1+2/(T p_{\min})}.
-\tag{G3}
 ```
 
 补足容量的价格剖面满足上界 $`V'\le U(H'+H_{\rm add})`$。结合 (G2) 和 $`t\le p_{\min}/2`$，得到
+
+**(G4)**
 
 ```math
 R_0\le (1+\alpha)(1-H')+2U H',
 \qquad
 H'\ge \frac{q}{r+U}.
-\tag{G4}
 ```
 
 这里使用了 $`R_0-(1+\alpha)\ge q`$ 和 $`2U-(1+\alpha)=r+U`$。同比缩放所有价格和损失，使补足容量后的贪心收益重新等于一。缩放后的最高价格至多为 $`(r+U)T/q`$。取 $`T=1/\eta`$，最高价格便不超过网格顶价。
@@ -75,9 +79,10 @@ H'\ge \frac{q}{r+U}.
 
 把每个价格向上舍入到最近的网格点，等于或低于 $`\eta`$ 的价格舍入为 $`\eta`$。增量 $`\Delta_i=\widehat b_i-b_i`$ 满足 $`\Delta_i\le\eta+\eta b_i`$。由于归一化剖面的贪心总质量为 $`P`$、收益为一，
 
+**(G5)**
+
 ```math
 \sum_{i,a,k}m_{iak}\Delta_i\le (1+P)\eta.
-\tag{G5}
 ```
 
 将每列损失改为 $`\widehat\ell_o=(\ell_o-\Delta_{d_o})_+`$。若 $`\ell_o\ge\Delta_{d_o}`$，普通列的初始比较价 $`b_{d_o}+\ell_o`$ 保持不变，各较早档的贪心价格弱增。若 $`\ell_o<\Delta_{d_o}`$，新初始价等于舍入后的截止价，无需共享。需求弱减，有效比较值的增量为
@@ -121,9 +126,10 @@ H'\ge \frac{q}{r+U}.
 
 对正方向 $`p,p'`$，记 $`a_-=\min_a p'_a/p_a`$、$`a_+=\max_a p'_a/p_a`$。把整个剖面的质量乘以 $`a_-`$，并在每个标签的截止档补上质量 $`p'_a-a_-p_a`$ 的贪心行，无需这些行有同元素比较动作。原截止档依然有效，比较值乘以 $`a_-`$。由 $`p_a b_{D_a}`$ 至多为标签 $`a`$ 的贪心收益，新贪心收益至多为 $`a_+H`$。双向使用这个变换，得到
 
+**(G6)**
+
 ```math
 \frac{a_-}{a_+}\mathcal R(p)\le\mathcal R(p')\le\frac{a_+}{a_-}\mathcal R(p).
-\tag{G6}
 ```
 
 该不等式也适用于固定网格。因此，只要各坐标有足够精确的界，就可将有理证书转用于任意正实容量方向。
@@ -141,11 +147,12 @@ s=\min\{t,\alpha'q/(\alpha q'),tc/c'\},\qquad
 
 利用总损失界 $`\sum_o m_o\ell_o\le\alpha H`$ 和 $`\sum_{o\ \mathrm{common}}m_o b_{d_o}\le H`$，得到
 
+**(G7)**
+
 ```math
 \mathcal R_{\alpha',\beta'}(p)\ge\mathcal R_{\alpha,\beta}(p)
 -\left[|\beta'-\beta|+\kappa+
 \alpha\left(1-s+\max\left\{|\beta'/\alpha'-\beta/\alpha|,|\beta'-\beta|\right\}\right)\right].
-\tag{G7}
 ```
 
 其中普通列每单位质量的有效收益至多下降 $`(1-s+|\beta'/\alpha'-\beta/\alpha|)\ell_o`$，共同列至多下降 $`(|\beta'-\beta|+\kappa)b_{d_o}+(1-s+|\beta'-\beta|)\ell_o`$。交换两对曲率即可得到反向界。在上述曲率范围内，两对曲率趋近时，方括号项趋于零。这个变换同样保留任何固定网格。因此，若实参数可用足够精确的有理界表示，即可得到任意窄的认证区间。

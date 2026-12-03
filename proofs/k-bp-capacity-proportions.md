@@ -207,19 +207,21 @@ Let $`N\ge2`$, and let $`\Gamma(C;\alpha,\beta)`$ be the infimum of the greedy v
 
 Fix $`(\alpha,\beta)\in[0,1]^2`$. For every $`u\in(0,\infty)^N`$ there is a common limit $`\gamma(u;\alpha,\beta)`$ for all positive integer capacity sequences $`C^{(k)}`$ satisfying $`C^{(k)}/k\to u`$. The limit is continuous on $`(0,\infty)^N`$ and unchanged by scaling $`u`$ by a positive constant. For a positive integer vector $`c`$, it satisfies
 
+**(1)**
+
 ```math
 \gamma(c;\alpha,\beta)=\lim_{k\to\infty}\Gamma(kc;\alpha,\beta)
 =\inf_{\ell\ge1}\Gamma(\ell c;\alpha,\beta).
-\tag{1}
 ```
 
 For every integer $`n\ge1`$ and $`C'\ge nC`$ componentwise,
+
+**(2)**
 
 ```math
 \Gamma(C';\alpha,\beta)\le
 \Gamma(C;\alpha,\beta)
 \left[1+\sum_{j=1}^N\left(\frac{C'_j}{nC_j}-1\right)\right].
-\tag{2}
 ```
 
 ### 3.1. Replicating a greedy trajectory
@@ -259,11 +261,12 @@ Give the actions of the complete interleaved trajectory strictly decreasing posi
 
 Let $`A^{(k)}/k\to u>0`$ and $`B^{(\ell)}/\ell\to v>0`$ for two capacity sequences. For fixed $`k`$, take $`C=A^{(k)}`$, $`C'=B^{(\ell)}`$ and $`n=\min_j\lfloor B_j^{(\ell)}/A_j^{(k)}\rfloor`$ in (2). Sending $`\ell`$ to infinity and then letting $`k`$ approach a subsequence realizing its limit inferior gives, with $`\lambda=\min_j v_j/u_j`$,
 
+**(3)**
+
 ```math
 \limsup_{\ell\to\infty}\Gamma(B^{(\ell)};\alpha,\beta)
 \le \liminf_{k\to\infty}\Gamma(A^{(k)};\alpha,\beta)
 \left[1+\sum_{j=1}^N\left(\frac{v_j}{\lambda u_j}-1\right)\right].
-\tag{3}
 ```
 
 Indeed, for fixed $`k`$, $`n/\ell\to\min_j v_j/A_j^{(k)}`$, so the factor on the right of (2) tends to the corresponding expression for $`u=A^{(k)}/k`$. That expression is continuous for positive vectors. Taking the same sequence twice and then taking two sequences with $`v=u`$ proves existence and independence of the limit. When $`v`$ is a positive multiple of $`u`$, the factor in (3) is one in both directions. For $`v\to u`$, the factor and its counterpart with $`u,v`$ interchanged both tend to one. Since all ratios are bounded by one, (3) proves continuity.
@@ -616,17 +619,19 @@ The proof uses the stepwise extraction and the finite-stage variational maximum 
 
 Add zero-valued elements to fill all capacities along the given greedy path. Cut the path at the steps where the first $`K=N-1`$ labels fill, and let $`m_j`$ be the number of steps in early stage $`j`$. Only the last label is available during the remaining $`d`$ steps. Let $`P_j`$ be the set of real comparison actions in the two types of columns of stage $`j`$, omitting the artificial zero columns. The set $`D`$ consists of the $`\ell`$ real comparison actions remaining at the start of the last stage. Each comparison action occurs at most once, and $`\ell\le d`$. Since an optimal assignment contains at most the sum of the capacities,
 
+**(P1)**
+
 ```math
 |P_j|\le2m_j,\qquad
 \ell+\sum_{j=1}^K|P_j|\le d+\sum_{j=1}^K m_j .
-\tag{P1}
 ```
 
 For one stage write $`m=m_j`$, $`P=|P_j|`$, and let $`V`$ be the total price of these $`P`$ actions at the start of the stage. A comparison price is the remaining coverage singleton plus the $`g`$-singleton in the stepwise representation. Let $`D'`$ be their total shared coverage from greedy steps in their own stage, and $`H_t`$ the sum of the nonincreasing greedy prices $`b_i`$ over the first $`t`$ steps of the stage, using local step indices. These $`b_i`$ are the running minima of the actual greedy gains from the start of the full path. For $`t<m`$, take $`E_t`$ to be the steps up to $`t`$ at which a real comparison action reaches its same-element cutoff. Record each of those price values at its cutoff, and record the other prices just before step $`t+1`$. The total recorded price is at most $`\sum_{i\in E_t}b_i+(P-|E_t|)b_{t+1}\le H_t+(P-t)b_{t+1}`$. The total price decrease from the start of the stage is at most $`\min\{\alpha H_t,D'\}`$. Thus
 
+**(P2)**
+
 ```math
 V\le H_t+(P-t)b_{t+1}+\min\{\alpha H_t,D'\}\qquad(0\le t\lt m).
-\tag{P2}
 ```
 
 Suppose $`P/m\le2-\eta`$ for some $`\eta>0`$, and put $`\eta'=\min\{\eta,q/2\}`$. We can replace $`P-t`$ in (P2) by $`u_t=(2-\eta')m-t`$. For every $`t<m`$ we have $`u_t\ge2-\eta'>1+\alpha`$, including the case $`m=1`$. If $`H_m=0`$, then $`V=D'=0`$ and the stage has scale zero. Otherwise set $`k_0=D'/\alpha`$ and choose $`\theta`$ and $`\lambda`$ as in (F2), so $`k_0=\lambda I(\theta)`$ and $`H_m=\lambda J(\theta)`$. Let $`y_V(s)`$ solve
@@ -639,12 +644,13 @@ The flow is nondecreasing and its derivative on a time interval of length $`v`$ 
 
 As the slopes of the flow's right-hand side in $`y`$ lie in $`[-1-\alpha,-1]`$, we also have $`y'_V(s)\ge V e^{-(1+\alpha)s}`$. The difference $`z=y_{2\lambda}-y_V`$ satisfies $`z\ge0`$ and $`z'\le(2\lambda-V)-z`$, so $`z(\log2)\le(2\lambda-V)/2`$. It is at least $`y_V(s_*)-y_V(\log2)`$ because $`y_{2\lambda}(\log2)=H_m\ge y_V(s_*)`$. Integrating the derivative lower bound yields
 
+**(P3)**
+
 ```math
 2\lambda-V\ge\omega_\eta V,\qquad
 \omega_\eta=2(s_*-\log2)e^{-(1+\alpha)s_*},\qquad
 2\lambda-V\ge c_\eta\lambda,\qquad
 c_\eta=\frac{2\omega_\eta}{1+\omega_\eta}>0 .
-\tag{P3}
 ```
 
 Normalize the actual greedy value to one. Write $`\mathcal A,\mathcal B`$ for the numerator and denominator in (F2) at the extracted feasible point. In particular $`\mathcal B=\sum_j H_{m_j}+\tau_0`$, with $`\tau_0=\int_0^1\max\{qW,(W-L)e^{-\alpha x}\}\,dx`$. Write $`G=\sum_{o\in D}g(\{o\})`$ and let $`T`$ be the actual final stage gain. The final stage estimate gives $`T\ge\tau_G`$, where
@@ -656,30 +662,33 @@ Normalize the actual greedy value to one. Write $`\mathcal A,\mathcal B`$ for th
 
 In the ordinary stage comparison (F2), the term $`2\lambda_j`$ bounds the initial total price $`V_j`$. Using $`V_j`$ instead preserves the bound on the comparison objective. It gives $`r h(O)\le\mathcal A+G-\sum_j(2\lambda_j-V_j)`$. Also $`\mathcal B+c_\alpha G\le1`$. Consequently
 
+**(P4)**
+
 ```math
 \begin{aligned}
 R_N-rh(O)\ \ge{}&
 (R_N\mathcal B-\mathcal A)+\sum_j(2\lambda_j-V_j)\\
 &+(R_Nc_\alpha-1)G+R_N(1-\mathcal B-c_\alpha G).
 \end{aligned}
-\tag{P4}
 ```
 
 The four terms on the right are nonnegative and $`R_Nc_\alpha>1`$. Along any sequence approaching $`\Gamma_N`$, (P4) gives $`G\to0`$, $`\mathcal B\to1`$, and $`2\lambda_j-V_j\to0`$ for every early stage. It also gives $`T-\tau_G\to0`$, since $`0\le T-\tau_G\le1-\mathcal B-c_\alpha G`$. The extracted parameters are bounded by (F1), $`J\ge2^{-\alpha}`$, and $`\tau_0\ge qW`$. Every accumulation point is a maximizer of (F2) with denominator one. At such a point all $`\lambda_j>0`$. A zero-scale stage has no incident transfers, and deleting it preserves the quotient for $`N-1`$ labels, contrary to $`R_{N-1}<R_N`$. Compactness therefore keeps all $`\lambda_j`$ uniformly above zero along the sequence. Equation (P3) now implies $`|P_j|/m_j\to2`$ for every early stage. Writing $`m=\sum_{j=1}^K m_j`$ and applying (P1) gives
 
+**(P5)**
+
 ```math
 d-\ell\ge(1-o(1))m.
-\tag{P5}
 ```
 
 The last label has capacity at least $`d`$, and the total capacity is $`m+d`$. Its share is therefore at least $`1/2-o(1)`$ along every nearly tight sequence.
 
 We can quantify the separation when the maximum capacity share is at most $`1/2-\epsilon`$ for a fixed $`\epsilon>0`$. Equation (P1) shows that the sum of the deficits $`2m_j-|P_j|`$ is at least $`m-d\ge2\epsilon(m+d)`$. Some stage therefore has $`|P_j|\le(2-2\epsilon)m_j`$. Let $`\lambda`$ be its scale and put $`C=2+(\alpha-\beta)(2/q+1)`$. After deleting this stage and its incident transfers from the extracted parameter vector, the tail cost increases by at most $`c_\alpha l_j\le\alpha c_\alpha\lambda Q_j`$, which is at most the removed stage cost $`\lambda J_j`$. The lost numerator is at most $`C\lambda`$, by the incoming and outgoing bounds in (F1). The remaining parameters satisfy (F1) for $`N-1`$ labels. If their denominator is zero, their numerator is zero as well. Thus $`\mathcal A\le R_{N-1}\mathcal B+C\lambda`$, and (P4) and $`R_{N-1}c_\alpha>1`$ imply
 
+**(P6)**
+
 ```math
 R_N-\frac{r h(O)}{h(S)}
 \ge\frac{c_{2\epsilon}}{c_{2\epsilon}+C}\,(R_N-R_{N-1}).
-\tag{P6}
 ```
 
 Indeed, the normalized deficit is at least both $`c_{2\epsilon}\lambda`$ and $`R_N-R_{N-1}-C\lambda`$.
@@ -690,10 +699,11 @@ Suppose $`r/q>R_N`$. The restricted maximum in (F2) with $`W=L=0`$ is strictly b
 
 The first $`\ell`$ steps of the final stage already earn at least $`\tau_G`$. Indeed, apply the final stage potential on just those $`\ell`$ steps with comparison set $`D`$. A comparison action remains feasible until greedy selects it, and after $`s<\ell`$ steps the number of remaining comparison actions is at least $`\ell-s`$. Before any additional step, let $`Z\le T`$ be the gain so far and $`X\le Z`$ the part earned from selecting members of $`D`$. The final stage marginal certificate gives a lower bound $`A_0-\alpha(Z-X)-X\ge A_0-T`$ on the total remaining comparison marginals. If all comparison actions have been selected, this lower bound is nonpositive. At every additional step the greedy gain is therefore at least $`(A_0-T)_+/\ell`$. It follows that
 
+**(P7)**
+
 ```math
 T\ge\tau_G+\frac{d-\ell}{\ell}(A_0-T)_+,\qquad
 T-\tau_G\ge\left(1-\frac{\ell}{d}\right)(A_0-\tau_G).
-\tag{P7}
 ```
 
 The second inequality follows by rearranging the first when $`T<A_0`$, and directly when $`T\ge A_0`$. Since $`T-\tau_G\to0`$ and $`A_0-\tau_G`$ stays positive, $`\ell/d\to1`$. Equation (P5) then forces $`d/m\to\infty`$. The last label has capacity at least $`d`$, and the other label capacities sum to at most $`m`$. This proves the necessary unbounded imbalance.
@@ -702,15 +712,18 @@ The second inequality follows by rearranging the first when $`T<A_0`$, and direc
 
 Assume $`r/q\le R_N`$ and $`\xi\ge1/2`$. Choose an optimal point in (F2) with $`W=L=0`$ and all early transfers directed to the next stage, as in the backward recursion. Each receiving stage uses its incoming bound with equality. The scales are positive by strict increase in the label count. Thus
 
+**(P8)**
+
 ```math
 \frac{\lambda_{j+1}}{\lambda_j}
 =\frac{qQ(\theta_j)}{2-I(\theta_{j+1})}\le q\qquad(1\le j\lt K).
-\tag{P8}
 ```
 
 In particular $`\theta_j<1`$ for $`j<K`$. Put a label of maximum limiting proportion last and order the others by nondecreasing limiting proportion. For a given capacity vector in the sequence, use $`m_j=C_j^{(k)}`$ steps on early label $`j`$. Use the within-stage and adjacent-stage coverage construction of (F2), with $`p_j/m_j\to\theta_j`$. Multiply each prescribed transfer by $`1-\delta`$, with $`\delta>0`$ fixed while taking $`k\to\infty`$. This leaves strict slack for discretization on every positive row and column budget. If $`\theta_K=1`$, we may still take $`p_K<m_K`$ tending to that fraction, since the final early stage has no transfer out.
 
 In stage $`j`$, the minimum designated gain before the tie bonuses is $`(\lambda_j/m_j)[w(\theta_j)+o(1)]`$. Through the greedy path the $`g`$ comparison price is its singleton, since the designated greedy actions carry no complementarity weights. A candidate of stage $`j+1`$ before it receives coverage has singleton value at most $`\lambda_{j+1}/(q m_{j+1})`$. This follows from the incoming shared weight bound in the finite construction. By (P8) and $`m_j/m_{j+1}\le1+o(1)`$,
+
+**(P9)**
 
 ```math
 \frac{\lambda_{j+1}}{q m_{j+1}}
@@ -718,7 +731,6 @@ In stage $`j`$, the minimum designated gain before the tie bonuses is $`(\lambda
 \frac{Q(\theta_j)}{2-I(\theta_{j+1})}
 \le (1+o(1))\frac{\lambda_j}{m_j}
 \frac{w(\theta_j)}{2-I(1)} .
-\tag{P9}
 ```
 
 The denominator $`2-I(1)`$ exceeds one. Thus future candidates are strictly below the current greedy prices for large $`k`$. For stages later than $`j+1`$ their bound only improves, by the factors at most $`q`$ for the scales and the nondecreasing limiting stage sizes. Earlier comparison actions have already been blocked by their element or their label. Current-stage comparisons are those of the finite-stage construction, with diminishing local coverage after the incoming shares have been covered. Vanishing, strictly ordered private bonuses force the early greedy path. Two independent small actions on the first label can witness both actual curvatures, as in the construction of (F2).

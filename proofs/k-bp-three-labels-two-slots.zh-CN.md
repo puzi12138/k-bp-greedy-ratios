@@ -25,11 +25,12 @@ A=(2+q)/3,\qquad L=(3+q)/4,\qquad z_L=q^2(2-L).
 
 则
 
+**(1)**
+
 ```math
 \Gamma_{3,2}
 =\frac{r}{\displaystyle\max_{(x,y,z,w)\in\mathcal P}
        \left(1+\frac{2x-\beta+\mu w}{1+x+y+z}\right)} .
-\tag{1}
 ```
 
 该下界对任意平局处理成立。在上述任一曲率对下，可以用实际曲率保持不变且每步选择唯一的实例逼近此下界。其余曲率范围已有证明。若 $`\beta=1`$，则最坏比为零。若 $`\alpha\le\beta\lt 1`$，则为 $`r/(2-\beta/2)`$。若 $`\alpha=1`$ 且 $`\beta\lt 1`$，则为 $`r/(2+r-\beta/2)`$。[三标签的曲率边界证明](k-bp-three-two-level.zh-CN.md#6-曲率边界)
@@ -68,24 +69,27 @@ D=\alpha(1+x).
 
 分别使用 $`m`$ 中的两项得
 
+**(2)**
+
 ```math
 W\le U+kT,\qquad W\le V+kT-y/q,\qquad W\le D+2y-T.
-\tag{2}
 ```
 
 第一个上界使用 $`m(1,x)\le1-x`$，并把 $`W_1,W_2`$ 中含末两步价格的项用 $`k`$ 乘以其价格来界定。第二个上界使用 $`m(1,x)\le1-x`$、$`m(1,y)\le1-y`$、$`m(x,y)\le x-y`$，含 $`z`$ 的项均以 $`kz`$ 为上界。第三个来自 $`m(y,z)\le y-z`$。将后两项按权重 $`2q/(1+2q)`$、$`1/(1+2q)`$ 取平均，消去 $`y`$，得到
 
+**(3)**
+
 ```math
 W\le \widehat W(x,T)=
  \min\left\{U+kT,\frac{D+2qV+(1-2q)T}{1+2q}\right\}.
-\tag{3}
 ```
 
 式 (3) 的两条直线交于
 
+**(4)**
+
 ```math
 T_\ast(x)=q\bigl[D+2qV-(1+2q)U\bigr]\ge0 .
-\tag{4}
 ```
 
 确实，对 $`x\in[0,1]`$ 有 $`D\ge U`$ 且 $`V\ge U`$。第一条直线的斜率比第二条大 $`1/[q(1+2q)]`$，所以在 $`[0,T_\ast]`$ 上取第一项，在 $`[T_\ast,\infty)`$ 上取第二项。
@@ -96,10 +100,11 @@ T_\ast(x)=q\bigl[D+2qV-(1+2q)U\bigr]\ge0 .
 
 余下五组 $`(x,T)`$ 为
 
+**(5)**
+
 ```math
 (1,0),\quad (A,0),\quad (1,2q),\quad
 (A,q(1+q)A),\quad (L,q+z_L).
-\tag{5}
 ```
 
 它们恰是表中五组价格各自取 $`T=y+z`$ 得到的点。

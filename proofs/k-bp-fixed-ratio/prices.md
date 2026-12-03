@@ -25,9 +25,10 @@ $$
 
 A common column always has $d_o=i$. For each column choose a scalar $\ell_o$, the coverage received per unit mass from greedy rows strictly before the column ceases to be available. In a common column, this includes coverage received within its own level before that column is selected. Require
 
+**(1)**
+
 $$
 0\le\ell_o\le\frac{\alpha}{q}b_{d_o}.
-\tag{1}
 $$
 
 Write $x_+=\max(0,x)$. The cumulative requirements per unit mass at the start and end of level $i$ are $U_o^-(i)$ and $U_o^+(i)$. For an ordinary column set
@@ -46,27 +47,30 @@ $$
 
 The cumulative budget conditions are
 
+**(2)**
+
 ```math
 \sum_o m_o U_o^-(i)\le\sum_{h\lt i}s_h,\qquad
 \sum_o m_o U_o^+(i)\le\sum_{h\le i}s_h
 \qquad(1\le i\le B).
-\tag{2}
 ```
 
 The greedy value is $H=\sum_{i,a,k}m_{iak}b_i>0$. The effective comparison value, which includes a factor of $r$, is
 
+**(3)**
+
 ```math
 V=\sum_{o\ {\rm ordinary}}m_o\,[b_{d_o}+(1-\beta/\alpha)\ell_o]
 +r\sum_{o\ {\rm common}}m_o\,(b_{d_o}+\ell_o).
-\tag{3}
 ```
 
 **Theorem.** With the supremum over all the data above,
 
+**(4)**
+
 $$
 \boxed{\qquad \gamma(1,\rho)=\frac{r}{\mathcal R(1,\rho)},\qquad
 \mathcal R(1,\rho)=\sup \frac{V}{H}.\qquad}
-\tag{4}
 $$
 
 For a fixed number of price levels, each level has six row types, and there are at most two additional independent columns. The masses, prices, and column losses determine all the constraints. The lower bound applies to every greedy tie rule. The reverse construction can make every choice on the specified greedy path strict. The constraints are homogeneous in the prices and losses, so one can impose $H=1$.
@@ -127,9 +131,10 @@ $$
 
 Its initial density is $x_o+y_o=b_{d_o}+\ell_o$, and $r x_o+y_o=b_{d_o}+(1-\beta/\alpha)\ell_o$. For a common column at level $j$ use
 
+**(5)**
+
 $$
 x_o=\ell_o/\alpha,\qquad F_o=q\ell_o/\alpha,\qquad g_o^*=b_j-F_o.
-\tag{5}
 $$
 
 Here $`F_o`$ is the residual coverage after all assigned shared resources have been covered. Before the designated selection block its required $`g`$ singleton is $`r g_o^*`$, so the initial price is $`x_o+r g_o^*=v_o`$. At selection, its target gain is $`F_o+g_o^*=b_j`$.
@@ -138,10 +143,11 @@ Here $`F_o`$ is the residual coverage after all assigned shared resources have b
 
 For each positive-mass type, use $`nm+O(1)`$ main elements for mass $`m`$. Their actual per-action values are the price densities divided by $`n`$. Before each common block insert one trigger action on a separate element with the same greedy label. Fix such a block at level $`j`$, write $`u`$ for the number of its chosen main actions and $`t\in\{0,1\}`$ for whether the trigger has been chosen, and give this block an independent component
 
+**(6)**
+
 ```math
 G_{\rm group}(u,t)=
 \frac{g_o^* u+(b_j+\beta g_o^*)t-\beta g_o^*{\bf1}_{u+t\gt 0}}{n}.
-\tag{6}
 ```
 
 This is a modular function minus a coverage term, and its marginals increase. A main action has singleton $`r g_o^*/n`$ and largest marginal $`g_o^*/n`$. The trigger has singleton $`b_j/n`$ and largest marginal at most $`(b_j+\beta g_o^*)/n`$. Since $`g_o^*\le b_j`$, its singleton is at least $`r`$ times its largest marginal. Along the specified path no main action of the block is selected before the trigger. Its main actions therefore have the smaller $`g`$ price before the trigger and the larger one afterwards. Selecting the entire common block for comparison without its trigger incurs only one deduction $`\beta g_o^*/n`$.

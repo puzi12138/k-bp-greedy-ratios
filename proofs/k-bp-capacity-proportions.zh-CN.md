@@ -207,19 +207,21 @@ A_{t+1}=A_t+\frac{C-(1+\alpha)A_t}{2k-t},\qquad 0\le t\lt k .
 
 固定 $`(\alpha,\beta)\in[0,1]^2`$。对每个 $`u\in(0,\infty)^N`$，所有满足 $`C^{(k)}/k\to u`$ 的正整数容量向量序列都有相同的极限 $`\gamma(u;\alpha,\beta)`$。这个极限在 $`(0,\infty)^N`$ 上连续，只取决于 $`u`$ 的比例。对正整数向量 $`c`$，还有
 
+**(1)**
+
 ```math
 \gamma(c;\alpha,\beta)=\lim_{k\to\infty}\Gamma(kc;\alpha,\beta)
 =\inf_{\ell\ge1}\Gamma(\ell c;\alpha,\beta).
-\tag{1}
 ```
 
 若整数 $`n\ge1`$ 且 $`C'`$ 各坐标均不小于 $`nC`$ 的对应坐标，则
+
+**(2)**
 
 ```math
 \Gamma(C';\alpha,\beta)\le
 \Gamma(C;\alpha,\beta)
 \left[1+\sum_{j=1}^N\left(\frac{C'_j}{nC_j}-1\right)\right].
-\tag{2}
 ```
 
 ### 3.1. 复制贪心轨迹
@@ -259,11 +261,12 @@ U_{n,w,A}(X)
 
 取两组容量序列 $`A^{(k)}/k\to u>0`$、$`B^{(\ell)}/\ell\to v>0`$。对每个固定 $`k`$，在 (2) 中取 $`C=A^{(k)}`$、$`C'=B^{(\ell)}`$、$`n=\min_j\lfloor B_j^{(\ell)}/A_j^{(k)}\rfloor`$。先令 $`\ell`$ 趋于无穷，再令 $`k`$ 沿实现下极限的子序列趋于无穷。以 $`\lambda=\min_j v_j/u_j`$ 记两方向的最小坐标比，得到
 
+**(3)**
+
 ```math
 \limsup_{\ell\to\infty}\Gamma(B^{(\ell)};\alpha,\beta)
 \le \liminf_{k\to\infty}\Gamma(A^{(k)};\alpha,\beta)
 \left[1+\sum_{j=1}^N\left(\frac{v_j}{\lambda u_j}-1\right)\right].
-\tag{3}
 ```
 
 具体地，固定 $`k`$ 时 $`n/\ell\to\min_j v_j/A_j^{(k)}`$，故 (2) 的乘数趋近于将 $`u`$ 换作 $`A^{(k)}/k`$ 后的相应表达式。该表达式在各坐标为正时连续。先令两组序列相同，再取两组具有同方向 $`v=u`$ 的不同序列，便分别得到极限存在及同一比例的极限唯一。当 $`v`$ 是 $`u`$ 的正倍数时，两个方向的乘数都是一。当 $`v\to u`$ 时，式 (3) 的乘数及互换 $`u,v`$ 后的乘数都趋于一。由于近似比至多为一，极限关于正容量比例连续。
@@ -613,17 +616,19 @@ r/q\le R_N \qquad\text{and}\qquad \xi\ge\tfrac12 .
 
 补入零值元素，使给定贪心轨迹填满全部容量。在最先满载的 $`K=N-1`$ 个标签各自满载时切分轨迹，记第 $`j`$ 个早期阶段的步数为 $`m_j`$。余下 $`d`$ 步中只有最后一个标签可用。令 $`P_j`$ 为阶段 $`j`$ 两类比较列中的实际比较动作集合，去掉补齐列数时添加的零列。令 $`D`$ 为进入末段时仍保留的 $`\ell`$ 个实际比较动作。每个比较动作至多记录一次，且 $`\ell\le d`$。最优分配中的动作总数至多为总容量，故
 
+**(P1)**
+
 ```math
 |P_j|\le2m_j,\qquad
 \ell+\sum_{j=1}^K|P_j|\le d+\sum_{j=1}^K m_j .
-\tag{P1}
 ```
 
 固定一段，记 $`m=m_j`$、$`P=|P_j|`$，写 $`V`$ 为这 $`P`$ 个实际比较动作的段初价格之和。逐步表示中的价格，是剩余覆盖边际加上 $`g`$ 单点值。令 $`D'`$ 为它们从本段贪心步骤获得的共享覆盖总量，$`H_t`$ 为本段前 $`t`$ 步贪心价格 $`b_i`$ 之和，下标在本段内编号。各 $`b_i`$ 是全程实际贪心收益到该步为止的最小值。对 $`t<m`$，令 $`E_t`$ 为前 $`t`$ 步中恰有一个实际比较动作因同元素而到达截止步的那些步。对这些动作记录截止步的价格，其余动作记录在第 $`t+1`$ 步前的价格。记账总价至多为 $`\sum_{i\in E_t}b_i+(P-|E_t|)b_{t+1}\le H_t+(P-t)b_{t+1}`$。从段初至记账时的总价下降量至多为 $`\min\{\alpha H_t,D'\}`$。因此
 
+**(P2)**
+
 ```math
 V\le H_t+(P-t)b_{t+1}+\min\{\alpha H_t,D'\}\qquad(0\le t\lt m).
-\tag{P2}
 ```
 
 设 $`P/m\le2-\eta`$，其中 $`\eta>0`$，取 $`\eta'=\min\{\eta,q/2\}`$。可将 (P2) 中的 $`P-t`$ 替换为 $`u_t=(2-\eta')m-t`$。每个 $`t<m`$ 都有 $`u_t\ge2-\eta'>1+\alpha`$，包括 $`m=1`$ 的情形。若 $`H_m=0`$，则 $`V=D'=0`$，该段尺度为零。否则令 $`k_0=D'/\alpha`$ 并按 (F2) 选择 $`\theta,\lambda`$，使 $`k_0=\lambda I(\theta)`$、$`H_m=\lambda J(\theta)`$。令 $`y_V(s)`$ 为以下方程的解
@@ -636,12 +641,13 @@ y_V'=V-y_V-\alpha\min\{y_V,k_0\},\qquad y_V(0)=0.
 
 因为方程右端关于 $`y`$ 的斜率在 $`[-1-\alpha,-1]`$ 内，还有 $`y'_V(s)\ge V e^{-(1+\alpha)s}`$。差值 $`z=y_{2\lambda}-y_V`$ 满足 $`z\ge0`$ 且 $`z'\le(2\lambda-V)-z`$，故 $`z(\log2)\le(2\lambda-V)/2`$。又因 $`y_{2\lambda}(\log2)=H_m\ge y_V(s_*)`$，其下界为 $`y_V(s_*)-y_V(\log2)`$。对导数下界积分可得
 
+**(P3)**
+
 ```math
 2\lambda-V\ge\omega_\eta V,\qquad
 \omega_\eta=2(s_*-\log2)e^{-(1+\alpha)s_*},\qquad
 2\lambda-V\ge c_\eta\lambda,\qquad
 c_\eta=\frac{2\omega_\eta}{1+\omega_\eta}>0 .
-\tag{P3}
 ```
 
 将实际贪心值归一化为一。记 $`\mathcal A,\mathcal B`$ 为提取到的可行点在 (F2) 中的分子和分母。具体地，$`\mathcal B=\sum_j H_{m_j}+\tau_0`$，其中 $`\tau_0=\int_0^1\max\{qW,(W-L)e^{-\alpha x}\}\,dx`$。令 $`G=\sum_{o\in D}g(\{o\})`$，记 $`T`$ 为实际末段收益。末段估计给出 $`T\ge\tau_G`$，其中
@@ -653,30 +659,33 @@ c_\eta=\frac{2\omega_\eta}{1+\omega_\eta}>0 .
 
 在 (F2) 的早期阶段估计中，$`2\lambda_j`$ 是段初总价 $`V_j`$ 的上界。改用实际的 $`V_j`$ 后仍能上界比较目标，故 $`r h(O)\le\mathcal A+G-\sum_j(2\lambda_j-V_j)`$。另有 $`\mathcal B+c_\alpha G\le1`$。因此
 
+**(P4)**
+
 ```math
 \begin{aligned}
 R_N-rh(O)\ \ge{}&
 (R_N\mathcal B-\mathcal A)+\sum_j(2\lambda_j-V_j)\\
 &+(R_Nc_\alpha-1)G+R_N(1-\mathcal B-c_\alpha G).
 \end{aligned}
-\tag{P4}
 ```
 
 右边四项均非负，且 $`R_Nc_\alpha>1`$。沿任何逼近 $`\Gamma_N`$ 的序列，由 (P4) 得 $`G\to0`$、$`\mathcal B\to1`$，以及每个早期阶段的 $`2\lambda_j-V_j\to0`$。又有 $`0\le T-\tau_G\le1-\mathcal B-c_\alpha G`$，故 $`T-\tau_G\to0`$。由 (F1)、$`J\ge2^{-\alpha}`$、$`\tau_0\ge qW`$，所有提取参数有界。每个聚点都在分母为一时达到 (F2) 的最大值。在这样的点上，每个 $`\lambda_j>0`$。若某段尺度为零，与它相接的转移全为零，删除该段可在 $`N-1`$ 个标签下保留同一比值，与 $`R_{N-1}<R_N`$ 矛盾。由紧性，各 $`\lambda_j`$ 沿近紧序列一致远离零。因此 (P3) 给出每个早期阶段的 $`|P_j|/m_j\to2`$。令 $`m=\sum_{j=1}^K m_j`$，由 (P1) 可得
 
+**(P5)**
+
 ```math
 d-\ell\ge(1-o(1))m.
-\tag{P5}
 ```
 
 最后一个标签容量至少为 $`d`$，总容量为 $`m+d`$，故沿每个近紧序列，最后一个满载标签的容量份额至少为 $`1/2-o(1)`$。
 
 若最大容量份额至多为 $`1/2-\epsilon`$，其中 $`\epsilon>0`$ 固定，还可量化这一差距。由 (P1)，各段亏缺 $`2m_j-|P_j|`$ 的总和至少为 $`m-d\ge2\epsilon(m+d)`$。因此存在一段满足 $`|P_j|\le(2-2\epsilon)m_j`$。令 $`\lambda`$ 为其尺度，取 $`C=2+(\alpha-\beta)(2/q+1)`$。在提取的变分点中删除该段及其所有入流、出流，末段成本增加至多 $`c_\alpha l_j\le\alpha c_\alpha\lambda Q_j`$，不超过所删去的早段成本 $`\lambda J_j`$。由 (F1) 的入流、出流上界，分子损失至多为 $`C\lambda`$。剩余参数满足 $`N-1`$ 标签的 (F1)。若剩余分母为零，分子也为零。故 $`\mathcal A\le R_{N-1}\mathcal B+C\lambda`$。再由 (P4) 和 $`R_{N-1}c_\alpha>1`$ 得
 
+**(P6)**
+
 ```math
 R_N-\frac{r h(O)}{h(S)}
 \ge\frac{c_{2\epsilon}}{c_{2\epsilon}+C}\,(R_N-R_{N-1}).
-\tag{P6}
 ```
 
 具体地，归一化后的差值同时至少为 $`c_{2\epsilon}\lambda`$ 和 $`R_N-R_{N-1}-C\lambda`$。
@@ -687,10 +696,11 @@ R_N-\frac{r h(O)}{h(S)}
 
 只对末段的前 $`\ell`$ 步应用末段势函数，比较集仍为 $`D`$，可知这 $`\ell`$ 步的收益至少为 $`\tau_G`$。比较动作在被贪心选中前一直可行，走完 $`s<\ell`$ 步至少还剩 $`\ell-s`$ 个。对任一额外步骤，记当前已取得的收益为 $`Z\le T`$，其中因选择 $`D`$ 的动作得到的收益为 $`X\le Z`$。末段边际证书给出的剩余比较边际总量下界为 $`A_0-\alpha(Z-X)-X\ge A_0-T`$。若所有比较动作均已选中，该下界不大于零。因此每个额外步骤的贪心收益至少为 $`(A_0-T)_+/\ell`$，从而
 
+**(P7)**
+
 ```math
 T\ge\tau_G+\frac{d-\ell}{\ell}(A_0-T)_+,\qquad
 T-\tau_G\ge\left(1-\frac{\ell}{d}\right)(A_0-\tau_G).
-\tag{P7}
 ```
 
 当 $`T<A_0`$ 时，第二式由第一式整理得到。当 $`T\ge A_0`$ 时，第二式直接成立。由于 $`T-\tau_G\to0`$ 而 $`A_0-\tau_G`$ 保持正下界，有 $`\ell/d\to1`$。再用 (P5)，得 $`d/m\to\infty`$。最后一个标签的容量至少为 $`d`$，其他标签的容量之和至多为 $`m`$，由此得到必要的无界倾斜。
@@ -699,15 +709,18 @@ T-\tau_G\ge\left(1-\frac{\ell}{d}\right)(A_0-\tau_G).
 
 设 $`r/q\le R_N`$ 且 $`\xi\ge1/2`$。根据后向递推，在 (F2) 中取 $`W=L=0`$、各早段只向下一段转移的一个最优点。每个接收段的入流预算取等号。由 $`R_N`$ 关于标签数严格递增，各尺度都为正。因此
 
+**(P8)**
+
 ```math
 \frac{\lambda_{j+1}}{\lambda_j}
 =\frac{qQ(\theta_j)}{2-I(\theta_{j+1})}\le q\qquad(1\le j\lt K).
-\tag{P8}
 ```
 
 特别地，对 $`j<K`$ 有 $`\theta_j<1`$。把极限比例最大的一个标签放在最后，其他标签按极限比例非降排列。对于序列中的某个容量向量，令早段 $`j`$ 的步数为 $`m_j=C_j^{(k)}`$，沿用 (F2) 的段内和相邻段间覆盖构造，取 $`p_j/m_j\to\theta_j`$。先固定 $`\delta>0`$，将所有指定的转移同时乘以 $`1-\delta`$，然后令 $`k\to\infty`$。这样，每个正的行与列转移预算都有严格余量，可用于取整。若 $`\theta_K=1`$，末个早段没有出流，仍可取 $`p_K<m_K`$ 并令其比例趋于一。
 
 第 $`j`$ 段指定贪心动作在加严格奖励之前的最小收益为 $`(\lambda_j/m_j)[w(\theta_j)+o(1)]`$。整个贪心过程中，指定贪心动作均无互补权，所以比较动作的 $`g`$ 边际等于其单点值。第 $`j+1`$ 段候选尚未受入流覆盖时，单点值至多为 $`\lambda_{j+1}/(q m_{j+1})`$，这来自有限构造中的入流覆盖上界。由 (P8) 和 $`m_j/m_{j+1}\le1+o(1)`$ 得
+
+**(P9)**
 
 ```math
 \frac{\lambda_{j+1}}{q m_{j+1}}
@@ -715,7 +728,6 @@ T-\tau_G\ge\left(1-\frac{\ell}{d}\right)(A_0-\tau_G).
 \frac{Q(\theta_j)}{2-I(\theta_{j+1})}
 \le (1+o(1))\frac{\lambda_j}{m_j}
 \frac{w(\theta_j)}{2-I(1)} .
-\tag{P9}
 ```
 
 分母 $`2-I(1)`$ 大于一，因此 $`k`$ 足够大时，后段候选严格低于本段指定收益。更晚阶段的上界进一步减小，因为尺度每段至多乘以 $`q`$，而阶段长度的极限比例非降。早段的比较动作已被同元素或标签满载阻断。当前段的比较依照有限阶段构造，在入流共享部分覆盖以后再逐步扣掉本地覆盖。总量趋零而严格递减的私有收益可选定早期贪心轨迹。按 (F2) 的构造，在第一个标签放置两个独立的微小动作即可见证两项实际曲率。

@@ -6,16 +6,20 @@
 
 令 $`P=\sum_i C_i`$、$`C(I)=\sum_{i\in I}C_i`$，以及 $`S=\max\{C(I):3C(I)\le P\}`$。对两个嵌套标签集 $`I\subseteq J`$，容量条件为
 
+**(1)**
+
 ```math
-C(I)\le P/3\le C(J)\le P/2,\qquad 3C(J)\le P+C(I). \tag{1}
+C(I)\le P/3\le C(J)\le P/2,\qquad 3C(J)\le P+C(I).
 ```
 
 **定理。** 假设 $`S\gt 0`$，且没有嵌套标签集满足式 (1)。对每个正整数 $`k`$，下列充分条件给出有限精确比。
 
+**(2)**
+
 ```math
 kS\ge\beta\max\left\{4P^2+2P+1,\frac{2P}{r}\right\}
 \quad\Longrightarrow\quad
-\Gamma(kC;1,\beta)=\frac{r}{\,2+r-\beta/(kS)\,}. \tag{2}
+\Gamma(kC;1,\beta)=\frac{r}{\,2+r-\beta/(kS)\,}.
 ```
 
 保证适用于每种贪心平局规则。匹配实例保持容量 $`kC`$ 和实际曲率 $`(1,\beta)`$，并能使每次贪心选择严格。若 $`\beta\gt 0`$ 且式 (2) 中的不等式严格，则任何达到最大逆系数且首价归一为一的串行价格序列都在前 $`kS`$ 步取一，之后取零。当 $`N\ge3`$ 时，最小标签容量至多为 $`P/3`$，故 $`S\gt 0`$。两标签时，$`S\gt 0`$ 当且仅当较小容量至多为 $`P/3`$。
@@ -28,41 +32,51 @@ kS\ge\beta\max\left\{4P^2+2P+1,\frac{2P}{r}\right\}
 
 记 $`W`$ 为这些价格下的最大共享覆盖量。贪心行价和 $`H`$、比较截止价和 $`B`$ 以及非负损失 $`L,U`$ 满足
 
+**(3)**
+
 ```math
 \begin{aligned}
 H&=\sum_{t=1}^{D}t u_t,\qquad B=\sum_{t=1}^{D}M(t)u_t,\\ L(t)&=2t-M(t),\qquad L=2H-B=\sum_{t=1}^{D}L(t)u_t,\qquad U=H-W,\\ R&=\frac{B-\beta+rW}{H}=2+r-\frac{\beta+L+rU}{H}.
-\end{aligned} \tag{3}
+\end{aligned}
 ```
 
 取 $`0\le v\lt D`$。在第 $`v+1`$ 步开始时，每个比较列尚未收到的共享量至多为 $`(b_{v+1}-p_o)_+`$。当 $`d_o\le v`$ 时该列已付清，当 $`d_o\gt v`$ 时第 $`v+1`$ 步的报价约束控制剩余共享量。因此前 $`v`$ 行预算与剩余共享量上界之和控制 $`W`$。前一项中 $`u_t`$ 的系数为 $`\min(t,v)`$。后一项中 $`u_t`$ 的系数在 $`t\gt v`$ 时为 $`Q-M(t)`$，其余为零。从 $`H`$ 中减去这一上界，得到
 
+**(4)**
+
 ```math
 \begin{aligned}
 W &\le \sum_{h=1}^{v}b_h+\sum_o(b_{v+1}-p_o)_+,\\ U &\ge \sum_{t\gt v}\bigl(3t-Q-v-L(t)\bigr)u_t.
-\end{aligned} \tag{4}
+\end{aligned}
 ```
 
 若 $`v\ge D`$，第二个不等式的右端为空和，由 $`U\ge0`$ 也成立。
 
 由于容量等于 $`Q/3`$ 的子集可同时充当式 (1) 的两个集合，这样的子集不存在。对串行顺序 $`\pi`$，取已满载容量跨越 $`Q/3`$ 时相邻的两个前缀，总容量分别为 $`s_\pi,j_\pi`$，允许空前缀。若 $`j_\pi\le Q/2`$，则式 (1) 失败给出 $`3j_\pi\gt Q+s_\pi`$。若 $`j_\pi\gt Q/2`$，同一不等式由 $`s_\pi\lt Q/3`$ 推出。因此下式中的间隙为正。
 
+**(5)**
+
 ```math
 \eta=\min_{\pi}\frac{\min\{j_\pi-s_\pi,\;3j_\pi-Q-s_\pi\}}{Q},\qquad
-A_\eta=1+\frac{2}{\eta}+\frac{4}{\eta^2},\qquad B_\eta=\frac{2}{\eta}. \tag{5}
+A_\eta=1+\frac{2}{\eta}+\frac{4}{\eta^2},\qquad B_\eta=\frac{2}{\eta}.
 ```
 
 固定一个顺序，将这两个容量简记为 $`s,j`$。取 $`v=s+\lfloor\eta Q/2\rfloor\lt j`$。当 $`s\lt t\lt j`$ 时，没有新标签满载，故 $`L(t)\ge t-s`$。当 $`v\lt t\lt j`$ 时，有 $`L(t)\gt \eta Q/2`$，从而 $`3t-Q-v\ge-Q\ge-(2/\eta)L(t)`$。当 $`t\ge j`$ 时，利用 $`t\le Q`$ 得到 $`3t-Q-v\ge\eta Q/2\ge(\eta/2)(t-s)`$。将这两个估计代入式 (4)，被减去的 $`L(t)`$ 项按 $`u_t`$ 加权后至多为 $`L`$，于是 $`\sum_{t\ge j}(t-s)u_t\le(2/\eta)[U+(1+2/\eta)L]`$。中段有 $`\sum_{s\lt t\lt j}(t-s)u_t\le L`$，而 $`t\le s`$ 的项对 $`H-s`$ 的贡献非正。再用 $`s\le\sigma`$，得到
 
+**(6)**
+
 ```math
-H\le \sigma+A_\eta L+B_\eta U. \tag{6}
+H\le \sigma+A_\eta L+B_\eta U.
 ```
 
 结合式 (3) 与式 (6)，有
 
+**(7)**
+
 ```math
 \sigma\ge\beta\max\{A_\eta,\;B_\eta/r\}
 \quad\Longrightarrow\quad
-\beta H\le \sigma(\beta+L+rU). \tag{7}
+\beta H\le \sigma(\beta+L+rU).
 ```
 
 此时所有串行顺序均满足 $`R\le2+r-\beta/\sigma`$。若 $`A=kC`$，则 $`j_\pi-s_\pi`$ 和 $`3j_\pi-Q-s_\pi`$ 都是 $`k`$ 的正整数倍，故 $`\eta\ge1/P`$、$`\sigma=kS`$。串行截止定理给出式 (2) 的下界。若式 (2) 的阈值不等式严格且 $`\beta\gt 0`$，逆系数取等迫使 $`L=U=0`$、$`H=kS`$。对 $`s\lt t\lt j`$ 与 $`t\ge j`$ 两段的估计又迫使所有 $`t\gt s`$ 满足 $`u_t=0`$。因为 $`s\le kS`$，均值 $`H=kS`$ 只能在所有权重集中于 $`t=s=kS`$ 时达到。这证明了最优串行价格的取等结构。
@@ -71,9 +85,11 @@ H\le \sigma+A_\eta L+B_\eta U. \tag{6}
 
 当 $`\sigma\gt 0`$ 时，取容量和为 $`\sigma`$ 的标签集。在组内排定 $`\sigma`$ 个贪心动作，各自覆盖一个独立的单位资源。每个贪心元素上设置一个组外标签比较动作，组内每个名额另用一个新元素设置独立比较动作。这 $`2\sigma`$ 个比较动作的互补单点都是一，覆盖单点为零。用另外 $`\sigma`$ 个组外名额安排独立比较动作，每个共享一个贪心资源，互补单点为零。组外有 $`Q-\sigma\ge2\sigma`$ 个名额，比较赋值可行。给定互补单点权重 $`y_a`$，取
 
+**(8)**
+
 ```math
 g(X)=\frac{\sum_{a\in X}y_a-\beta\max_{a\in X}y_a}{r},\qquad
-\max_{a\in\varnothing}y_a=0. \tag{8}
+\max_{a\in\varnothing}y_a=0.
 ```
 
 沿预定贪心轨迹，背景中的互补权重全为零。前段每个仍可行的比较动作边际至多为一。前段结束时，正互补动作已因元素被占用或标签满载而失去可行性，余下比较动作的覆盖已全部收取。用新元素填满其余标签。把总和趋于零的严格递减正模奖励加入预定动作的 $`f`$，每一步的预定动作便严格胜过其他可行动作。共享覆盖列有正覆盖单点，且对应贪心动作选中后其覆盖边际为零，见证实际子模曲率一。两个可相容的单位互补动作见证互补曲率，因为后加入者的互补边际为 $`1/r`$。贪心值趋于 $`\sigma`$，可行比较解乘以 $`r`$ 的目标值为 $`2\sigma-\beta+r\sigma`$。结合式 (7) 即得精确比。
@@ -92,13 +108,15 @@ g(X)=\frac{\sum_{a\in X}y_a-\beta\max_{a\in X}y_a}{r},\qquad
 
 合并两种情形。每个 $`N\ge3`$ 的整数容量方向 $`C`$、每个固定的 $`0\le\beta\lt 1`$，对所有充分大的整数 $`k`$，有
 
+**(9)**
+
 ```math
 \begin{aligned}
 S_{\mathrm{eff}}&=
 \begin{cases}P/3,&\text{if (1) holds for some }I\subseteq J,\\ S,&\text{otherwise},\end{cases}\\ \frac{r}{\Gamma(kC;1,\beta)}
 &=2+r-\frac{\beta}{kS_{\mathrm{eff}}},\\ \Gamma(kC;1,\beta)
 &=\frac{r}{2+r}+\frac{r\beta}{(2+r)^2 S_{\mathrm{eff}}}\,\frac1k+O(k^{-2}).
-\end{aligned} \tag{9}
+\end{aligned}
 ```
 
 [English](dilation.md) · [定理与复算](REPRODUCE.zh-CN.md)

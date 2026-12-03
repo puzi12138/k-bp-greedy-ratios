@@ -14,11 +14,12 @@ A(\eta)=(1+2\eta/p_{\min})(1+(1+P)\eta).
 
 Let $`\mathcal R_\eta(p)`$ be the coefficient for the $`B`$ prices $`\eta,\eta(1+\eta),\ldots,\eta(1+\eta)^L`$, used in decreasing order. A choice of the deadline $`D_a\in\{1,\ldots,B\}`$ for each label specifies a linear program. Allow an empty deadline level and require all greedy rows on label $`a`$ to be at or before $`D_a`$. It suffices to take $`\max_a D_a=B`$, so the number of programs is at most $`B^N-(B-1)^N\le NB^{N-1}`$. If all capacities are equal, permutation of labels reduces the count to $`\binom{B+N-2}{N-1}`$ by sorting the deadlines. Each program has $`O(N^2B^2)`$ variables and constraints. The exact optima give
 
+**(G1)**
+
 ```math
 \mathcal R_\eta(p)\le\mathcal R(p)\le A(\eta)\mathcal R_\eta(p),
 \qquad
 \frac{r}{A(\eta)\mathcal R_\eta(p)}\le\gamma(p)\le\frac{r}{\mathcal R_\eta(p)}.
-\tag{G1}
 ```
 
 The interval has width at most $`r[A(\eta)-1]/2`$. Thus $`O_{p,\alpha,\beta}(\varepsilon^{-1}\log(1/\varepsilon))`$ price levels, chosen in advance, give absolute error at most $`\varepsilon`$. Equivalently the truncation error with $`B`$ price levels is $`O_{p,\alpha,\beta}(\log B/B)`$. The argument accounts for all labels sharing a price level, including labels whose last greedy rows are tied in price.
@@ -43,30 +44,33 @@ For each retained comparison column subtract the per-unit share $`z`$ received f
 
 A deleted comparison column has its deadline at its row's level, since the entire deleted prefix has mass below each label's capacity. Its per-unit effective value is at most its row price plus its loss. Every removed share is charged once, either toward the loss of a deleted column or toward a decrease in the value of a retained column. The deleted rows supply at most $`\alpha H_{\rm hi}`$, so the retained comparison value satisfies
 
+**(G2)**
+
 ```math
 V'\ge R_0-(1+\alpha)H_{\rm hi}\ge R_0 H'.
-\tag{G2}
 ```
 
 If $`H'=0`$, every retained row of positive mass has zero price. Every surviving column's deadline price is then zero, whether its deadline comes from its row or its label. By curvature its loss is zero as well. This gives $`V'=0`$, contradicting $`V'\ge R_0-(1+\alpha)>0`$. Hence $`H'>0`$.
 
 For each label $`a`$, put its deleted mass $`\delta_a`$ back as greedy mass with no same-element comparison at the last retained level with positive greedy mass on that label. This level is at or before $`D_a`$. The original comparison columns keep their deadlines and allocations, and their masses still fit the capacities. Write $`H_{\rm add}`$ for the added greedy value. If the last retained occupied price of label $`a`$ is $`b`$, each of its $`p_a-\delta_a`$ retained greedy units has price at least $`b`$. Consequently
 
+**(G3)**
+
 ```math
 H_{\rm add}\le H'\sum_{a=1}^N\frac{\delta_a}{p_a-\delta_a}
 \le\frac{2t}{p_{\min}}H',
 \qquad
 \frac{V'}{H'+H_{\rm add}}\ge\frac{R_0}{1+2/(T p_{\min})}.
-\tag{G3}
 ```
 
 The restored profile satisfies the upper bound $`V'\le U(H'+H_{\rm add})`$. Combining this with (G2) and $`t\le p_{\min}/2`$ gives
+
+**(G4)**
 
 ```math
 R_0\le (1+\alpha)(1-H')+2U H',
 \qquad
 H'\ge \frac{q}{r+U}.
-\tag{G4}
 ```
 
 Indeed $`R_0-(1+\alpha)\ge q`$ and $`2U-(1+\alpha)=r+U`$. Normalize the restored profile back to greedy value one by rescaling all prices and losses. Its maximum price is at most $`(r+U)T/q`$. With $`T=1/\eta`$ this lies at or below the top grid price.
@@ -75,9 +79,10 @@ Indeed $`R_0-(1+\alpha)\ge q`$ and $`2U-(1+\alpha)=r+U`$. Normalize the restored
 
 Round every price up to the next grid value. Prices at or below $`\eta`$ round to $`\eta`$. The increase $`\Delta_i=\widehat b_i-b_i`$ satisfies $`\Delta_i\le\eta+\eta b_i`$. The normalized profile has total greedy mass $`P`$ and value one, giving
 
+**(G5)**
+
 ```math
 \sum_{i,a,k}m_{iak}\Delta_i\le (1+P)\eta.
-\tag{G5}
 ```
 
 For each column set $`\widehat\ell_o=(\ell_o-\Delta_{d_o})_+`$. If $`\ell_o\ge\Delta_{d_o}`$, an ordinary column retains its initial quote $`b_{d_o}+\ell_o`$, and the selected price at each earlier level rises weakly. If $`\ell_o<\Delta_{d_o}`$, the new quote is the rounded deadline price and needs no sharing. The demand weakly decreases, and the effective value increases by
@@ -121,9 +126,10 @@ Rational data for $`p,\alpha,\beta,\eta`$ give rational linear programs. A verif
 
 For positive directions $`p,p'`$ let $`a_-=\min_a p'_a/p_a`$ and $`a_+=\max_a p'_a/p_a`$. Scale the entire profile's masses by $`a_-`$ and add $`p'_a-a_-p_a`$ mass of rows with no comparison at each label's deadline. The old deadlines are valid, the comparison value scales by $`a_-`$, and the new greedy value is at most $`a_+H`$ because $`p_a b_{D_a}`$ is at most the greedy value on label $`a`$. Applying this argument in both directions gives
 
+**(G6)**
+
 ```math
 \frac{a_-}{a_+}\mathcal R(p)\le\mathcal R(p')\le\frac{a_+}{a_-}\mathcal R(p).
-\tag{G6}
 ```
 
 The same inequalities apply to a fixed grid. This transfers rational certificates to any positive real direction specified by sufficiently accurate coordinate bounds.
@@ -141,11 +147,12 @@ Change each ordinary loss to $`s\ell_o`$ and each common loss to $`(s\ell_o-\kap
 
 Using the total loss bound $`\sum_o m_o\ell_o\le\alpha H`$ and $`\sum_{o\ \mathrm{common}}m_o b_{d_o}\le H`$ gives
 
+**(G7)**
+
 ```math
 \mathcal R_{\alpha',\beta'}(p)\ge\mathcal R_{\alpha,\beta}(p)
 -\left[|\beta'-\beta|+\kappa+
 \alpha\left(1-s+\max\left\{|\beta'/\alpha'-\beta/\alpha|,|\beta'-\beta|\right\}\right)\right].
-\tag{G7}
 ```
 
 Indeed an ordinary column loses at most $`(1-s+|\beta'/\alpha'-\beta/\alpha|)\ell_o`$ of effective value per unit mass. A common column loses at most $`(|\beta'-\beta|+\kappa)b_{d_o}+(1-s+|\beta'-\beta|)\ell_o`$. The reverse bound follows by swapping the pairs. The bracket tends to zero as the pairs approach each other in the stated curvature range. This argument also preserves any fixed grid. Consequently sufficiently precise rational bounds on computable real parameters yield arbitrarily narrow certified intervals.

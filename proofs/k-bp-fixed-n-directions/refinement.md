@@ -7,18 +7,22 @@ Fix $`0\le\beta<\alpha<1`$ and let $`q=1-\alpha,\ r=1-\beta,\ U=2+\alpha-\beta,\
 ## Splitting a label
 
 Replace each label $`a`$ by any finite set of sublabels with positive capacities $`t_{a,u}p_a`$, where $`\sum_u t_{a,u}=1`$. Let $`\widetilde p`$ be the resulting direction. Then
+
+**(S1)**
+
 ```math
 R(\widetilde p)\ge R(p),\qquad\gamma(\widetilde p)\le\gamma(p).
-\tag{S1}
 ```
 All sublabels inherit their parent's deadline. Split a row with no comparison according to its greedy label's fractions. For a row whose comparison uses a different parent label $`k`$, distribute its mass over sublabel pairs in proportions $`t_{a,u}t_{k,v}`$. A common row instead places its comparison on the same sublabel as the greedy action. Split each independent column by its comparison label's fractions. Copy the losses per unit mass. Sublabel row masses now equal their own capacities, and their comparison masses fit these capacities. Each column retains its price, loss, deadline and status as common or ordinary. Thus every cumulative demand and supply, and both values $`H,V`$, are preserved. For example three equal labels can represent two labels of proportions $`1:2`$ by splitting the second label into two.
 
 ## The equal direction maximizes the guarantee
 
 For fixed $`N`$ write $`\gamma_N^{\mathrm{eq}}=\gamma(1,\ldots,1)`$. Then
+
+**(S3)**
+
 ```math
 \sup_{p\in(0,\infty)^N}\gamma(p)=\gamma_N^{\mathrm{eq}} .
-\tag{S3}
 ```
 To prove this, use a feasible point of the equal-capacity program (E1) with capacity $`n`$. For $`m=\lfloor N/2\rfloor`$ its first $`m`$ stages have $`n`$ rows each, one same-element alternative per row and $`n`$ independent columns per stage. If $`N`$ is odd there are a further $`n`$ rows with one alternative apiece. Write $`b_i,x_o,y_o,w_{io}`$ for the row prices, comparison coverage and complementarity singletons, and shared weights. The limiting comparison objective is $`r\sum_o x_o+\sum_o y_o`$, as cloning removes the finite maximum-singleton deduction. [Equal-capacity program and cloning](equal.md)
 
@@ -38,10 +42,12 @@ Order the capacities $`p_1\le\cdots\le p_N`$. Write $`P=\sum_a p_a`$, and let $`
 H_K=\sum_{j=0}^{K-1}x^j,\qquad d_K=(\alpha-\beta)\frac{x^{K-1}}{H_K}.
 ```
 For every direction,
+
+**(S2)**
+
 ```math
 U-d_K\le R(p)\le U,\qquad
 0\le \gamma(p)-\frac{r}{U}\le\frac{r d_K}{U(U-d_K)} .
-\tag{S2}
 ```
 In particular $`\sup_{p\in(0,\infty)^N}[\gamma(p)-r/U]=O_{\alpha,\beta}(x^{\lfloor N/2\rfloor})`$. The estimate holds when the direction itself changes with $`N`$. It supplies an upper rate for this difference.
 

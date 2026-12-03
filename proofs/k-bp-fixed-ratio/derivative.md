@@ -19,10 +19,11 @@ z_*=\left[1-\frac{(1+\alpha)(2-\theta_*)D_0}{M}\right]^{1/(1+\alpha)},\qquad
 
 Then as $d\downarrow0$,
 
+**(E1)**
+
 ```math
 R(1+d)=M+\frac{\mathcal S}{J(\theta_*)}d+o(d),\qquad
 \gamma_{1+d}=\frac rM-\frac{r\mathcal S}{M^2J(\theta_*)}d+o(d).
-\tag{E1}
 ```
 
 At $(\alpha,\beta)=(0.9,0.2)$ the two slope magnitudes in (E1) are approximately $0.489520108685$ and $0.067847918432$, respectively. The capacity limit in $\gamma_{1+d}$ is taken for fixed positive $d$ before taking $d\downarrow0$.
@@ -37,10 +38,11 @@ For the first $`a`$ steps let $`b_i`$ be the running minimum of the actual greed
 
 Write $X_t$ for the sum of the recorded $f$-marginals. The singleton curvature inequality gives $X_t\ge qF$. For the conditional exchange, start with $O$ and put in the first $t$ greedy actions, keeping $D$ in place. At every insertion, remove only the action on the same element, if it conflicts. Every deletion costs at most its recorded $f$-marginal and each insertion gains at least $q$ times its greedy $f$-gain. A retained action is counted once, in both the $f$-gain of the prescribed prefix and $X_t$. The surviving $P$ actions add at most their recorded $f$-marginals above $S_t\cup D$. Since $f(S_t\cup D)=f(S_t)+W-L_t$, summing gives $F\le X_t+\alpha H_t-L_t$. Also $W-L_t+G\le \ell b_{t+1}$ by summing the candidate prices of $D$ at $S_t$. Consequently
 
+**(E2)**
+
 ```math
 C\le H_t+(2a-t)b_{t+1}+\min\{\alpha F,\alpha H_t-L_t\},
 \qquad W+G-L_t\le\ell b_{t+1}.
-\tag{E2}
 ```
 
 Curvature for $g$ gives $r h(O)\le C-\beta F+rW+G$, and $h(S)\ge H+T$.
@@ -49,13 +51,14 @@ Curvature for $g$ gives $r h(O)\le C-\beta F+rW+G$, and $h(S)\ge H+T$.
 
 Normalize the greedy value to one. The first $a$ steps with all optimal actions in the comparison give
 
+**(E3)**
+
 ```math
 r h(O)\le M_{2+d} H,\qquad
 M_\sigma=\max_{0\le\theta\le1}
 \frac{\sigma-\beta I_\sigma(\theta)}{J_\sigma(\theta)},\qquad
 I_\sigma(\theta)=\int_0^\theta(1-x/\sigma)^\alpha\,dx,\quad
 J_\sigma(\theta)=I_\sigma(\theta)+(1-\theta)(1-\theta/\sigma)^\alpha .
-\tag{E3}
 ```
 
 Indeed, the same recorded-price argument with all $a+b=\sigma a$ actions gives the step divisor $\sigma a-t$ and the two loss bounds $\alpha f(O)$ and $\alpha H_t$. The scalar flow $y'=V-y-\alpha\min(y,F_0)$, with clock $-\log(1-x/\sigma)$, compares to the discrete recurrence because its nonnegative derivative decreases at least exponentially at rate one. For $F_0=\min(f(O),H)$, choose $\theta,\lambda$ with $F_0=\lambda I_\sigma(\theta)$ and $H=\lambda J_\sigma(\theta)$. The flow reaches $H$ for $V=\sigma\lambda$. The usual curvature conversion gives (E3). Smooth dependence of the displayed quotient on $\sigma$ near two gives $M_{2+d}=M+O(d)$ uniformly in $\theta$.
@@ -66,6 +69,8 @@ Choose $`\theta`$ and $`\lambda`$ so that $`\min\{F,H\}=\lambda I(\theta)`$ and 
 
 For $x=t/a$, the constraints (E2) give a lower bound for the step increment of $H_t/\lambda$. After division by the mesh length $1/a$, this is the maximum of the three terms in
 
+**(E4)**
+
 ```math
 y'=\max\left\{
 \frac{2+c-y-\alpha I(\theta)}{2-x},
@@ -73,7 +78,6 @@ y'=\max\left\{
 \frac{2+c+B-(1+\alpha)y}{2+d-x}
 \right\},
 \qquad y(0)=0 .
-\tag{E4}
 ```
 
 For the first term we may truncate $F$ at $H$ because for $F>H$ the bound using $\alpha H_t$ already implies the truncated one. The third term uses $L_t\ge W+G-\ell b_{t+1}$. The explicit Euler map for (E4) is nondecreasing in its input for all sufficiently large $a$, by the bounded slopes of the three terms. Its solution approximates that Euler scheme with error $O(1/a)$ on $[0,1]$, uniformly for the bounded parameters used here. Indeed, the vector field is Lipschitz in $x$ and $y$ on the bounded solution range, so the local error is $O(a^{-2})$, and iterating the Lipschitz bound gives the error at time one. Hence the solution of (E4) satisfies $y(1)\le J(\theta)+O(1/a)$.
@@ -90,11 +94,12 @@ $$
 
 Uniformly for $c,B=O(d)$, the terminal value has expansion
 
+**(E5)**
+
 ```math
 y(1)-J(\theta)
 =c\int_0^1 K_\theta(x)\,dx
 +\int_0^\theta K_\theta(x)(B-dw(x))_+\,dx+O(d^2).
-\tag{E5}
 ```
 
 For this expansion write $v=y-y_0$. The bounded perturbation of the vector field and its Lipschitz bound give $v=O(d)$ on $[0,1]$. At zero perturbation, the difference between the first and second branches has magnitude at least a fixed positive constant times $|x-\theta|$, since $w(x)\ge2^{-\alpha}$. The third branch at zero perturbation coincides with the second. Thus, outside an interval of width $O(d)$ about $\theta$, the maximum is between the second and third branches for $x<\theta$ and equals the first branch for $x>\theta$. For $x<\theta$ this gives
@@ -103,20 +108,22 @@ For $x>\theta$ it gives $v'=(-v+c)/(2-x)$. On the excluded interval the error in
 
 Write $`K=K_{\theta_*}`$ and $`K_{\rm tot}=\int_0^1 K(x)\,dx`$. The first-order condition for $`\theta_*`$, valid also at $`\theta_*=1`$ when $`\beta=0`$, is $`\beta=M\alpha(1-\theta_*)/(2-\theta_*)`$. Using $`MJ(\theta_*)=2-\beta I(\theta_*)`$ and $`2-(1+\alpha)I(\theta_*)=(2-\theta_*)w(\theta_*)`$, integration gives $`K_{\rm tot}=1/M`$ and $`\int_0^{\theta_*}K/K_{\rm tot}=1-\beta/\alpha`$. Replacing $`\theta`$ by $`\theta_*`$ in the linear terms of (E5) gives an error $`o(d)`$. Using $`T\ge qW+G`$, $`F\ge\lambda I(\theta)`$ and $`H+T\le1`$, we obtain
 
+**(E6)**
+
 ```math
 r h(O)-M\le
 \lambda\left[D_0 B-\frac{1}{K_{\rm tot}}\int_0^{\theta_*}K(x)(B-dw(x))_+\,dx\right]+o(d).
-\tag{E6}
 ```
 
 In particular, the contribution from $G$ before bounding it by the term $D_0 B$ is $(1-M)G$ since the bound on the remaining gain includes $G$ itself.
 
 For $`B=du`$ the bracket in (E6) is $`d`$ times a concave function of $`u\ge0`$. Its unique maximum is at $`u_*=w(x_*)`$, where
 
+**(E7)**
+
 ```math
 \frac{1}{K_{\rm tot}}\int_{x_*}^{\theta_*}K(x)\,dx=D_0,\qquad
 0\lt x_*\lt \theta_* .
-\tag{E7}
 ```
 
 This follows from $`0\lt D_0\lt 1-\beta/\alpha`$, the strict inequality being equivalent to $`q(M-\beta/\alpha)\gt 0`$. The function increases for $`u\le w(\theta_*)`$, its derivative strictly decreases between $`w(\theta_*)`$ and $`1`$, and it decreases for $`u\ge1`$. Its maximal value is $`\int_{x_*}^{\theta_*}Kw/K_{\rm tot}=\mathcal S`$, using $`K(x)w(x)=w(\theta_*)/(2-x)^2`$ on this interval. Integrating (E7) gives $`(2-\theta_*)/(2-x_*)=z_*`$. Since $`\lambda\to1/J(\theta_*)`$, (E6) proves the upper slope in (E1).
@@ -125,10 +132,11 @@ This follows from $`0\lt D_0\lt 1-\beta/\alpha`$, the strict inequality being eq
 
 Fix a sufficiently small $`d\gt 0`$ and let $`a\to\infty`$ with $`(b-a)/a\to d`$. Start with the $`a`$ pairs of greedy and comparison elements in the equal-capacity construction. Greedy uses label 1, the main comparison contains $`a`$ good same-element actions on label 2 and $`a`$ independent actions on label 1. Give each of $`\ell=b-a`$ additional independent label-2 comparison actions coverage singleton $`u_*`$. Choose the fraction of coverage-sharing steps to tend to $`\theta_d=\theta_*`$ if $`\beta\gt 0`$, and to $`\theta_d=1-2d/\alpha`$ if $`\beta=0`$. In either case $`\theta_d\gt x_*`$ for sufficiently small $`d`$. With $`p/a\to\theta_d`$, start at $`P_1=1`$. At step $`i\le p`$, choose the unique nonnegative $`\Delta_i`$ satisfying
 
+**(E8)**
+
 ```math
 (2a-i)\Delta_i+\ell[\min(u_*,P_i)-\min(u_*,P_i-\Delta_i)]=\alpha P_i,
 \qquad P_{i+1}=P_i-\Delta_i .
-\tag{E8}
 ```
 
 Give each of the $2a-i$ still surviving main comparison actions a separate shared resource of weight $\Delta_i$ with the greedy action, and give each extra action the indicated decrease in its price as shared coverage. The main comparison actions each start with price one. For an action with total incoming shared coverage $v$, assign coverage singleton $v/\alpha$ and $g$-singleton $1-v/\alpha$. These are nonnegative because $\Delta_i\le\alpha P_i/(2a-i)$ and $\sum_{i=1}^{a-1}(2a-i)^{-1}<1$. Use the complementarity function $g(X)=(\sum_{o\in X}v_o-\beta\max_{o\in X}v_o)/r$ for the stated $g$-singletons $v_o$, with zero weights on the remaining actions and $\max\varnothing=0$.

@@ -24,9 +24,10 @@ C=\max\left\{\frac{2(1+\alpha)}{\alpha}\sqrt{C_0},b^{-1}\right\},
 
 For every feasible comparison $`O`$ and every greedy output $`S`$ with $`N`$ labels, regardless of tie-breaking,
 
+**(4.1)**
+
 ```math
 B h(S)-r h(O)\ \ge\ \gamma\lambda^{-(N-1)}h(S).
-\tag{4.1}
 ```
 
 Consequently $`\Gamma_N(\alpha,\beta)\ge r/(B-\gamma\lambda^{-(N-1)})\gt r/B`$ for each fixed $`N\ge2`$. The construction below gives
@@ -70,13 +71,14 @@ E_i=\alpha F_i-\sum_{\tau(o)\gt i}w_{io}.
 
 The row budget implies $`E_i\ge\sum_{\tau(o)\le i}w_{io}\ge0`$. Each $`f`$-charge is its singleton value less the shared weight covered before its charge step. The comparison singletons sum to $`f(O)`$. Hence $`\sum_i E_i=X+\alpha f(S)-f(O)`$. The curvature inequalities give $`qf(O)\le X`$ and $`r g(O)\le Y_0\le Y`$. Expanding $`D=BH-rh(O)`$ yields
 
+**(4.2)**
+
 ```math
 \begin{aligned}
 D&=\sum_i e_i+b\sum_i G_i
    +\frac b\alpha\sum_i E_i+\frac\beta\alpha[X-q f(O)]
    +Y-rg(O)\\ &\ge \sum_i e_i+b\sum_i G_i+\frac b\alpha\sum_i E_i+(Y-Y_0).
 \end{aligned}
-\tag{4.2}
 ```
 
 Split the trajectory at the steps when labels first fill, including each such step in the phase it ends. There are $`N`$ phases. Use $`i\in j`$ to mean that step $`i`$ belongs to phase $`j`$. Write $`m_j`$ for the number of steps and $`H_j=\sum_{i\in j}a_i`$ for the gain in phase $`j`$. In phase $`N`$ only one label has room. Any same-element action in the exchange assignment must use that label, in which case it is $`s_i`$ and is retained. In the other case there is at most one capacity deletion. Thus $`e_i\ge a_i`$ in this phase and $`H_N\le D`$.
@@ -96,11 +98,12 @@ Consider a step $`i\lt t_*`$ in this phase. If there is at most one charge, then
 
 For $`i\gt t_*`$, the future greedy action $`s_i`$ is feasible already at $`t_*`$. Its $`f`$-marginal at selection is at most its earlier $`f`$-marginal, which is at most $`p_j`$. Consequently $`a_i-p_j\le G_i`$. Adding the bounds and applying (4.2) gives
 
+**(4.3)**
+
 ```math
 \mathcal V_j\le
 (1+q^{-1})\sum_{i\in j} e_i+\sum_{i\in j}E_i+\sum_{i\in j}G_i
 \le C_0 D.
-\tag{4.3}
 ```
 
 ### 4.3. Shared weight generated and spent within a phase
@@ -126,13 +129,14 @@ Each comparison action charged in this phase at step $`\tau(o)\ge t_0`$ is also 
 
 using $`a_{\tau(o)}\ge p_j`$. At most $`2m_j`$ comparison actions are charged in the phase, and the sum of the terms $`a_{\tau(o)}-u_o`$ is at most $`\sum_{i\in j}e_i`$. Combining these estimates for rows before and from $`t_0`$ gives
 
+**(4.4)**
+
 ```math
 \begin{aligned}
 I_j
  &\le \alpha[(k-1)H_j/m_j+\mathcal V_j]
         +2m_j\mathcal V_j/k+\sum_{i\in j}e_i+V_j\\ &\le 2(1+\alpha)\sqrt{\mathcal V_j H_j}+\sum_{i\in j}e_i+V_j .
 \end{aligned}
-\tag{4.4}
 ```
 
 For the second inequality, use $`\mathcal V_j\le H_j`$, $`(k-1)H_j/m_j\le\sqrt{\mathcal V_j H_j}`$, and $`m_j\mathcal V_j/k\le\sqrt{\mathcal V_j H_j}`$. The last two bounds also hold when $`\mathcal V_j=0`$.
@@ -163,11 +167,12 @@ Writing $`T_j=\sum_{p\ge j}H_p`$, with $`T_{N+1}=0`$, sum over phases greater th
 
 Since $`\mathcal B_j\ge L_j=\alpha H_j-E_j'-I_j`$, combine this with (4.3) and (4.4). The total of $`\sum_{p\ge j} E_p' +\sum_{i\in j}e_i+V_j`$ is at most $`\alpha D/b`$ by (4.2), using $`b\le\alpha`$. Also $`H_j\le T_j`$. Adding $`T_{j+1}`$ to both sides of the resulting bound on $`H_j`$ gives
 
+**(4.5)**
+
 ```math
 T_j\le \lambda T_{j+1}
  +\frac{2(1+\alpha)}{\alpha}\sqrt{C_0DT_j}+\frac{D}{b}
 \le\lambda T_{j+1}+C\sqrt{DT_j}+CD.
-\tag{4.5}
 ```
 
 When $`D=0`$, (4.5) and $`T_{N+1}=0`$ imply $`H=0`$. For $`D\gt 0`$, put $`x_j=\sqrt{T_j/D}`$. Then $`x_j^2-Cx_j-C-\lambda x_{j+1}^2\le0`$. Substituting $`x=\sqrt{\lambda}x_{j+1}+C+1`$ into the quadratic on the left gives $`(C+2)\sqrt{\lambda}x_{j+1}+1\gt 0`$. The quadratic has a unique positive root, so $`x_j\le\sqrt{\lambda}x_{j+1}+C+1`$. The last-phase bound gives $`x_N\le1`$. Iteration and the geometric sum give
@@ -235,12 +240,13 @@ There is also a constant $`K_{\alpha,\beta}\in(0,\infty)`$ such that
 
 Use the notation of the stage variational formula. There are $`M`$ early steps in $`N-1`$ consecutive stages. In stage $`j`$ there are $`m_j`$ steps, with the last at $`t_j`$. Each step $`i`$ has a comparison action $`D_i`$ with deadline $`i`$, and each stage has $`m_j`$ comparison actions $`C_{j,s}`$ with deadline $`t_j`$. A comparison action can be considered up to and including its deadline. An admissible array has nonnegative entries and $`b_1\ge\cdots\ge b_M`$. With $`w_{i,a}=0`$ for $`i\ge d(a)`$ and $`L=\sum_i l_i`$, its constraints are
 
+**(5.1)**
+
 ```math
 \begin{aligned}
 \sum_a w_{i,a}+l_i&\le\alpha b_i, &
 \sum_i w_{i,a}&\le\alpha x_a,\\ x_a+y_a-\sum_{i\lt k}w_{i,a}&\le b_k &&(1\le k\le d(a)),\\ L&\le\alpha W.
 \end{aligned}
-\tag{5.1}
 ```
 
 Put $`S=\sum_i b_i`$, $`X=\sum_a x_a`$, and $`Y=\sum_a y_a`$. The quotient whose supremum is $`R_N`$ is
@@ -256,11 +262,12 @@ The supremum with $`G=0`$ is at least $`2`$. Set all $`b_i=y_a=1`$ and all remai
 
 For each $`a`$, reduce $`x_a`$ to $`\sum_i w_{i,a}/\alpha`$ and add the difference to $`y_a`$. The sum $`x_a+y_a`$ stays fixed, the column constraint of (5.1) becomes equality, and the numerator increases by $`\beta`$ times the transferred amount. A sequence approaching $`R_N`$ can thus be chosen with all these equalities. Summing the row constraints gives $`X\le S-L/\alpha`$. Write $`T=\mathcal T(W,L,0)`$, $`H=S+T\gt 0`$, and $`\mathcal R=(rX+Y+rW)/H`$. Since $`T\ge c_\alpha(W-L)`$, we get
 
+**(5.2)**
+
 ```math
 r(X+W)\le r(S+W-L)\le r(S+T/c_\alpha)\le (r/c_\alpha)H,
 \qquad
 Y/H\ge\mathcal R-r/c_\alpha.
-\tag{5.2}
 ```
 
 Here $`c_\alpha\le1`$ and $`R_N\ge2\gt r/c_\alpha`$, so $`Y\gt 0`$ for every array sufficiently close to the supremum.
@@ -359,16 +366,19 @@ J(\theta)=I(\theta)+Q(\theta).
 
 Use $`I_j,Q_j,J_j`$ for these functions at $`\theta_j`$. For $`i\lt j`$, let $`F_{ij}\ge0`$ be the shared coverage supplied by stage $`i`$ to the comparison actions whose last feasible step is in stage $`j`$. Let $`l_i\ge0`$ be the shared coverage supplied by stage $`i`$ to the final comparison actions, whose total coverage value is $`W\ge0`$. Set $`L=\sum_i l_i`$. The constraints are
 
+**(F1)**
+
 ```math
 \begin{aligned}
 \sum_{j\gt i}F_{ij}+l_i &\le \alpha\lambda_i Q_i
 && (1\le i\le K),\\ \sum_{i\lt j}F_{ij} &\le \frac{\alpha}{q}\lambda_j(2-I_j)
 && (1\le j\le K),\\ L &\le \alpha W .
 \end{aligned}
-\tag{F1}
 ```
 
 **Theorem.** The exact ratio is $`\Gamma_N=r/R_N`$, where
+
+**(F2)**
 
 ```math
 R_N=
@@ -380,7 +390,6 @@ R_N=
  \sum_{j=1}^K \lambda_jJ_j+
  \int_0^1\max\{qW,(W-L)e^{-\alpha x}\}\,dx
 }.
-\tag{F2}
 ```
 
 The maximum ranges over (F1) and the parameters above with a positive denominator. The weights $`\lambda_j,F_{ij},l_i,W`$ scale together, so we may set the denominator to one. The normalized set is compact. Indeed, $`J_j\ge w(\theta_j)\ge2^{-\alpha}`$, the integral is at least $`qW`$, and (F1) bounds all shared weights using the $`\lambda_j`$. The objective is continuous. There are $`O(N^2)`$ variables. For fixed $`\theta_j`$, maximizing the numerator under the constraint that the denominator is at most one is a convex optimization problem. This formulation has the same optimum by homogeneity.
@@ -396,10 +405,11 @@ H_t=\sum_{a=1}^t b'_a,\qquad H=H_m,
 
 where $`b'_a`$ is the greedy price at step $`a`$ of this stage. For $`0\le t\lt m`$, record the price of each of the first $`t`$ same-element comparison actions at its own last feasible step. Its recorded price is at most the corresponding greedy price. The remaining $`2m-t`$ actions each have price at most $`b'_{t+1}`$ before step $`t+1`$. The total decrease from the initial prices to the recorded prices is at most $`D`$ by the definition of $`D`$, and at most $`\alpha H_t`$ by the row budgets of the first $`t`$ steps. It follows that
 
+**(F3)**
+
 ```math
 V\le H_t+(2m-t)b'_{t+1}+\min\{\alpha H_t,D\},
 \qquad 0\le t\lt m.
-\tag{F3}
 ```
 
 The row budgets also give $`0\le D\le\alpha H`$. When $`H=0`$, (F3) gives $`V=0`$, and we set $`\lambda_j=0`$. Otherwise, put $`k=D/\alpha`$. Choose the unique $`\theta\in[0,1]`$ with

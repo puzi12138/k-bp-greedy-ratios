@@ -8,6 +8,8 @@ Fix $`N\ge2`$, $`0\le\beta<\alpha<1`$, $`q=1-\alpha`$, and $`r=1-\beta`$. Let $`
 
 For an integer $`m\ge1`$, use $`D=\lceil N/2\rceil m`$ row bands with nonincreasing prices $`b_i\ge0`$. Give each band $`i`$ one comparison group of mass $`c_o=1`$ with deadline $`d_o=i`$. At every band $`jm`$, $`1\le j\le k`$, add a group of mass $`c_o=m`$ with that deadline. Let $`X_o,Y_o\ge0`$ be a group's total coverage and complementarity singletons, and let $`w_{io}\ge0`$ be coverage shared from band $`i`$. Allow sharing only for $`i\le d_o`$. The band-end program maximizes $`V=\sum_o(rX_o+Y_o)`$ subject to
 
+**(T1)**
+
 ```math
 \begin{aligned}
 H=\sum_{i=1}^D b_i&=1,\\
@@ -15,18 +17,18 @@ H=\sum_{i=1}^D b_i&=1,\\
 \sum_i w_{io}&\le\alpha X_o,\\
 X_o+Y_o-\sum_{t\le i}w_{to}&\le c_o b_i &&(i\le d_o).
 \end{aligned}
-\tag{T1}
 ```
 
 Call its optimum $`R_m^+`$. The band-start program, of optimum $`R_m^-`$, uses $`w_{io}=0`$ for $`i\ge d_o`$ and compares using $`\sum_{t<i}w_{to}`$. Prefix sums of sharing give sparse formulations of both programs with $`O((Nm)^2)`$ variables, constraints, and nonzero coefficients. Each share is the difference of consecutive cumulative variables for its group.
 
 **Theorem.** Put $`s=\lceil 2(1+\alpha)/q\rceil`$. For $`m>s`$,
 
+**(T2)**
+
 ```math
 (1-s/m)R_m^+\ \le\ R_m^-\ \le\ \frac{r}{\gamma_N^{=}}\ \le\ R_m^+,
 \qquad
 \gamma_N^{=}=\lim_{m\to\infty}\frac{r}{R_m^+}.
-\tag{T2}
 ```
 
 With $`a=r/R_m^+`$ this gives the interval $`[a,\min\{r/2,a/(1-s/m)\}]`$, of width at most $`rs/(2m)`$. The width is the smaller of $`r/2-a`$ and $`as/(m-s)`$, whose intersection gives this bound. A verified feasible band-start solution can improve the upper endpoint.
@@ -45,10 +47,11 @@ The feasible set in (T1) is bounded, since the first-band comparison gives $`X_o
 
 Take an optimum of (T1) and remove the first $`s`$ bands and their per-band groups. No mass-$`m`$ group is removed because $`s<m`$. Write $`H_0=\sum_{i\le s}b_i`$ and $`H_1=1-H_0`$. For each surviving group subtract the lost incoming share $`u_o`$ from $`X_o`$ and remove those edges. This preserves its later residual quote and preserves its curvature constraint because $`\alpha X_o-u_o\le\alpha(X_o-u_o)`$. The effective value of a deleted group is at most its deadline price plus incoming share. Each removed share is charged at most once across the deleted groups and surviving groups. The retained effective value consequently satisfies
 
+**(T3)**
+
 ```math
 V_1\ge R-(1+\alpha)H_0
 =R H_1+(R-1-\alpha)H_0 .
-\tag{T3}
 ```
 
 Here $`H_1>0`$. Otherwise all retained prices and supplies vanish, and the first retained band-end comparisons force all adjusted singletons to vanish, contrary to (T3).
@@ -57,12 +60,13 @@ Move the first-stage survivors to the beginning and append $`s`$ private bands t
 
 Write the resulting prices as $`a_1,\ldots,a_D`$, with $`a_1=b_{s+1}`$. Raise the first band price to $`(1+\alpha)a_1`$ and the price of each band $`i>1`$ to $`a_{i-1}`$. The first band-end constraint and its total supply at most $`\alpha a_1`$ bound every group's initial quote per unit mass by $`(1+\alpha)a_1`$, since $`c_o\ge1`$. In any later band $`i\le d_o`$, the bound at its new price was already paid at the previous band end. Delete just the edges $`w_{d_o,o}`$ and keep all singletons. Such a deleted edge never appears in a new band-start comparison for its group, even at a stage boundary. All row and column budgets remain valid. The price increase has total cost $`(1+\alpha)a_1-a_D\le(1+\alpha)a_1`$. Since $`H_0\ge s a_1`$ and $`R\ge2`$, this cost is covered by the surplus in (T3):
 
+**(T4)**
+
 ```math
 \frac{R-1-\alpha}{R}H_0\ge\frac{q}{2}s a_1
 \ge(1+\alpha)a_1,\qquad
 H_{\rm start}\le H_1+\frac{sH_1}{m-s}+(1+\alpha)a_1
 \le\frac{m}{m-s}\frac{V_1}{R}.
-\tag{T4}
 ```
 
 The resulting band-start solution establishes the first inequality of (T2) after normalization.

@@ -14,10 +14,11 @@ $$
 
 Near $M$ these quantities are positive and $v_R<1$. The scalar equation is
 
+**(S14)**
+
 $$
 \boxed{\displaystyle
 \delta=\frac{2\kappa_R-\alpha R/Q_R}{1-v_R}.}
-\tag{S14}
 $$
 
 Its root near $M$ is unique. To certify a root at a specified $\delta>0$, require $R\ge2$, $Q_R>0$, $0<v_R<1$, and $\kappa_R>0$. Define
@@ -31,11 +32,12 @@ $$
 
 The realization conditions are
 
+**(S15)**
+
 ```math
 0\lt u\lt 1,\qquad 0\lt x_c\lt t\lt 1,\qquad
 p\gt qu,\qquad
 (1-t)p+\frac{\delta(u-p)}{\alpha}\ge\delta u .
-\tag{S15}
 ```
 
 Here $x_c$ is the point where the extra comparison actions first reach the common comparison price. The main comparison prices stop decreasing at time $t$ at price $p$. The last inequality guarantees enough early coverage to reduce the extra actions to their curvature floor.
@@ -44,30 +46,33 @@ Here $x_c$ is the point where the extra comparison actions first reach the commo
 
 Let $Y_\delta(C,F,U)$ be the terminal height of the flow starting at zero with derivative
 
+**(S16)**
+
 ```math
 \max\left\{
 \frac{C-y-\alpha F}{2-x},\ \frac{C-(1+\alpha)y}{2-x},\ \frac{C+U-(1+\alpha)y}{2+\delta-x}
 \right\}.
-\tag{S16}
 ```
 
 Write $Y_\delta(F,U)=Y_\delta(2,F,U)$ as in (S1). The extraction in (E2) uses just the first $a$ steps, where $a$ is the smaller capacity. It yields $H\ge Y_\delta(C,F,W)-o(1)$ along a sequence with both capacities growing and ratio tending to $1+\delta$, after normalizing $h(S)=1$. Indeed, the candidate inequality for $D$ in (E2) has $W+G$, so replacing it by $W$ gives a valid lower bound. The three discrete inequalities then compare with (S16) by an increasing Euler update. Under this normalization $qW+G\le T\le1$, and $F\le C\le 2^{1+\alpha}$ by the ordinary $2a$-comparison flow applied to the first inequality of (E2) with $L_t$ omitted. Thus the flow parameters are bounded. The Euler error is $O(1/a)$ and the difference caused by a vanishing capacity ratio error is $o(1)$.
 
 For any $R\ge2$, we now have
 
+**(S17)**
+
 $$
 r h(O)-R h(S)\le
 C-\beta F+rW-R\bigl(Y_\delta(C,F,W)+qW\bigr)+(1-R)G+o(1).
-\tag{S17}
 $$
 
 This follows from the comparison numerator bound and $T\ge qW+G$ in (E2). It uses arbitrary label choices and arbitrary common actions in the first $a$ steps. If $2-\beta F+rU-R(Y_\delta(F,U)+qU)\le0$ for all $F,U\ge0$, positive homogeneity in $(C,F,U)$ gives the same inequality for every $C>0$. Continuity gives it also for $C=0$. Equation (S17) then establishes the upper bound $R$ on the limiting coefficient.
 
 For fixed $\delta$, the terminal height $Y_\delta(F,U)$ is convex in $(F,U)$. Each field in (S16) is affine in $(y,F,U)$, so the weighted average of two solution paths is an upper solution for the weighted average of their parameter pairs. Scalar comparison proves the claim. The trial surplus
 
+**(S18)**
+
 $$
 2-\beta F+rU-R\bigl(Y_\delta(F,U)+qU\bigr)
-\tag{S18}
 $$
 
 is therefore concave. An interior differentiable point with zero gradient and zero value certifies the global upper bound, regardless of the phases of the flow at other parameter pairs.
@@ -76,11 +81,12 @@ is therefore concave. An interior differentiable point with zero gradient and ze
 
 For $0<u<1$, take $U=\delta u$ and let $x_c=2(1-u^{1/\alpha})$. Suppose the first field in (S16) begins to dominate at $t\in(x_c,1)$. With $s=1+\delta$, $D=2+\delta-t$, and $L=\delta+2u^{1/\alpha}$, write $p=u(D/L)^\alpha$ and let $A$ be the height at $t$. The second field gives price $w(x)=(1-x/2)^\alpha$ to time $x_c$. The third field gives price $u[(2+\delta-x)/L]^\alpha$ from $x_c$ to $t$. The first field freezes the price at $p$ thereafter. Matching the first and third fields at $t$ yields
 
+**(S19)**
+
 $$
 A=\frac{2+\delta u-Dp}{1+\alpha},\qquad
 F=A-\frac{\delta(u-p)}{\alpha},\qquad
 Y=A+(D-s)p .
-\tag{S19}
 $$
 
 Conversely, for any $0<x_c<t<1$, (S19) defines a solution with these three intervals. Before $t$, the quantity $\alpha y-\delta(u-y')_+$ strictly increases to $\alpha F$, so the first field stays below the active one. After $t$, it is at least $\alpha F$ along the constant-price path. The second field is active before $x_c$ and the third after $x_c$ while the price decreases. In particular, $\partial_t F=(2-t)p/D>0$. For fixed $\delta>0$ the map $(t,u)\mapsto(F,U)$ is a smooth change of coordinates locally, and the terminal height is differentiable there.

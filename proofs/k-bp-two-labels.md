@@ -53,10 +53,11 @@ P=B-\frac{B-M}{1+(r/q-M)_+},
 
 **Theorem.** One has $2<M<B$ and
 
+**(1)**
+
 $$
 \boxed{\displaystyle
 \frac rB < \frac rP \le \Gamma_2(\alpha,\beta)\le \frac rM < \frac r2.}
-\tag{1}
 $$
 
 When $r/q\le M$, the exact ratio is $r/M$. This includes every $0\le\beta<\alpha\le\alpha_0$, where $\alpha_0\approx0.5786206361$ is the unique positive root of $\alpha_0^2 2^{1+\alpha_0}=1$. The lower bounds hold for every tie rule. In the constructions, the choices that determine the value have strict gain gaps from competing types of action. The factor $r/B$ is the sharp guarantee when the number of labels may grow. [General K-BP bound](k-bp-greedy.md)
@@ -77,9 +78,10 @@ $$
 
 Let $F_{\rm ins}$ be the sum of greedy $f$ gains on insertion steps and $X_D$ the sum of $f$ charges at deletions. A deletion costs at most its charged $f$ gain because the remaining exchange background contains the prefix. An insertion gains at least $q$ times its prefix $f$ gain, by the singleton curvature bounds. Summing all changes gives $f(O)-f(S_{C_1+C_2})\le X_D-qF_{\rm ins}$. Retention steps gain $X-X_D$ in the greedy sequence, so $f(S_{C_1+C_2})=F_{\rm ins}+X-X_D$, yielding $f(O)\le X+\alpha F_{\rm ins}$. Summing singleton bounds also gives $q f(O)\le X$ and $r g(O)\le Y$. Take the weighted average of the two bounds for $f$ with weights $b/\alpha$ and $\beta/\alpha$. This gives $r f(O)\le X+bF_{\rm ins}$. Since $F_{\rm ins}\le H$,
 
+**(2)**
+
 $$
 r h(O)\le BH-T.
-\tag{2}
 $$
 
 ## 2. Reserving comparisons for the remaining steps
@@ -88,9 +90,10 @@ Consider the actions of label $2$ in $O$ whose elements are still unassigned at 
 
 When adding $o\in D$ back to $K$, the gain multiplied by $r$ is at most $r f_o+g_o$. The matched greedy gain is at least $q f_o+g_o$, and $r/q>1$. Summing,
 
+**(3)**
+
 $$
 r[h(O)-h(K)]\le (r/q)T.
-\tag{3}
 $$
 
 For $`t\lt m`$, let $`K_t`$ be the actions of $`K`$ whose elements have yet to occur in $`S_t`$. At $`m`$, at most $`C_1`$ label-$`1`$ actions and $`j`$ label-$`2`$ actions of $`K`$ remain on unassigned elements, by the choice of $`D`$. Hence $`|K_m|\le m`$. Each step can remove at most one element from this set, so $`|K_t|\le 2m-t`$. Each member of $`K_t`$ is individually feasible at the next step because both labels are still open.
@@ -110,10 +113,11 @@ $$
 
 If $F_{\rm ins,t}$ is the total greedy $f$ gain of the insertions through $t$, the deletion charges, retention gains and temporary charges therefore give $F\le X_t+\alpha F_{\rm ins,t}\le X_t+\alpha H_t$. The singleton bounds give $qF\le X_t$ and $r g(K)\le Y_t$. Using $rF=F-\beta F=qF+bF$ yields
 
+**(4)**
+
 ```math
 A\le H_t+(2m-t)a_{t+1}+\min\{\alpha H_t-\beta F,\ bF\},
 \qquad 0\le t\lt m.
-\tag{4}
 ```
 
 ## 3. A bound for every finite prefix
@@ -137,9 +141,10 @@ $$
 
 This includes a crossing at the initial point when $\mu=0$. If the crossing lies outside the interval, then $\mu\ge I(1)/(2-\beta I(1))$ and $y(\log2)=(1+\beta\mu)I(1)/2$. This is at least the terminal value at $\theta=1$. The definition of $M$ therefore gives $A\le M H_m$. With (3) we obtain the second estimate
 
+**(5)**
+
 $$
 r h(O)\le M(H-T)+(r/q)T.
-\tag{5}
 $$
 
 To bound $M$, write $c=1+b$. Then
@@ -191,10 +196,11 @@ The all-good assignment is optimal. Any feasible assignment can be extended to f
 
 Let $I_p=\sum_{i=1}^p l_i$. The good actions' total singleton coverage value is $I_p$, because the shared weights from bad action $i$ have total $\alpha l_i$. Their total $g$ weight is $2n-I_p$ and their largest weight is $1$. The finite values are
 
+**(6)**
+
 ```math
 H=I_p+(n-p)l_{p+1}+n\varepsilon,\qquad
 r\,\mathrm{OPT}=2n-\beta(I_p+1).
-\tag{6}
 ```
 
 Let $n\to\infty$ with $p/n\to\theta$ and $\varepsilon\to0$. Taking logarithms of the product for $l_i$ gives
@@ -250,19 +256,21 @@ Take $n\ge2$ triples of elements $(u_i,v_i,z_i)$ and capacities $(n,2n)$. Give $
 
 Greedy fills label $1$ with the $u_i$ at gain $1+\varepsilon$ per action. At each of these steps the other actions have gain at most $1$, because no positive-weight action has been chosen. Once label $1$ fills, greedy adds all $(v_i,2)$ at gain $q$ each, with subsequent steps of zero gain. Its value is $n(1+\varepsilon+q)$. A feasible comparison assignment uses all $(v_i,2),(u_i,2),(z_i,1)$, with value $n+(2n-\beta)/r$. Letting $n\to\infty$ and $\varepsilon\to0$ gives
 
+**(7)**
+
 $$
 \Gamma_2(\alpha,\beta)\le\frac{r(2-\alpha)}{3-\beta}.
-\tag{7}
 $$
 
 A second version combines this construction with Section 4. Keep the first $`p`$ bad actions of the coverage construction and all its original good actions. Each later bad action $`(u_i,1)`$ shares a new resource of weight $`\alpha l_{p+1}`$ with a distinct new element's label-$`2`$ action. Their private weights are $`q l_{p+1}+\varepsilon`$ and $`q l_{p+1}`$, respectively. The new element's other label has zero gain, and the new actions have zero weight in $`g`$. Set capacities to $`(n,2n-p)`$. Greedy still chooses the same first $`n`$ actions up to ties within the last layer, since each new action has gain at most $`l_{p+1}`$. After label $`1`$ fills, the $`n-p`$ new label-$`2`$ actions give positive gains $`q l_{p+1}`$ each. The comparison assignment can include all original good actions and all these new label-$`2`$ actions. The original witnesses for both curvatures still apply, and the new pairs obey the same curvature bounds.
 
 Thus the greedy value is $I_p+(1+q)(n-p)l_{p+1}+n\varepsilon$. The comparison value equals the all-good value in (6) plus $(n-p)l_{p+1}$. Writing $Q(\theta)=(1-\theta)w(\theta)$, the same limit as before gives, for every $0\le\theta\le1$,
 
+**(8)**
+
 $$
 \Gamma_2(\alpha,\beta)\le
 \frac{r[I(\theta)+(1+q)Q(\theta)]}{2-\beta I(\theta)+r Q(\theta)}.
-\tag{8}
 $$
 
 The choice $\theta=0$ in (8) recovers (7). For $(\alpha,\beta)=(9/10,1/5)$, (7) gives $11/35$, while $M\le (17/10)/(1-2^{-17/10})<5/2$ gives $r/M>8/25>11/35$. The strict estimate on $M$ follows from $2^{17/10}>2^{5/3}>25/8$. Thus the expression $r/M$ can be strictly above the true ratio outside the region in Section 5. Choosing $\theta=5/16$ in (8) improves this example's upper bound to approximately $0.311335$.

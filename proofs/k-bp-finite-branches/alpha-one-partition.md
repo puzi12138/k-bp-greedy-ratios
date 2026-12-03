@@ -11,13 +11,14 @@ K=\max_{I\subseteq\{1,\ldots,N\}}\min\left\{\sum_{i\in I}C_i,\ \sum_{i\notin I}C
 
 Thus $`1\le K\le P/2`$. The following upper bound on the inverse coefficient holds for every capacity vector.
 
+**(1)**
+
 ```math
 \frac{r}{\Gamma(C;1,\beta)}
 \le
 \begin{cases}
 2+r-\beta/K,\qquad P\ge 3K,\\ 2+r-3\beta/P,\qquad P\lt 3K,\ rP\ge\beta,\\ 2-\beta/K+r(P-2K)/K,\qquad P\lt 3K,\ rP\le\beta.
 \end{cases}
-\tag{1}
 ```
 
 The bound is sharp in the first and third cases for every $`C`$. It is also sharp in the second case when the capacities are equal and $`N\ge5`$. For $`P\lt 3K`$ and $`0\lt \beta\lt P/(P+1)`$, the nested capacity condition (8) characterizes exactly which capacity vectors attain the second line. The guarantee applies to every greedy tie rule. Strictly greedy finite instances with the given capacities and exact curvatures approach each stated sharp value.
@@ -32,9 +33,10 @@ p_o=b_{d_o},\qquad H=\sum_{h=1}^D b_h,\qquad B=\sum_{o=1}^P p_o .
 
 For $`0\le t\le D`$, let $`M(t)`$ count the retained deadlines at or before $`t`$ and $`s(t)`$ total the capacities of the labels completed by that step. Then $`s(t)\le t`$, and
 
+**(2)**
+
 ```math
 M(t)\le\min(P,t+s(t)),\qquad M(t)-t\le \min(s(t),P-t)\le K.
-\tag{2}
 ```
 
 Indeed $`s(t)`$ is the capacity of a subset and $`P-t\le P-s(t)`$. Also $`M(t)\le2t`$. Each normalized nonincreasing price sequence is a convex combination of unit step sequences with breakpoint $`t`$, whose values of $`B,H`$ are $`M(t),t`$. Equivalently the weight of the breakpoint $`t`$ is $`b_t-b_{t+1}`$, with $`b_{D+1}=0`$. This proves $`B\le\min(2H,H+K,P)`$. [Serial deadline theorem, (S3)–(S6)](../k-bp-fixed-n-directions/serial.md)
@@ -45,21 +47,23 @@ For any remaining column let $`s=x+y\le1`$ be its initial price and $`p`$ its de
 
 After these replacements each column uses exactly $`l_o`$ units of shared weight and contributes $`p_o+r l_o`$, with $`0\le l_o\le1-p_o`$. The total row supply is $`H`$. This proves the bound
 
+**(3)**
+
 ```math
 V\le B-\beta+r\min(H,P-B).
-\tag{3}
 ```
 
 From (2)–(3), when $`H\le K`$ we have $`V/H\le2+r-\beta/H`$. When $`H\ge K`$, we have $`V/H\le1+r+(K-\beta)/H`$. Both are at most $`2+r-\beta/K`$.
 
 If $`P\lt 3K`$, then $`P/3\lt K`$. In the first range below use $`B\le2H`$ and the row supply. In the other ranges use $`V\le rP+\beta B-\beta`$ from (3), with $`B\le2H`$ or $`B\le H+K`$, respectively.
 
+**(4)**
+
 ```math
 \frac VH\le
 \begin{cases}
 2+r-\beta/H,\qquad H\le P/3,\\ 2\beta+(rP-\beta)/H,\qquad P/3\le H\le K,\\ \beta+[rP+\beta(K-1)]/H,\qquad H\ge K .
 \end{cases}
-\tag{4}
 ```
 
 The first expression is nondecreasing in $`H`$ and the third is nonincreasing. At the two common endpoints these three expressions agree. The middle expression is nonincreasing when $`rP\ge\beta`$ and nondecreasing when $`rP\le\beta`$. The resulting upper bounds are the second and third lines of (1).
@@ -78,9 +82,10 @@ where the only nonzero $`y_a`$ belong to the $`2K`$ unit complementarity actions
 
 Give the scheduled greedy actions strictly decreasing positive modular bonuses, including the fillers, and send the bonuses to zero. At each step the scheduled action then strictly beats all competitors. Two compatible unit complementarity actions attain $`\beta`$, since the marginal of the second is $`1/r`$ after the first. The fully shared pairs attain $`\alpha=1`$ when $`L\gt 0`$. If $`L=0`$, use two fresh compatible actions that share a positive coverage resource of arbitrarily small weight, smaller than the least scheduled bonus. The pair can use two different existing labels. Its two singletons are equal to the common weight, and each action has zero $`f`$-marginal in the background consisting of the other. The comparison assignment retains its value. Thus the effective comparison value divided by the limiting greedy value is
 
+**(5)**
+
 ```math
 \frac{2K-\beta+rL}{K}=2-\beta/K+rL/K.
-\tag{5}
 ```
 
 When $`P\ge3K`$, $`L=K`$. When $`P\lt 3K`$, $`L=P-2K`$. Equation (5) matches the first and third lines of (1) in their respective ranges. For three equal capacities $`n`$, $`P=3n`$ and $`K=n`$, so this proves the exact endpoint formula $`r/(2+r-\beta/n)`$ for all $`n\ge1`$.
@@ -89,20 +94,22 @@ When $`P\ge3K`$, $`L=K`$. When $`P\lt 3K`$, $`L=P-2K`$. Equation (5) matches the
 
 Let every capacity be $`n`$, with $`N\ge5`$ and $`rP\ge\beta`$. Then $`K=n\lfloor N/2\rfloor`$ and $`P\lt 3K`$. Set $`\ell=\lfloor N/3\rfloor`$ and $`\theta=N/3-\ell`$. Use the exact equal-capacity deadline table. Give the first $`\ell`$ stages of $`n`$ rows each price one. If $`\theta\gt 0`$, give the next stage of $`n`$ rows price $`\theta`$. Every remaining row has price zero. All positive stages occur among the first $`\lfloor N/2\rfloor`$ stages and have $`n`$ extra columns due at their final row. In particular
 
+**(6)**
+
 ```math
 H=n(\ell+\theta)=P/3,\qquad B=2H .
-\tag{6}
 ```
 
 Make $`x_o=1-p_o`$ and $`y_o=p_o`$, so every column begins at price one and requires exactly $`1-p_o`$ units of sharing. When $`\theta=0`$, the $`P-2\ell n=\ell n`$ zero-deadline-price columns each receive one unit out of the first $`\ell n`$ rows. Their deadlines follow those rows. All other columns need zero sharing.
 
 When $`\theta\gt 0`$, first give $`1-\theta`$ units of sharing to each of the $`P-2\ell n`$ columns due after the price-one block. This pays for the drop to $`\theta`$ before the middle stage begins. The required amount fits because
 
+**(7)**
+
 ```math
 (P-2\ell n)(1-\theta)\le \ell n
 \quad\Longleftrightarrow\quad
 \ell\ge3(1-\theta).
-\tag{7}
 ```
 
 For $`\theta=1/3`$ the hypothesis $`N\ge5`$ gives $`\ell\ge2`$, and for $`\theta=2/3`$ it gives $`\ell\ge1`$. The columns due at price $`\theta`$ now have their full incoming share. For the later columns, use any unused first-block supply and the middle-stage supply to send the remaining $`\theta`$ per column before the zero-price block. The total shares required are $`P-B=H`$, so all these payments fit. Both sets of payments precede the affected deadlines and give the required inequalities at every step.
@@ -113,20 +120,22 @@ There are columns with $`y_o=1`$, hence the table achieves $`V=B-\beta+rH`$. By 
 
 Take $`P\lt 3K`$ and $`0\lt \beta\lt P/(P+1)`$, so $`rP\gt \beta\gt 0`$. Then $`r/\Gamma(C;1,\beta)=2+r-3\beta/P`$ if and only if there are nested sets of labels $`I\subseteq J`$, of respective total capacities $`s,t`$, satisfying
 
+**(8)**
+
 ```math
 s\le P/3\le t\le P/2,\qquad t\le (P+s)/3.
-\tag{8}
 ```
 
 Suppose the bound is sharp. The maximum of the serial relaxations equals the upper bound by (S5) and (1), and is attained in the compact normalized feasible set of some order. For this table set $`b_1=1`$ and standardize the columns as in (3). The strict monotonicities in (4) force $`H=P/3`$. Both $`B\le2H`$ and the total shared-weight bound $`W\le H`$ must be equalities, since $`V=B-\beta+rW`$. Thus $`W=P-B`$, and every column has $`l_o=1-p_o`$ and initial price one.
 
 Let $`\lambda_j=b_j-b_{j+1}`$, with $`b_{D+1}=0`$. Since $`B=2H`$, each $`\lambda_j\gt 0`$ has $`M(j)=2j`$. By (2), at such a $`j`$ the set of completed labels has capacity $`j`$ and $`j\le P/2`$. Its set of completed labels is nested in those at subsequent steps. At step $`v+1`$, all columns with earlier deadlines have received their full sharing, and all other columns have received at least $`1-b_{v+1}`$. Hence
 
+**(9)**
+
 ```math
 \begin{gathered}
 H=W\le\sum_{h=1}^v b_h+\sum_o (b_{v+1}-p_o)_+,\\ 0\le\sum_{j\gt v}(P+v-3j)\lambda_j\qquad (0\le v\lt D).
 \end{gathered}
-\tag{9}
 ```
 
 In the second line, the first term on the preceding right-hand side is $`\sum_j\min(v,j)\lambda_j`$, and the second is $`\sum_{j\gt v}(P-M(j))\lambda_j`$. If any $`j=P/3`$ has positive weight, its completed labels give $`s=t=P/3`$. Otherwise the weighted mean $`\sum_j j\lambda_j=P/3`$ has consecutive supporting indices $`s\lt P/3\lt t`$ on its two sides. Using $`v=s`$ in (9) forces $`t\le(P+s)/3`$. Their completed label sets give (8).

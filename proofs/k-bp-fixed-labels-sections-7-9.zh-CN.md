@@ -12,20 +12,22 @@
 
 令 $`c_\alpha=(1-e^{-\alpha})/\alpha\gt 1/2`$。若可传入末段的覆盖量至多为 $`u\ge0`$，末段的最大盈余为 $`p_0(R)u`$，其中
 
+**(7.1)**
+
 ```math
 p_0(R)=
 \begin{cases}
 0,&r/R\le q,\\[2pt]
 R(1-q/s)/\alpha,&r/R\gt q.
 \end{cases}
-\tag{7.1}
 ```
 
 在第二种情况下，$`s`$ 是下式在 $`(q,qe^\alpha)`$ 内的唯一解。
 
+**(7.2)**
+
 ```math
 q+\frac{1-q/s-q\log(s/q)}{\alpha}=\frac rR.
-\tag{7.2}
 ```
 
 末段实际使用的覆盖量为 $`L\in[0,u]`$，且 $`W\ge L/\alpha`$。当 $`r/R\le q`$ 时，尾段成本 $`\mathcal T_\alpha(W,L,0)`$ 至少为 $`qW`$，取空尾段即达到零盈余。若 $`L=0`$，末段成本为 $`c_\alpha W`$，且 $`r-Rc_\alpha\lt 0`$。下面设 $`r/R\gt q`$ 且 $`L\gt 0`$。置 $`s=1-L/W\in[q,1)`$，并令
@@ -55,22 +57,24 @@ C(\theta)=\frac{\alpha}{q}\bigl(2-I(\theta)\bigr).
 
 由于 $`0\le I\le1`$，有 $`C\gt 0`$。实际送入普通阶段的每单位覆盖，在 (F2) 的分子中另有 $`\mu`$ 的贡献。从 (7.1) 出发，作 $`N-2`$ 次更新，并计算
 
+**(7.3)**
+
 ```math
 \begin{aligned}
 p_{j+1}(R)
  &=\max\left\{\,p_j(R),\ \mu+\max_{0\le\theta\le1}\frac{U_R(\theta)+p_j(R)A(\theta)}{C(\theta)}\right\},\\ \Delta_N(R)&=\max_{0\le\theta\le1}
 \bigl\{U_R(\theta)+p_{N-2}(R)A(\theta)\bigr\}.
 \end{aligned}
-\tag{7.3}
 ```
 
 则 $`R_N`$ 是 $`\Delta_N`$ 在 $`[2,B]`$ 上的唯一零点，且 $`\Gamma_N=r/R_N`$。
 
 考虑由 $`j`$ 个普通阶段与末段组成的后缀，并给它来自更早阶段的覆盖预算 $`u`$。(F1) 允许把预算送入该后缀中的任意阶段，也允许留有不用的覆盖。初始后缀只有末段，最大盈余为 $`p_0u`$。归纳假设是对每个 $`u\ge0`$，后缀的最大盈余均为 $`p_j u`$ 且能取到。现在在它之前加入一个普通阶段。设给新阶段分配 $`z\in[0,u]`$，要求 $`z\le\lambda C(\theta)`$，其余覆盖可以直接送往后缀。新阶段至多再向后送出 $`\lambda A(\theta)`$。因为 $`p_j\ge0`$，固定 $`\theta,\lambda,z`$ 后，可将全部预算 $`u-z+\lambda A(\theta)`$ 交给后缀使用，后缀可按需取用其中一部分。(F1) 允许任意一对先后阶段之间有流量，因此可以把后缀所需的各笔流量拆分到两个来源，使其各自满足预算。此时总盈余为
 
+**(7.4)**
+
 ```math
 p_j u+(\mu-p_j)z+\lambda\bigl[U_R(\theta)+p_jA(\theta)\bigr].
-\tag{7.4}
 ```
 
 若某个 $`\theta`$ 使括号为正，取 $`u=z=0`$ 及正尺度即可获得无外部输入的正盈余，再把更早阶段的尺度置零，便有 $`R\lt R_N`$。增大尺度可使未归一化的盈余无界，因此单位价值的解释只适用于首次未通过符号检验之前。若所有括号均非正，给定 $`z,\theta`$ 后取最小尺度 $`\lambda=z/C(\theta)`$ 即能最大化 (7.4)。再优化 $`\theta`$ 和关于 $`z`$ 的仿射函数，可以在 $`z=0`$ 或 $`z=u`$ 取到最优值。两种选择分别对应直接送往后缀，以及通过新阶段且恰好用足新阶段的入流上限。由此得到 (7.3) 的更新。$`u=0`$ 时最优仍为零，归纳得以继续。
@@ -90,20 +94,22 @@ p_j u+(\mu-p_j)z+\lambda\bigl[U_R(\theta)+p_jA(\theta)\bigr].
 
 置 $`k_j=R-\alpha p_j`$、$`M_R=\beta+R`$，并定义
 
+**(7.5)**
+
 ```math
 \begin{aligned}
 h_R(k)&=2-\min_{0\le\theta\le1}
 \{M_R I(\theta)+kQ(\theta)\},\\ d_R(k)&=\min_{0\le\theta\le1}
 \frac{M_R I(\theta)+kQ(\theta)-2}{2-I(\theta)}.
 \end{aligned}
-\tag{7.5}
 ```
 
 本轮括号的最大值是 $`h_R(k_j)`$，括号除以 $`C(\theta)`$ 后的最大值是 $`-q\,d_R(k_j)/\alpha`$。所以 (7.3) 的更新也可写成
 
+**(7.6)**
+
 ```math
 k_{j+1}=\min\{k_j,\ R-b+q\,d_R(k_j)\}.
-\tag{7.6}
 ```
 
 若 $`h_R(k_j)\le0`$，代入 $`\theta=0`$ 得 $`k_j\ge2`$。同一角参数给 $`d_R(k)\le(k-2)/2`$，因此只要 $`k\ge2`$，
@@ -149,10 +155,11 @@ $`J(\theta)+\int_0^1\max\{qz,(z-\alpha Q(\theta))e^{-\alpha x}\}\,dx`$
 
 令 $`R_N^0`$ 为 (F2) 中限制 $`W=L=0`$ 所得的最大值。它由同一递推 (7.3) 求根，只需把 $`p_0`$ 固定为零。两个根满足
 
+**(7.7)**
+
 ```math
 R_N^0=R_N \quad\Longleftrightarrow\quad r/q\le R_N,\qquad
 R_N^0\lt R_N \quad\Longleftrightarrow\quad r/q\gt R_N.
-\tag{7.7}
 ```
 
 若 $`r/q\le R_N`$，包括等号情形，(7.1) 已给出 $`p_0(R_N)=0`$，所以受限方程的根就是 $`R_N`$。匹配族还可以做到每个有限实例的尾段收益恰为零。沿用第 6 节的构造，令 $`W=L=0`$，末标签容量取 $`\sum_j m_j`$，省去为正收益尾段引入的末标签比较元素和替代元素。保留早期各段中取末标签的比较动作。只给早期贪心轨迹添加严格递减的私有奖励，并把两个精确曲率见证动作都放在第一标签。它们的边际足够小，在第一标签满载前不会被选中，满载后便不可行。早期各段结束时，所有剩余可行动作的边际均为零，因此任何尾段平局规则都得到零收益。比较分配仍满足各标签容量。
@@ -175,10 +182,11 @@ r h(O)\le R_N^0 H+(r/q)T.
 
 特别地，若 $`r/q\gt R_N`$，任何逼近最坏近似比的实例序列都满足
 
+**(7.8)**
+
 ```math
 \liminf\frac{T}{H+T}\ge
 \frac{R_N-R_N^0}{r/q-R_N^0}\gt 0.
-\tag{7.8}
 ```
 
 若 $`r/q\lt R_N`$，在同一不等式中取 $`R_N^0=R_N`$，可知任何这样的序列均有 $`T/(H+T)\to0`$。在 $`r/q=R_N`$ 的等号情形，尾段收益恒为零的实例族仍能逼近最坏近似比。
@@ -203,22 +211,24 @@ u_{j+1}=\phi(u_j)\quad(j\ge0).
 
 则每个 $`u_j`$ 都严格为正。第 5 节的渐近首项常数由以下收敛乘积给出。
 
+**(8.1)**
+
 ```math
 \mathcal L_{\alpha,\beta}
 =u_0\prod_{j=0}^{\infty}\frac{\phi(u_j)}{\rho u_j},
 \qquad
 K_{\alpha,\beta}
 =\frac{r(1-\rho)}{B^2\rho^2}\,\mathcal L_{\alpha,\beta}.
-\tag{8.1}
 ```
 
 两个量均严格为正。截取乘积的前 $`m`$ 个因子时，相对误差为 $`O_{\alpha,\beta}(\rho^m)`$。有限标签数的最坏比满足
+
+**(8.2)**
 
 ```math
 \Gamma_N-\frac rB
 =K_{\alpha,\beta}\rho^N
 \bigl[1+O_{\alpha,\beta}(N\rho^N)\bigr].
-\tag{8.2}
 ```
 
 ### 8.1. 通用系数处的递推
@@ -240,20 +250,22 @@ F_{\varepsilon,x}(\theta)
 
 在 $`\theta=0`$ 处，$`F_{\varepsilon,x}`$ 的导数除以 $`w`$ 后等于 $`-\varepsilon-(1+\alpha/2)x`$。这个商随 $`\theta`$ 增长的斜率为 $`(2+x)\alpha/(2-\theta)^2\ge\alpha/2`$。对于分式 $`F_{\varepsilon,x}/(2-I)`$，使用第 7 节的函数 $`E_{B-\varepsilon,2+x}`$。它在零点的值为 $`(1+\alpha)x+2\varepsilon`$，且因 $`2-I\ge1`$，其导数至多为 $`-\alpha/2`$。因此当 $`x+\varepsilon\downarrow0`$ 时，两个极小角度都是 $`O_\alpha(x+\varepsilon)`$。由归一化导数或 $`E`$ 的单调性，从零点到相应极小角度之间的导数绝对值也是 $`O_\alpha(x+\varepsilon)`$。从 $`\theta=0`$ 起积分即得
 
+**(8.3)**
+
 ```math
 \min_\theta F_{\varepsilon,x}(\theta)
 =x+O_\alpha((x+\varepsilon)^2),\qquad
 d_{B-\varepsilon}(2+x)
 =x/2+O_\alpha((x+\varepsilon)^2).
-\tag{8.3}
 ```
 
 特别地，$`\phi(x)=\rho x+O_\alpha(x^2)`$。式 (8.1) 中每个乘积因子都在 $`(0,1]`$ 内，与 1 的差为 $`O_\alpha(u_j)`$。由于 $`\sum_j u_j\lt \infty`$，乘积收敛到正值。首 $`m`$ 个因子的乘积再乘 $`u_0`$ 恰为 $`u_m/\rho^m`$。被省略的因子与 1 的差之和为 $`O_{\alpha,\beta}(\rho^m)`$，所以
 
+**(8.4)**
+
 ```math
 u_m=\mathcal L_{\alpha,\beta}\rho^m
 \bigl[1+O_{\alpha,\beta}(\rho^m)\bigr].
-\tag{8.4}
 ```
 
 ### 8.2. 比较有限标签数的根与 $`B`$
@@ -278,10 +290,11 @@ x_{j+1}=-\varepsilon+q\,d_{B-\varepsilon}(2+x_j).
 
 令 $`v_j=(u_j-x_j)/\varepsilon`$。递推初值的局部 Lipschitz 性给出随 $`N\to\infty`$ 一致有界的 $`v_0`$。比较 $`d_B(2+u_j)`$ 与 $`d_{B-\varepsilon}(2+x_j)`$ 时，分别在第一个目标和第二个目标的极小点代入两个目标，便得到极小值之差的下界和上界。在任一共同角度，两个目标之差除以 $`\varepsilon`$ 为
 
+**(8.5)**
+
 ```math
 \frac{I(\theta)}{2-I(\theta)}
 +v_j\frac{Q(\theta)}{2-I(\theta)}.
-\tag{8.5}
 ```
 
 其中 $`0\le I/(2-I)\le1`$，$`0\le Q/(2-I)\le1/2`$。后一上界是因为 $`2Q+I`$ 在零点取值 2，且导数为 $`-w(1+2\eta)\lt 0`$。由递推和式 (8.5) 得 $`0\le v_{j+1}\le1+q+\rho v_j`$，故 $`v_j`$ 的界可以与 $`j\le m`$ 及充分大的 $`N`$ 无关。根据前面的角度估计，式 (8.5) 中所用的两个极小角度均为 $`O_\alpha(u_j+\varepsilon)`$。两个系数函数的导数有界，在零点分别取值 0 和 $`1/2`$，所以

@@ -37,19 +37,21 @@ H_0
 
 **Theorem.** If $`0\lt s\lt 1`$, $`q\lt u\lt z\lt h\lt 1`$, $`C\gt 0`$, and
 
+**(1)**
+
 ```math
 \begin{aligned}
 mH_0+h&=3-z-\frac A\nu(1-z^\nu),\\ \mu\big[S+(1-s)(C+mS)\big]&=1,
 \end{aligned}
-\tag{1}
 ```
 
 then
 
+**(2)**
+
 ```math
 \gamma_3^{\rm eq}=\frac{1-\beta}{R},
 \qquad R=1+\mu(a+C).
-\tag{2}
 ```
 
 The lower guarantee permits every tie rule. A sequence with exact curvatures, equal integer capacities and strictly greedy choices gives the matching limit. If more than one root satisfies these hypotheses, each gives the same value in (2).
@@ -58,10 +60,11 @@ The lower guarantee permits every tie rule. A sequence with exact curvatures, eq
 
 Use times $`t\in[0,2]`$, giving the three-label comparison-deadline distribution a mass one atom at time $`1`$ and uniform density one. The head price $`b(t)`$ decreases on $`0\le t\le s`$. Its inverse is
 
+**(3)**
+
 ```math
 t(p)=3+p^{1/a}\left(A\log(p^{1/a})-3\right)
 \qquad(h\le p\le1).
-\tag{3}
 ```
 
 It stays at $`h`$ through the deadline atom, and jumps down to $`z`$ just afterward. Write the tail price as $`p(x)`$ at elapsed tail time $`x=t-1`$. The tail has these three pieces.
@@ -74,9 +77,10 @@ The inverse derivative on the first tail piece is $`c-[1-c\log(w/\ell)]\lt 0`$ b
 
 Write $`M(t)=t+\mathbf 1_{\{t\ge1\}}`$, $`H=\int_0^2 b(t)\,dt`$, and $`\phi(p,b)=\min(p-b,ab/q)`$ for $`p\ge b`$. The cut beginning at $`t`$ has value
 
+**(4)**
+
 ```math
 F(t)=a\int_0^t b+\int_{(t,2]}\phi(b(t),b(i))\,dM(i).
-\tag{4}
 ```
 
 At time $`1`$, the definition uses the left price at the atom and admits the separate right limit. On a decreasing piece, away from switching points, the derivative is $`a b+(M(k(t))-M(t))b'`$. Differentiating (3) and the two tail formulas shows that this derivative is zero on both decreasing arcs of the tail and on the decreasing head. On either plateau the cut grows at rate $`ab`$.
@@ -87,12 +91,13 @@ The values at the first head and tail starts are $`2-H_0-h+\Phi(1)`$ and $`aH_0+
 
 For a cut start $`e`$ and endpoint $`k`$, the coefficient of a unit price drop at time $`t`$ is
 
+**(5)**
+
 ```math
 T_{e,k}(t)=
 \begin{cases}
 at,&t\lt e,\\ ae+(M(k)-M(t))_++(a/q)(M(t)-M(k))_+,&t\ge e .
 \end{cases}
-\tag{5}
 ```
 
 Here $`x_+=\max(x,0)`$. All selected head endpoints are strictly inside the tail, and all selected starts have zero mass at time $`1`$. Let $`\Lambda`$ be a probability measure on the active starts. Its cumulative start and endpoint masses at time $`t`$ are $`L(t)`$ and $`E(t)`$. With a density on the decreasing arcs, the dual residual
@@ -103,10 +108,11 @@ Here $`x_+=\max(x,0)`$. All selected head endpoints are strictly inside the tail
 
 has derivative, off the deadline atom,
 
+**(6)**
+
 ```math
 \mathcal D'(t)=\mu\left[-C-mL(t)+E(t)/q
 +(M(k(t))-M(t))L'(t)\right].
-\tag{6}
 ```
 
 On a plateau the final summand is zero. The first two branches of (5) have a jump of $`M(k)-M(e)`$ at the start $`e`$. Integrating this jump over start density gives the final summand of (6). All remaining slopes follow from (5) on either side of $`k`$.
@@ -115,19 +121,21 @@ On the head set $`L(t)=C(b(t)^{-\nu}-1)/m`$ for $`0\le t\le s`$, and hold the ma
 
 For the tail, denote the cumulative quantities at time $`1+x`$ by $`L_t(x)`$ and $`E_t(x)`$. Use $`J=C+mL_t-E_t/q`$ and $`J_0=C+mS`$. There are no endpoints in $`0\le x\le y`$ since $`q\lt u`$. On this initial piece set $`C+mL_t(x)=J_0(z/p(x))^\nu`$. This gives a nonnegative additional start density, and
 
+**(7)**
+
 ```math
 L_t(y)=\frac{C h^{-\nu}(d\ell)^{-m}-C}{m}=q(C+m).
-\tag{7}
 ```
 
 The starts in the head and the initial tail piece already determine $`E_t`$ throughout $`[0,v]`$ by pushing their weights forward to their finite endpoints. All other starts will have endpoint $`2`$. Put
+
+**(8)**
 
 ```math
 J(x)p(x)^\nu=
 J_0z^\nu-\frac1q\int_0^x p(w)^\nu\,dE_t(w),
 \qquad
 L_t(x)=\frac{J(x)-C+E_t(x)/q}{m}.
-\tag{8}
 ```
 
 At a finite endpoint, its tail price is $`q`$ times the price of the start. Changing variables to starting prices, the integral in (8) at $`v`$ is

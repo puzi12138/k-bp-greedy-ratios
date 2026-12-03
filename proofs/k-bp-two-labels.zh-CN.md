@@ -34,8 +34,10 @@ $$
 
 则 $2<M<B$，且
 
+**(1)**
+
 $$
-\boxed{\qquad \frac rB < \frac rP \ \le\ \Gamma_2(\alpha,\beta)\ \le\ \frac rM <\frac r2 .\qquad} \tag{1}
+\boxed{\qquad \frac rB < \frac rP \ \le\ \Gamma_2(\alpha,\beta)\ \le\ \frac rM <\frac r2 .\qquad}
 $$
 
 若 **$r/q\le M$**，则 $P=M$，精确最坏比为 **$r/M$**。此区域包含所有 $0\le\beta<\alpha\le\alpha_0$，其中 $\alpha_0\approx0.5786206361$ 是 $\alpha_0^2 2^{1+\alpha_0}=1$ 的唯一正根。第 6 节刻画了本文上下界吻合的区域。当 $r/q>M$，(1) 仍然严格排除了任意标签数的通用系数 $r/B$。此时本文没有确定精确系数。
@@ -54,8 +56,10 @@ $$
 
 将前两条 $f$ 界分别乘以 $b/\alpha,\ \beta/\alpha$ 并相加，得到 $rf(O)\le X+b F_{\rm ins}$。由 $F_{\rm ins}\le H$ 可得第一条上界
 
+**(2)**
+
 $$
- r h(O)\le B H-T . \tag{2}
+ r h(O)\le B H-T .
 $$
 
 ## 3　为尾段保留比较动作
@@ -64,8 +68,10 @@ $$
 
 从 $`K`$ 按任意顺序加回 $`D`$。加入 $`o`$ 时，$`r`$ 倍的 $`h`$ 边际至多为 $`r f_o+g_o`$。其所配贪心步的增益至少为 $`q f_o+g_o`$。由于 $`r/q\gt 1`$，得到
 
+**(3)**
+
 $$
-r[h(O)-h(K)]\le (r/q)T. \tag{3}
+r[h(O)-h(K)]\le (r/q)T.
 $$
 
 对 $`t\lt m`$，设 $`K_t`$ 为 $`K`$ 中元素还未在 $`S_t`$ 出现的动作。第 $`m`$ 步后 $`K_m`$ 至多剩 $`C_1`$ 个第一标签动作和 $`j`$ 个第二标签动作。又有 $`|K_t\setminus K_m|\le m-t`$，因此 $`|K_t|\le 2m-t`$。$`K_t`$ 中每项在第 $`t+1`$ 步均可行。
@@ -79,9 +85,11 @@ $$
 
 对 $Z_t$ 做与第 2 节相同的 $f$ 删除、插入求和，末端余项 $f(Z_t)-f(S_t)$ 至多为 $\sum_{o\in K_t}\Delta_o f(S_t)$。故 $F\le X_t+\alpha H_t$。单点界给出 $qF\le X_t$ 及 $rg(K)\le Y_t$。保留 $F$ 这个对所有前缀都相同的量，由 $rF=F-\beta F=qF+bF$，获得
 
+**(4)**
+
 ```math
 A\le H_t+(2m-t)a_{t+1}
-       +\min\{\alpha H_t-\beta F,\ bF\},\qquad 0\le t\lt m. \tag{4}
+       +\min\{\alpha H_t-\beta F,\ bF\},\qquad 0\le t\lt m.
 ```
 
 ## 4　从前缀递推得到规模无关的下界
@@ -110,8 +118,10 @@ $$
 
 若在区间内没有切换，则 $\mu\ge I(1)/(2-\beta I(1))$，终点值为 $(1+\beta\mu)I(1)/2$，至少等于取 $\theta=1$ 时的值。故所有前缀链都有 $A\le M H_m$。结合 (3)，得到与 (2) 配合的第二条上界
 
+**(5)**
+
 $$
-r h(O)\le M(H-T)+(r/q)T . \tag{5}
+r h(O)\le M(H-T)+(r/q)T .
 $$
 
 为说明严格性，令 $c=1+b$。注意
@@ -162,9 +172,11 @@ $$
 
 令 $I_p=\sum_{i=1}^p l_i$。由于每步所创建的共享资源总权为 $\alpha l_i$，全部好动作的 $f$ 单点之和为 $I_p$。于是有限实例的值恰为
 
+**(6)**
+
 ```math
 H=I_p+(n-p)l_{p+1}+n\varepsilon,\qquad
- r\,\mathrm{OPT}=2n-\beta(I_p+1). \tag{6}
+ r\,\mathrm{OPT}=2n-\beta(I_p+1).
 ```
 
 令 $`n\to\infty,\ p/n\to\theta,\ \varepsilon\to0`$。对乘积递推取对数，用 $`\log(1-z)=-z+O(z^2)`$ 以及调和和的积分估计，均匀地对 $`i\le n`$（将递推按需延长）有 $`l_i=(1-(i-1)/(2n))^\alpha+O(1/n)`$。故 $`I_p/n\to I(\theta)`$，$`H/n\to J(\theta)`$。端点 $`\theta=0,1`$ 可分别取 $`p=1,n-1`$，仍保持准确曲率。选择使 $`M`$ 最大的 $`\theta`$，(6) 的贪心比值趋于 $`r/M`$。这证明 (1) 的上界，与符合 $`r/q\le M`$ 的下界完全吻合。
@@ -196,9 +208,11 @@ $$
 
 有些区外参数还可把上界压低。取 $`n\ge2`$ 组元素 $`(u_i,v_i,z_i)`$，两个容量分别为 $`n,2n`$。$`(u_i,1)`$ 与 $`(v_i,2)`$ 共享一块权 $`\alpha`$ 的覆盖资源，并分别有 $`q+\varepsilon,q`$ 的私有覆盖值。$`(u_i,2),(z_i,1)`$ 的互补权均为 1，用第 5 节的同一 $`g`$ 公式。未指定的动作零收益。$`\kappa_f=\alpha`$ 由 $`(v_i,2)`$ 在 $`(u_i,1)`$ 已选时达到，$`\kappa_g=\beta`$ 由两个单位权动作达到。贪心先以 $`1+\varepsilon`$ 的边际用全部 $`u_i`$ 填满标签 1，再在标签 2 上从每个 $`v_i`$ 得到 $`q`$，总值为 $`n(1+\varepsilon+q)`$。比较解可同时取所有 $`(v_i,2),(u_i,2),(z_i,1)`$，值为 $`n+(2n-\beta)/r`$。因此
 
+**(7)**
+
 ```math
 \Gamma_2(\alpha,\beta)\le
-\min\left\{\frac rM,\ \frac{r(2-\alpha)}{3-\beta}\right\}. \tag{7}
+\min\left\{\frac rM,\ \frac{r(2-\alpha)}{3-\beta}\right\}.
 ```
 
 取固定 $\beta<1$，令 $\alpha\uparrow1$，(7) 的第二项与通用下界都趋于 $r/(3-\beta)$。这也说明，虽然 (1) 对每个内点严格改进，却不能在接近 $\alpha=1$ 时声称同样大小的改进。
@@ -207,9 +221,11 @@ $$
 
 两类构造还可以接在同一条贪心轨迹上。保留第 5 节的前 $p$ 步及所有原好动作，令 $p<i\le n$ 的每个坏动作 $(u_i,1)$ 单独同一个新增元素的标签 2 动作共享权重 $\alpha l_{p+1}$，两者的私有权分别为 $q l_{p+1}+\varepsilon$ 与 $q l_{p+1}$。新增动作的互补权为零，新增元素的另一标签零收益。容量改为 $(n,2n-p)$。首段贪心选择不变，因为新增动作单点仅为 $l_{p+1}$。填满标签 1 后，新增的 $n-p$ 个标签 2 动作各有边际 $q l_{p+1}$。全取原好动作和新增的标签 2 动作仍可行，其相对于 (6) 的比较值增加 $(n-p)l_{p+1}$。同时两分量曲率保持精确。记 $Q(\theta)=(1-\theta)w(\theta)$，便得到对每个 $\theta\in[0,1]$ 均成立的上界
 
+**(8)**
+
 $$
 \Gamma_2(\alpha,\beta)\le
-\frac{r[I(\theta)+(1+q)Q(\theta)]}{2-\beta I(\theta)+rQ(\theta)}. \tag{8}
+\frac{r[I(\theta)+(1+q)Q(\theta)]}{2-\beta I(\theta)+rQ(\theta)}.
 $$
 
 例如取 $(\alpha,\beta)=(0.9,0.2)$ 与固定 $\theta=5/16$，(8) 把 $11/35$ 进一步降至约 $0.311335$。

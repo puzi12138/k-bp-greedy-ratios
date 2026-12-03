@@ -29,12 +29,13 @@ R_{\mathrm{III}}=2-\beta/3,\\ \beta_{12}=\frac{3\alpha(4\alpha^2+8\alpha-11)}{2\
 
 此时 $`0\le\beta_{12}\lt \beta_{23}\lt \alpha`$，并且
 
+**(1)**
+
 ```math
 \frac{r}{\Gamma_{3,3}(\alpha,\beta)}=
 \begin{cases}
 R_{\mathrm I},\qquad 0\le\beta\le\beta_{12},\\ R_{\mathrm{II}},\qquad \beta_{12}\le\beta\le\beta_{23},\\ R_{\mathrm{III}},\qquad \beta_{23}\le\beta\lt 1 .
 \end{cases}
-\tag{1}
 ```
 
 当 $`\alpha_U\le\alpha\le1`$ 时，只需在 $`0\le\beta\le\beta_{23}`$ 取 $`R_{\mathrm{II}}`$，在 $`\beta_{23}\le\beta\lt 1`$ 取 $`R_{\mathrm{III}}`$，沿用同一个 $`\beta_{23}`$。当 $`\alpha=\alpha_U`$ 时，式 (1) 的第一个区间缩成 $`\beta=0`$。当 $`\alpha=1`$ 时，$`\beta_{23}=1`$。对任意 $`\alpha`$，$`\beta=1`$ 时下确界为零。所有下界对任意平局规则成立，同一容量及指定实际曲率下有严格贪心实例逼近。
@@ -43,6 +44,8 @@ R_{\mathrm I},\qquad 0\le\beta\le\beta_{12},\\ R_{\mathrm{II}},\qquad \beta_{12}
 
 对 $`0\le\beta\lt \alpha\lt 1`$，记 $`\mu=1-\beta/\alpha`$。精确有限截止定理使用六个非增、非负的行价格 $`b_1,\ldots,b_6`$，每行有一个在该行到期的比较列，第 3 行另有三个比较列到期。令 $`H=\sum_i b_i\gt 0`$。到期步为 $`d_o`$ 的比较列 $`o`$ 所对应的到期价格为 $`p_o=b_{d_o}`$。固定这些价格时，比较解的最大有效值为
 
+**(2)**
+
 ```math
 V_\beta=H+3b_3-\beta b_1+\mu W,\qquad
 W=\min_{1\le e\le6}
@@ -50,7 +53,6 @@ W=\min_{1\le e\le6}
 \alpha\sum_{h\lt e}b_h+
 \sum_o\min\{(b_e-p_o)_+,(\alpha/q)p_o\}
 \right].
-\tag{2}
 ```
 
 该最小值可作为共享量实现。从各区间 $`[p_o,p_o/q]`$ 的不交并中选取高度最低的 $`W`$ 个单位，再用按时间顺序出现的行供给支付所选单位，支付次序按高度递减。每个切口保证所有高于 $`b_e`$ 的所选单位在第 $`e`$ 行以前付清，包括在该行到期的列的全部选中单位。以 $`l_o`$ 表示列 $`o`$ 的所选长度，取单点权重 $`x_o=l_o/\alpha`$、$`y_o=p_o-ql_o/\alpha`$。有限截止定理用微小扰动和曲率见证给出严格匹配实例，并从任意贪心轨迹提取可行表。因此 $`r/\Gamma_{3,3}=\sup_b V_\beta/H`$。提取、实现与消元的完整证明见两篇原稿。[有限截止定理](../k-bp-fixed-n-directions/serial.zh-CN.md) · [两档判据第 1 节](../k-bp-three-two-level.zh-CN.md)
@@ -59,23 +61,27 @@ W=\min_{1\le e\le6}
 
 匹配价格为
 
+**(3)**
+
 ```math
 b^*=(1,c,c,q,qc,q^2(1+\alpha/3)).
-\tag{3}
 ```
 
 令 $`s=\alpha/q`$。在式 (2) 中对每项最小值取其一个自变量，得到以下四个对所有价格都成立的上界。
+
+**(4)**
 
 ```math
 \begin{gathered}
 C_A=6b_1-b_2-4b_3-b_4+s(b_5+b_6),\\ C_B=5b_1-b_2-4b_3+s(b_4+b_5+b_6),\\ C_C=\alpha b_1+5b_2-4b_3-b_4+s(b_5+b_6),\\ C_D=\alpha(b_1+b_2+b_3)+2b_4-b_5-b_6 .
 \end{gathered}
-\tag{4}
 ```
 
 前两式都取 $`e=1`$，分别使用第 4 步到期项的两个自变量。第三式取 $`e=2`$，第四式取 $`e=4`$。在式 (3) 上，$`b_4=qb_1`$ 使前两式相等，$`b_2=(1-\alpha/6)b_1`$ 使第三式也取到同一值。每个所取自变量都实现相应的最小值。四式共同值为 $`W_*`$。第 3、5、6 行的真实切口值分别比前一行增加 $`\alpha c`$、$`2\alpha q/3`$ 和 $`\alpha q^2/2`$。所以式 (2) 的最小值为 $`W_*`$。式 (3) 的行价格和为 $`H_*`$，代入得 $`V_\beta/H_*=R_{\mathrm I}`$。
 
 为证明普适上界，令 $`L=R_{\mathrm I}-1`$，并取权重
+
+**(5)**
 
 ```math
 \begin{gathered}
@@ -83,15 +89,15 @@ w_D=\alpha\mu-qL,\qquad
 w_B=q(L+\mu-3w_D),\\ w_A=\frac{L-\alpha\mu+\beta-(5-\alpha)w_B}{6-\alpha},\qquad
 w_C=\mu-w_A-w_B-w_D,\\ \nu=L+\mu-6w_C-(1+\alpha)w_D .
 \end{gathered}
-\tag{5}
 ```
 
 这些权重给出恒等式
 
+**(6)**
+
 ```math
 3b_3-\beta b_1+\sum_{i\in\{A,B,C,D\}}w_i C_i
 = LH-\nu(b_2-b_3).
-\tag{6}
 ```
 
 选取 $`w_D,w_B,w_A`$ 分别使 $`b_5,b_6`$、$`b_4`$ 和 $`b_1`$ 的系数相等，$`\nu`$ 使 $`b_2`$ 的系数相等。代入式 (3)，因四个 $`C_i`$ 都等于 $`W_*`$，也核实了 $`b_3`$ 的系数。四个权重和为 $`\mu`$。故只要它们及 $`\nu`$ 都非负，式 (6) 就给出 $`V_\beta\le R_{\mathrm I}H`$。

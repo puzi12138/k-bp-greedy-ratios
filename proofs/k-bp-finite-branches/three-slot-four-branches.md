@@ -15,12 +15,13 @@ For $`41/50\le\alpha\le\alpha_L`$, put
 
 Then $`0\le\beta_0\lt \beta_{12}\lt \beta_{23}\lt \alpha`$, and for $`0\le\beta\lt 1`$
 
+**(A1)**
+
 ```math
 \frac{r}{\Gamma_{3,3}(\alpha,\beta)}=
 \begin{cases}
 R_{\mathrm J},\qquad 0\le\beta\le\beta_0,\\ R_{\mathrm I},\qquad \beta_0\le\beta\le\beta_{12},\\ R_{\mathrm{II}},\qquad \beta_{12}\le\beta\le\beta_{23},\\ R_{\mathrm{III}},\qquad \beta_{23}\le\beta\lt 1 .
 \end{cases}
-\tag{A1}
 ```
 
 The adjacent formulas agree at the switch points. At $`\alpha=\alpha_L`$, the first interval is the singleton $`\{0\}`$. The lower bounds hold for every tie rule, and strict greedy instances with the prescribed curvatures and capacities approach them. At $`\beta=1`$ the infimum is zero.
@@ -29,19 +30,21 @@ The adjacent formulas agree at the switch points. At $`\alpha=\alpha_L`$, the fi
 
 Use the notation of (2) and the four cut bounds $`C_A,C_B,C_C,C_D`$ in (4) of the companion proof. Write $`\mu=1-\beta/\alpha`$ for $`0\le\beta\lt \alpha`$. A profile with the desired value is
 
+**(A2)**
+
 ```math
 b'=(1,c,d,q,q(1-\alpha/2),q^2),\qquad
 c=1-\alpha/6,\qquad d=\frac{24-2\alpha+\alpha^2}{6(4+\alpha)} .
-\tag{A2}
 ```
 
 This is nonincreasing. At the proposed prices $`b_5\lt qd\lt b_4=q`$ and $`b_6=qb_4`$. In particular all four cut bounds in (4) are tight at their indicated steps. The two first-step bounds agree since $`b_4=q b_1`$, and the second-step bound agrees with them because $`6c=6-\alpha`$. The fourth-step bound agrees with the first-step bounds by the definition of $`d`$. Two further upper bounds from (2) are
+
+**(A3)**
 
 ```math
 \begin{gathered}
 C_E=\alpha(b_1+b_2+b_3)+b_4-b_5+(\alpha/q)b_6,\\ C_F=\alpha(b_1+b_2+b_3+b_4)+b_5-b_6 .
 \end{gathered}
-\tag{A3}
 ```
 
 At (A2) the first of these equals $`C_D`$ since $`b_6=qb_4`$. The second is the true fifth-step cut since $`b_6\ge qb_5`$, and equals $`C_D`$ since $`2b_5=(2-\alpha)b_4`$. The third-step cut exceeds the second by $`\alpha c+5(d-c)\gt 0`$. Indeed $`d-c=-\alpha(2-\alpha)/[3(4+\alpha)]`$, and $`c\gt 5(2-\alpha)/[3(4+\alpha)]`$ on the stated interval. The sixth-step cut exceeds the fifth by $`\alpha q^2/2\gt 0`$. All the other cuts are therefore also at least the common value. The sum of the row prices and the common shared weight are
@@ -57,9 +60,10 @@ The realizability of the minimum cut gives the value $`1+(3d-\beta+\mu W')/H'=R_
 
 Set $`L=R_{\mathrm J}-1`$. Let $`M`$ be the matrix whose columns are the coefficients of $`b_1,\ldots,b_6`$ in $`C_A,\ldots,C_F`$, in that order. Its determinant is $`6\alpha(3\alpha^2+7\alpha-36)/q^2\ne0`$. Define $`w`$ by
 
+**(A4)**
+
 ```math
 Mw=(L+\beta,\ L,\ L-3,\ L,\ L,\ L)^{\mathsf T}.
-\tag{A4}
 ```
 
 Evaluating the resulting identity at (A2) gives $`W'\sum_i w_i=LH'-3d+\beta=\mu W'`$, so $`\sum_i w_i=\mu`$. If $`w\ge0`$, the six cut bounds give $`3b_3-\beta b_1+\mu W\le LH`$ and establish $`R_{\mathrm J}`$ as a universal upper bound on the inverse coefficient.

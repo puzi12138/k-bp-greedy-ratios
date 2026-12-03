@@ -11,13 +11,14 @@ K=\max_{I\subseteq\{1,\ldots,N\}}\min\left\{\sum_{i\in I}C_i,\ \sum_{i\notin I}C
 
 于是 $`1\le K\le P/2`$。对任意容量向量，逆系数满足
 
+**(1)**
+
 ```math
 \frac{r}{\Gamma(C;1,\beta)}
 \le
 \begin{cases}
 2+r-\beta/K,\qquad P\ge 3K,\\ 2+r-3\beta/P,\qquad P\lt 3K,\ rP\ge\beta,\\ 2-\beta/K+r(P-2K)/K,\qquad P\lt 3K,\ rP\le\beta.
 \end{cases}
-\tag{1}
 ```
 
 第一种和第三种情形对全部 $`C`$ 都取锐界。标签等容量且 $`N\ge5`$ 时，第二种情形也取锐界。当 $`P\lt 3K`$ 且 $`0\lt \beta\lt P/(P+1)`$ 时，嵌套容量条件 (8) 精确刻画第二行何时取锐界。下界适用于任意贪心平局规则，各锐界均由保持原容量与精确实际曲率的严格贪心有限实例逼近。
@@ -32,9 +33,10 @@ p_o=b_{d_o},\qquad H=\sum_{h=1}^D b_h,\qquad B=\sum_{o=1}^P p_o .
 
 对 $`0\le t\le D`$，记 $`M(t)`$ 为不晚于 $`t`$ 的保留截止项数，$`s(t)`$ 为此前已满标签的容量和。由 $`s(t)\le t`$ 得
 
+**(2)**
+
 ```math
 M(t)\le\min(P,t+s(t)),\qquad M(t)-t\le \min(s(t),P-t)\le K.
-\tag{2}
 ```
 
 最后一步用了 $`s(t)`$ 是一组标签的容量、$`P-t\le P-s(t)`$。此外 $`M(t)\le2t`$。任一归一化非增价格都是各单位阶跃价格的凸组合，分界在 $`t`$ 的单位阶跃满足 $`B=M(t)`$、$`H=t`$。其组合权重为 $`b_t-b_{t+1}`$，其中 $`b_{D+1}=0`$。故 $`B\le\min(2H,H+K,P)`$。[串行截止定理 (S3)–(S6)](../k-bp-fixed-n-directions/serial.zh-CN.md)
@@ -45,21 +47,23 @@ M(t)\le\min(P,t+s(t)),\qquad M(t)-t\le \min(s(t),P-t)\le K.
 
 替换后每列共有 $`l_o`$ 单位共享，其贡献为 $`p_o+rl_o`$，且 $`0\le l_o\le1-p_o`$。全部行供给总量为 $`H`$。因此
 
+**(3)**
+
 ```math
 V\le B-\beta+r\min(H,P-B).
-\tag{3}
 ```
 
 由 (2)–(3)，当 $`H\le K`$ 时有 $`V/H\le2+r-\beta/H`$。当 $`H\ge K`$ 时有 $`V/H\le1+r+(K-\beta)/H`$。两式均不超过 $`2+r-\beta/K`$。
 
 若 $`P\lt 3K`$，则 $`P/3\lt K`$。第一个区间用 $`B\le2H`$ 与行供给约束。其他两个区间用 (3) 的 $`V\le rP+\beta B-\beta`$，分别代入 $`B\le2H`$ 与 $`B\le H+K`$。得到
 
+**(4)**
+
 ```math
 \frac VH\le
 \begin{cases}
 2+r-\beta/H,\qquad H\le P/3,\\ 2\beta+(rP-\beta)/H,\qquad P/3\le H\le K,\\ \beta+[rP+\beta(K-1)]/H,\qquad H\ge K .
 \end{cases}
-\tag{4}
 ```
 
 第一式关于 $`H`$ 非减，第三式非增，两个交界处相邻式取同值。中间式在 $`rP\ge\beta`$ 时非增，在 $`rP\le\beta`$ 时非减。由此得到 (1) 的后两行。
@@ -78,9 +82,10 @@ g(X)=\frac{\sum_{a\in X}y_a-\beta\max_{a\in X}y_a}{r},\qquad \max_{a\in\varnothi
 
 给预定的全部贪心动作依序加严格递减的正模奖励，包括补位动作，并令奖励趋于零。每步的预定动作便严格领先。两个相容的单位互补动作见证 $`\beta`$，先选一个后另一个的 $`g`$ 边际为 $`1/r`$。若 $`L\gt 0`$，共享覆盖对直接见证 $`\alpha=1`$。若 $`L=0`$，另取两个使用不同已有标签的新相容动作，共享一个小于最小预定奖励的正权资源。两动作单点都等于该权重，分别在另一个动作构成的背景下具有零 $`f`$ 边际。比较指派的值保留。因此有效比较值除以极限贪心值为
 
+**(5)**
+
 ```math
 \frac{2K-\beta+rL}{K}=2-\beta/K+rL/K.
-\tag{5}
 ```
 
 当 $`P\ge3K`$ 时 $`L=K`$。当 $`P\lt 3K`$ 时 $`L=P-2K`$。(5) 分别匹配 (1) 第一行与第三行的上界。三个容量同为 $`n`$ 的标签有 $`P=3n`$、$`K=n`$，因此对所有 $`n\ge1`$ 得到精确端点公式 $`r/(2+r-\beta/n)`$。
@@ -89,20 +94,22 @@ g(X)=\frac{\sum_{a\in X}y_a-\beta\max_{a\in X}y_a}{r},\qquad \max_{a\in\varnothi
 
 设所有容量均为 $`n`$，$`N\ge5`$，且 $`rP\ge\beta`$。此时 $`K=n\lfloor N/2\rfloor`$、$`P\lt 3K`$。令 $`\ell=\lfloor N/3\rfloor`$、$`\theta=N/3-\ell`$。使用等容量的精确截止表，前 $`\ell`$ 个各有 $`n`$ 行的阶段取行价一。若 $`\theta\gt 0`$，其后一个有 $`n`$ 行的阶段取行价 $`\theta`$。其余行取零价。所有正价阶段都在前 $`\lfloor N/2\rfloor`$ 段中，各有 $`n`$ 项额外列在本段末步截止。于是
 
+**(6)**
+
 ```math
 H=n(\ell+\theta)=P/3,\qquad B=2H .
-\tag{6}
 ```
 
 取 $`x_o=1-p_o`$、$`y_o=p_o`$，每列首价为一，所需共享量恰为 $`1-p_o`$。若 $`\theta=0`$，零截止价的 $`P-2\ell n=\ell n`$ 列各接受前 $`\ell n`$ 行的一单位共享。它们的截止步都在这些行之后。其余列无须共享。
 
 若 $`\theta\gt 0`$，先给单位价阶段结束后才截止的 $`P-2\ell n`$ 列分别付 $`1-\theta`$ 单位，使它们在中间阶段开始之前降价至 $`\theta`$。所需总量适配第一段供给，因为
 
+**(7)**
+
 ```math
 (P-2\ell n)(1-\theta)\le \ell n
 \quad\Longleftrightarrow\quad
 \ell\ge3(1-\theta).
-\tag{7}
 ```
 
 当 $`\theta=1/3`$ 时，$`N\ge5`$ 给出 $`\ell\ge2`$。当 $`\theta=2/3`$ 时，有 $`\ell\ge1`$。在价格 $`\theta`$ 截止的列已收到其全部共享量。使用第一段剩余供给与中间阶段供给，在零价阶段前再为仍未截止的列各付 $`\theta`$。共享总需求为 $`P-B=H`$，所以这些付款都能完成。每次付款都严格早于相应截止步，并覆盖每步比较所需的降价。
@@ -113,20 +120,22 @@ H=n(\ell+\theta)=P/3,\qquad B=2H .
 
 设 $`P\lt 3K`$、$`0\lt \beta\lt P/(P+1)`$，因而 $`rP\gt \beta\gt 0`$。精确系数满足 $`r/\Gamma(C;1,\beta)=2+r-3\beta/P`$ 当且仅当存在嵌套标签组 $`I\subseteq J`$，分别具有总容量 $`s,t`$，满足
 
+**(8)**
+
 ```math
 s\le P/3\le t\le P/2,\qquad t\le (P+s)/3.
-\tag{8}
 ```
 
 先设锐比下确界使上界取等。由 (S5) 与 (1)，全部串行放宽规划的最大值也是同一上界，在某个次序的紧归一可行集中取得。将行价缩放至 $`b_1=1`$，按 (3) 的证明标准化各列。由 (4) 的严格单调性有 $`H=P/3`$。由于 $`V=B-\beta+rW`$，截止价总量 $`B\le2H`$ 与共享总量 $`W\le H`$ 都需取等。于是 $`W=P-B`$，每列有 $`l_o=1-p_o`$，首价为一。
 
 令 $`\lambda_j=b_j-b_{j+1}`$，其中 $`b_{D+1}=0`$。由于 $`B=2H`$，每个 $`\lambda_j\gt 0`$ 都对应 $`M(j)=2j`$。由 (2)，此时已经满载的标签总容量为 $`j`$，且 $`j\le P/2`$。较早满载的标签组包含在后续满载的组内。到第 $`v+1`$ 步时，此前截止的列须已得到全部共享，其余列至少已得到 $`1-b_{v+1}`$。所以
 
+**(9)**
+
 ```math
 \begin{gathered}
 H=W\le\sum_{h=1}^v b_h+\sum_o (b_{v+1}-p_o)_+,\\ 0\le\sum_{j\gt v}(P+v-3j)\lambda_j\qquad (0\le v\lt D).
 \end{gathered}
-\tag{9}
 ```
 
 其中第一行右端两项分别为 $`\sum_j\min(v,j)\lambda_j`$ 和 $`\sum_{j\gt v}(P-M(j))\lambda_j`$，故可化为第二行。若 $`j=P/3`$ 处权重为正，取当时满载的标签组便得 $`s=t=P/3`$。否则，均值 $`\sum_j j\lambda_j=P/3`$ 两侧有相邻的正权支撑 $`s\lt P/3\lt t`$。在 (9) 取 $`v=s`$ 可得 $`t\le(P+s)/3`$，两步已满的标签组即给出 (8)。

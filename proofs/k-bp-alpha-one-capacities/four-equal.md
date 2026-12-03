@@ -4,20 +4,22 @@
 
 Each element can receive one label, and each of the four labels has capacity $`n`$. Greedy always chooses a feasible action of largest marginal gain for a normalized monotone objective $`h=f+g`$. The $`f`$ marginals decrease and the $`g`$ marginals increase along compatible extensions. The actual curvatures are measured on the full legal assignment domain. Define $`\Gamma_{4,n}(1,\beta)`$ as the infimum of greedy value divided by positive optimum over finite instances at actual curvatures $`\alpha=1`$ and $`\beta`$ and all greedy tie choices. Set $`r=1-\beta`$ for $`0\le\beta\lt 1`$. For $`n\ge2`$,
 
+**(1)**
+
 ```math
 \begin{aligned}
 \Gamma_{4,n}(1,\beta)&=\frac{r}{\max(A,B,C,D)},\\ A&=3-\frac{n+1}{n}\beta,\\ B&=\frac{(2n-1)[8n-(2n+3)\beta]}{6n^2-4n+1},\\ C&=\frac83-\frac{2(n+1)}{3n}\beta,\\ D&=2-\frac{\beta}{2n}.
 \end{aligned}
-\tag{1}
 ```
 
 The maximizing lines occur in the order $`A,B,C,D`$, with successive switches
+
+**(2)**
 
 ```math
 \beta_1=\frac{n(2n^2-4n+3)}{2n^3-2n^2+1},\qquad
 \beta_2=\frac{8n(n-1)}{8n^2-3n-2},\qquad
 \beta_3=\frac{4n}{4n+1}.
-\tag{2}
 ```
 
 For $`n\ge3`$ these switches strictly increase. For $`n=2`$, $`\beta_1=\beta_2=2/3`$, and $`B`$ is optimal just at that shared switch. For $`n=1`$ remove $`B`$ and use the switches $`1/2`$ and $`4/5`$. For $`\beta=1`$, the worst-case ratio is zero. The lower bound on the ratio holds for every tie rule. The matching instances keep the given capacities and actual curvatures and have strictly greedy choices.
@@ -28,33 +30,37 @@ In the equal-capacity deadline theorem, the first $`n`$ rows use one label, the 
 
 The number of comparison columns with deadline at most $`j`$ is
 
+**(3)**
+
 ```math
 M_j=j+n\mathbf1_{j\ge n}+n\mathbf1_{j=2n},\qquad 1\le j\le2n.
-\tag{3}
 ```
 
 Write the nonincreasing row price as $`b_i=\sum_{j\ge i}u_j`$, where $`u_j\ge0`$. Its sum is $`H=\sum_jj u_j`$ and its first value is $`b_1=\sum_j u_j`$. The price attached to a comparison column is its deadline price. The sum of these prices is $`\sum_j M_j u_j`$. At curvature $`1`$, make the first-deadline column pure complementary with singleton $`b_1`$. The increase in its unpenalized value pays for the increase in the deduction $`\beta\max_o y_o`$, since its previous singletons $`x_o,y_o`$ satisfy $`x_o+y_o\le b_1`$.
 
 For another column, put $`p=b_d`$ for its deadline price and $`s=x_o+y_o`$ for its initial quote. If $`s\lt p`$, use pure complementary singleton $`p`$. If $`s\ge p`$, retain its earliest $`s-p`$ units of incoming sharing, which are available by the deadline, and use singletons $`x_o'=s-p`$ and $`y_o'=p`$. At an earlier competing step $`i`$, the required payment $`(s-b_i)_+`$ is at most $`s-p`$, so truncating the incoming weights preserves the quote bounds. The original coverage singleton is at least $`s-p`$. Reducing it at fixed $`s`$ weakly increases the effective contribution $`s-\beta x_o`$. Consequently each standardized column can have a coverage singleton equal to its shared weight and a complementary singleton equal to its deadline price. For purposes of the upper bound we may use the effective objective
 
+**(4)**
+
 ```math
 V=\sum_j(M_j-\beta)u_j+rW,
-\tag{4}
 ```
 
 where $`W`$ is the total shared coverage. At the beginning of row $`e`$, the already paid sharing is bounded by $`\sum_{h\lt e}b_h`$. A column with deadline $`d_o\gt e`$ can still receive at most $`b_e-b_{d_o}`$, and the other columns must already be fully paid. Evaluating the resulting linear cut on each unit step price gives
 
+**(5)**
+
 ```math
 W\le\sum_j T_{e;j}u_j,\qquad
 T_{e;j}=\begin{cases}j,&j\lt e,\\ e-1+4n-M_j,&j\ge e.\end{cases}
-\tag{5}
 ```
 
 The constructions below attain the upper bounds needed at the optimum. For any nonnegative cut weights $`\pi_e`$ with sum one, a sufficient upper certificate for $`V\le RH`$ is
 
+**(6)**
+
 ```math
 Rj\ge M_j-\beta+r\sum_e\pi_e T_{e;j}\qquad(1\le j\le2n).
-\tag{6}
 ```
 
 ## Four matching price sequences
@@ -80,26 +86,29 @@ At $`\beta=0`$, use $`M_j\le2j`$ and $`W\le H`$ in (4) to get $`V/H\le3`$. At $`
 
 For the first switch put $`\beta=\beta_1`$ and $`R=A(\beta_1)=B(\beta_1)`$. Take cuts $`e=n+1,n+2`$, with respective weights $`t,1-t`$, where
 
+**(7)**
+
 ```math
 t=\frac{n^2-n+1}{(n-1)(2n-1)}.
-\tag{7}
 ```
 
 These weights are nonnegative for $`n\ge2`$. Substitution gives equality in (6) at $`j=n,n+1,2n`$. For $`j\lt n`$, the slack in (6) is $`(1-\beta/n)j+\beta\gt 0`$. For $`n+2\le j\lt 2n`$, it is $`\beta(n+2n-j)-R(2n-j)`$. If such steps exist, their smallest slack is at $`2n-j=n-2`$, since $`R\gt \beta`$. There it is
 
+**(8)**
+
 ```math
 \beta(2n-2)-R(n-2)=\frac{n(5n-4)}{2n^3-2n^2+1}\gt 0.
-\tag{8}
 ```
 
 For the second switch put $`\beta=\beta_2`$ and $`R=B(\beta_2)=C(\beta_2)`$. Take cuts $`e=n+1,1`$ with respective weights $`t,1-t`$, where $`t=4n/(5n-2)`$. The weights are nonnegative for $`n\ge2`$. Again (6) is tight at $`j=n,n+1,2n`$. For $`j\lt n`$, the slack is $`\beta j+4n^2/(8n^2-3n-2)\gt 0`$. For $`n+1\le j\lt 2n`$, it is $`\beta(n+2n-j)-R(2n-j)`$, which is nonnegative because $`R(n-1)=\beta(2n-1)`$ and $`2n-j\le n-1`$.
 
 The objective of any fixed feasible table is affine in $`\beta`$ at fixed $`H`$. Therefore interpolation between these five upper certificates gives the corresponding line of (1) on each of the four intervals. The explicit price sequences attain the lines. The switches satisfy
 
+**(9)**
+
 ```math
 \beta_2-\beta_1=\frac{n(n-2)(6n^2-4n+1)}{(8n^2-3n-2)(2n^3-2n^2+1)},\qquad
 \beta_3-\beta_2=\frac{12n^2}{(4n+1)(8n^2-3n-2)}.
-\tag{9}
 ```
 
 For $`n=1`$, set $`b_1=1`$ and $`b_2=v\in[0,1]`$. The two-cut upper bound is $`W\le\min(1,2(1-v))`$. The resulting upper expression for $`V/H`$ is fractional linear on the intervals with endpoints $`0,1/2,1`$. Its maximum is at one of those endpoints, already attained by profiles $`A,C,D`$. Their lines switch at $`1/2,4/5`$.

@@ -4,13 +4,14 @@
 
 The capacity vector has $`P=9`$ and $`K=4`$. A nested pair bracketing $`P/3=3`$ with upper endpoint at most $`P/2`$ would need totals $`s\le2`$ and $`t=4`$. These violate $`3t\le P+s`$. For actual submodular curvature one and $`0\le\beta\lt 1`$, put $`r=1-\beta`$. The exact finite ratio is
 
+**(1)**
+
 ```math
 \begin{aligned}
 R_1&=3-\tfrac32\beta, &
 R_2&=(180-81\beta)/61,\\ R_3&=(45-18\beta)/16, &
 R_4&=(9-2\beta)/4,\\ \Gamma((2,2,5);1,\beta)&=\frac{1-\beta}{\max(R_1,R_2,R_3,R_4)} .
 \end{aligned}
-\tag{1}
 ```
 
 The successive switches are $`2/7,15/22,9/10`$. For example $`\Gamma((2,2,5);1,1/2)=61/279`$. The numerator in the inverse coefficient is the effective comparison value $`r h(O)`$. Bounds apply to every tie rule and the matching instances have strict choices at the prescribed capacities and actual curvatures.
@@ -32,17 +33,19 @@ Give every comparison column its deadline price as complementary singleton and u
 
 For $`1\le j\le4`$, let $`u_j=b_j-b_{j+1}`$ with $`b_5=0`$. By homogeneity we may take any $`b_1\gt 0`$, so $`H=\sum j u_j`$, $`B=\sum M(j)u_j`$ and the maximum penalty is $`\beta b_1`$. The height cut at step $`e`$ gives
 
+**(2)**
+
 ```math
 T_{e,j}=\begin{cases}j,&j\lt e,\\ e-1+9-M(j),&j\ge e,\end{cases}
 \qquad W\le\sum_{j=1}^4 T_{e,j}u_j\quad(1\le e\le5).
-\tag{2}
 ```
 
 It suffices to give convex weights $`\pi_e`$ for which
 
+**(3)**
+
 ```math
 L_j=Rj-M(j)+\beta-(1-\beta)\sum_e\pi_e T_{e,j}\ \ge0\qquad(1\le j\le4).
-\tag{3}
 ```
 
 The table gives the entire residual vector. Each entry follows by substitution in (2)–(3).

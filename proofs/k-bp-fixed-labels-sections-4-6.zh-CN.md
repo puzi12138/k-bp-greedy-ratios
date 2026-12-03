@@ -24,9 +24,10 @@ C=\max\left\{\frac{2(1+\alpha)}{\alpha}\sqrt{C_0},b^{-1}\right\},
 
 对 $`N`$ 个标签下的任意可行比较分配 $`O`$ 和任意平局规则所得的贪心输出 $`S`$，有
 
+**(4.1)**
+
 ```math
 B h(S)-r h(O)\ \ge\ \gamma\lambda^{-(N-1)}h(S).
-\tag{4.1}
 ```
 
 因此固定任意 $`N\ge2`$，都有 $`\Gamma_N(\alpha,\beta)\ge r/(B-\gamma\lambda^{-(N-1)})\gt r/B`$。本节末尾的构造给出
@@ -70,13 +71,14 @@ E_i=\alpha F_i-\sum_{\tau(o)\gt i}w_{io}.
 
 行预算给出 $`E_i\ge\sum_{\tau(o)\le i}w_{io}\ge0`$。比较动作的 $`f`$ 记账边际等于其单点值减去记账前已被覆盖的共享权。比较动作的单点和为 $`f(O)`$，故 $`\sum_i E_i=X+\alpha f(S)-f(O)`$。曲率不等式给出 $`qf(O)\le X`$ 及 $`r g(O)\le Y_0\le Y`$。展开 $`D=BH-rh(O)`$，得到
 
+**(4.2)**
+
 ```math
 \begin{aligned}
 D&=\sum_i e_i+b\sum_i G_i
    +\frac b\alpha\sum_i E_i+\frac\beta\alpha[X-q f(O)]
    +Y-rg(O)\\ &\ge \sum_i e_i+b\sum_i G_i+\frac b\alpha\sum_i E_i+(Y-Y_0).
 \end{aligned}
-\tag{4.2}
 ```
 
 在各标签首次填满处划分轨迹，将填满该标签的一步计入相应阶段的末步。共得到 $`N`$ 段。以 $`i\in j`$ 表示第 $`i`$ 步属于第 $`j`$ 段，记该段步数为 $`m_j`$，收益为 $`H_j=\sum_{i\in j}a_i`$。第 $`N`$ 段只有一个标签有余量。若交换分配中有与新动作同元素的动作，它只能取该标签，因而就是 $`s_i`$，可原样保留。如果没有同元素动作，至多需要删除一项腾出名额。因此该段每步有 $`e_i\ge a_i`$，故 $`H_N\le D`$。
@@ -96,11 +98,12 @@ D&=\sum_i e_i+b\sum_i G_i
 
 对 $`i\gt t_*`$，未来贪心动作 $`s_i`$ 在第 $`t_*`$ 步已经可行。它被选取时的 $`f`$ 边际不超过先前的 $`f`$ 边际，先前的边际又至多为 $`p_j`$。因此 $`a_i-p_j\le G_i`$。求和并应用 (4.2)，得到
 
+**(4.3)**
+
 ```math
 \mathcal V_j\le
 (1+q^{-1})\sum_{i\in j} e_i+\sum_{i\in j}E_i+\sum_{i\in j}G_i
 \le C_0 D.
-\tag{4.3}
 ```
 
 ### 4.3. 同一阶段内产生并消耗的共享权重
@@ -126,13 +129,14 @@ V_j=\sum_{\tau(o)\in j}
 
 本段至多有 $`2m_j`$ 个比较动作记账，且各项 $`a_{\tau(o)}-u_o`$ 之和至多为 $`\sum_{i\in j}e_i`$。合并 $`t_0`$ 之前与从 $`t_0`$ 起两部分的估计，得到
 
+**(4.4)**
+
 ```math
 \begin{aligned}
 I_j
  &\le \alpha[(k-1)H_j/m_j+\mathcal V_j]
         +2m_j\mathcal V_j/k+\sum_{i\in j}e_i+V_j\\ &\le 2(1+\alpha)\sqrt{\mathcal V_j H_j}+\sum_{i\in j}e_i+V_j .
 \end{aligned}
-\tag{4.4}
 ```
 
 第二个不等式使用了 $`\mathcal V_j\le H_j`$、$`(k-1)H_j/m_j\le\sqrt{\mathcal V_j H_j}`$ 及 $`m_j\mathcal V_j/k\le\sqrt{\mathcal V_j H_j}`$。当 $`\mathcal V_j=0`$ 时，后两个估计也成立。
@@ -163,11 +167,12 @@ I_j
 
 由于 $`\mathcal B_j\ge L_j=\alpha H_j-E_j'-I_j`$，可结合 (4.3) 与 (4.4) 估计 $`H_j`$。由 (4.2) 及 $`b\le\alpha`$，$`\sum_{p\ge j} E_p' +\sum_{i\in j}e_i+V_j`$ 总和至多为 $`\alpha D/b`$。又有 $`H_j\le T_j`$。将所得 $`H_j`$ 上界两边加上 $`T_{j+1}`$，即得
 
+**(4.5)**
+
 ```math
 T_j\le \lambda T_{j+1}
  +\frac{2(1+\alpha)}{\alpha}\sqrt{C_0DT_j}+\frac{D}{b}
 \le\lambda T_{j+1}+C\sqrt{DT_j}+CD.
-\tag{4.5}
 ```
 
 当 $`D=0`$ 时，由 (4.5) 及 $`T_{N+1}=0`$ 推得 $`H=0`$。当 $`D\gt 0`$ 时，取 $`x_j=\sqrt{T_j/D}`$。于是 $`x_j^2-Cx_j-C-\lambda x_{j+1}^2\le0`$。将 $`x=\sqrt{\lambda}x_{j+1}+C+1`$ 代入左端二次多项式，得到 $`(C+2)\sqrt{\lambda}x_{j+1}+1\gt 0`$。该二次式恰有一个正根，因此 $`x_j\le\sqrt{\lambda}x_{j+1}+C+1`$。由末段估计 $`x_N\le1`$。迭代并求和给出
@@ -235,12 +240,13 @@ R_{N+1}\ge R_N+
 
 沿用分阶段变分式的记号。前 $`N-1`$ 段共有 $`M`$ 步。第 $`j`$ 段有 $`m_j`$ 步，段末为第 $`t_j`$ 步。每步 $`i`$ 有一个比较动作 $`D_i`$，截止步为 $`i`$。每段另有 $`m_j`$ 个比较动作 $`C_{j,s}`$，截止步都为 $`t_j`$。比较动作在截止步仍可参加比较。可行数组的各项均非负，且 $`b_1\ge\cdots\ge b_M`$。约定 $`i\ge d(a)`$ 时 $`w_{i,a}=0`$，并记 $`L=\sum_i l_i`$。数组满足
 
+**(5.1)**
+
 ```math
 \begin{aligned}
 \sum_a w_{i,a}+l_i&\le\alpha b_i, &
 \sum_i w_{i,a}&\le\alpha x_a,\\ x_a+y_a-\sum_{i\lt k}w_{i,a}&\le b_k &&(1\le k\le d(a)),\\ L&\le\alpha W.
 \end{aligned}
-\tag{5.1}
 ```
 
 记 $`S=\sum_i b_i`$、$`X=\sum_a x_a`$、$`Y=\sum_a y_a`$。$`R_N`$ 是下列分式的上确界
@@ -256,11 +262,12 @@ R_{N+1}\ge R_N+
 
 把每项 $`x_a`$ 减到 $`\sum_i w_{i,a}/\alpha`$，并把差额加给 $`y_a`$。和 $`x_a+y_a`$ 保持原值，式 (5.1) 的列约束变为等式，分子增加量是转移权重的 $`\beta`$ 倍。因此，可选一列逼近 $`R_N`$ 的数组，使所有这些列约束都取等号。对行约束求和得 $`X\le S-L/\alpha`$。记 $`T=\mathcal T(W,L,0)`$、$`H=S+T\gt 0`$、$`\mathcal R=(rX+Y+rW)/H`$。由 $`T\ge c_\alpha(W-L)`$，得
 
+**(5.2)**
+
 ```math
 r(X+W)\le r(S+W-L)\le r(S+T/c_\alpha)\le (r/c_\alpha)H,
 \qquad
 Y/H\ge\mathcal R-r/c_\alpha.
-\tag{5.2}
 ```
 
 这里 $`c_\alpha\le1`$，且 $`R_N\ge2\gt r/c_\alpha`$，所以充分接近上确界的数组都有 $`Y\gt 0`$。
@@ -359,16 +366,19 @@ J(\theta)=I(\theta)+Q(\theta).
 
 用 $`I_j,Q_j,J_j`$ 表示这些函数在 $`\theta_j`$ 处的值。对 $`i\lt j`$，令 $`F_{ij}\ge0`$ 为第 $`i`$ 阶段向最后可行步位于第 $`j`$ 阶段的比较动作提供的共享覆盖权。令 $`l_i\ge0`$ 为第 $`i`$ 阶段向末段比较动作提供的共享覆盖权，这批比较动作的覆盖值为 $`W\ge0`$。设 $`L=\sum_i l_i`$。约束为
 
+**(F1)**
+
 ```math
 \begin{aligned}
 \sum_{j\gt i}F_{ij}+l_i &\le \alpha\lambda_i Q_i
 && (1\le i\le K),\\ \sum_{i\lt j}F_{ij} &\le \frac{\alpha}{q}\lambda_j(2-I_j)
 && (1\le j\le K),\\ L &\le \alpha W .
 \end{aligned}
-\tag{F1}
 ```
 
 **定理。** 精确最坏比为 $`\Gamma_N=r/R_N`$，其中
+
+**(F2)**
 
 ```math
 R_N=
@@ -380,7 +390,6 @@ R_N=
  \sum_{j=1}^K \lambda_jJ_j+
  \int_0^1\max\{qW,(W-L)e^{-\alpha x}\}\,dx
 }.
-\tag{F2}
 ```
 
 最大值取遍满足上述参数范围和 (F1) 且分母为正的点。权重 $`\lambda_j,F_{ij},l_i,W`$ 可以同比例缩放，使分母等于 1。归一后可行域是紧集。因为 $`J_j\ge w(\theta_j)\ge2^{-\alpha}`$，积分至少为 $`qW`$，而 (F1) 用各 $`\lambda_j`$ 控制了全部共享权重。目标连续。变量个数为 $`O(N^2)`$。固定各 $`\theta_j`$，可在分母至多为 1 的约束下最大化分子，这构成凸优化问题。由齐次性，此表述给出相同的最优值。
@@ -396,10 +405,11 @@ H_t=\sum_{a=1}^t b'_a,\qquad H=H_m,
 
 其中 $`b'_a`$ 是本段第 $`a`$ 步的贪心价格。对 $`0\le t\lt m`$，把前 $`t`$ 个同元素比较动作的价格记在各自最后可行的一步，其记录价格至多等于该步的贪心价格。其余 $`2m-t`$ 个动作在第 $`t+1`$ 步前的价格均至多为 $`b'_{t+1}`$。由 $`D`$ 的定义，从段首到记录时的总降价至多为 $`D`$。由前 $`t`$ 步的行预算，它也至多为 $`\alpha H_t`$。因此
 
+**(F3)**
+
 ```math
 V\le H_t+(2m-t)b'_{t+1}+\min\{\alpha H_t,D\},
 \qquad 0\le t\lt m.
-\tag{F3}
 ```
 
 行预算还给出 $`0\le D\le\alpha H`$。当 $`H=0`$ 时，(F3) 给出 $`V=0`$，取 $`\lambda_j=0`$。否则令 $`k=D/\alpha`$，选择唯一的 $`\theta\in[0,1]`$ 使

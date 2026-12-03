@@ -29,12 +29,13 @@ R_{\mathrm{III}}=2-\beta/3,\\ \beta_{12}=\frac{3\alpha(4\alpha^2+8\alpha-11)}{2\
 
 Then $`0\le\beta_{12}\lt \beta_{23}\lt \alpha`$, and the inverse coefficient is
 
+**(1)**
+
 ```math
 \frac{r}{\Gamma_{3,3}(\alpha,\beta)}=
 \begin{cases}
 R_{\mathrm I},\qquad 0\le\beta\le\beta_{12},\\ R_{\mathrm{II}},\qquad \beta_{12}\le\beta\le\beta_{23},\\ R_{\mathrm{III}},\qquad \beta_{23}\le\beta\lt 1 .
 \end{cases}
-\tag{1}
 ```
 
 For $`\alpha_U\le\alpha\le1`$, use only $`R_{\mathrm{II}}`$ on $`0\le\beta\le\beta_{23}`$ and $`R_{\mathrm{III}}`$ on $`\beta_{23}\le\beta\lt 1`$, with the same formula for $`\beta_{23}`$. At $`\alpha=\alpha_U`$ the first interval in (1) consists of $`\beta=0`$. At $`\alpha=1`$ one has $`\beta_{23}=1`$. For every $`\alpha`$, the infimum at $`\beta=1`$ is zero. Each bound applies to all tie rules. Strict greedy instances with the given integer capacities and actual curvatures approach the value.
@@ -43,6 +44,8 @@ For $`\alpha_U\le\alpha\le1`$, use only $`R_{\mathrm{II}}`$ on $`0\le\beta\le\be
 
 For $`0\le\beta\lt \alpha\lt 1`$, put $`\mu=1-\beta/\alpha`$. The exact finite deadline theorem uses six nonincreasing, nonnegative row prices $`b_1,\ldots,b_6`$, one comparison column due on each row, and three further columns due on row 3. Let $`H=\sum_i b_i\gt 0`$. For column $`o`$ of deadline $`d_o`$, write $`p_o=b_{d_o}`$. The maximal effective comparison value at these prices is
 
+**(2)**
+
 ```math
 V_\beta=H+3b_3-\beta b_1+\mu W,\qquad
 W=\min_{1\le e\le6}
@@ -50,7 +53,6 @@ W=\min_{1\le e\le6}
 \alpha\sum_{h\lt e}b_h+
 \sum_o\min\{(b_e-p_o)_+,(\alpha/q)p_o\}
 \right].
-\tag{2}
 ```
 
 The minimum is realizable as shared weight. It is enough to select the lowest $`W`$ units of height from the disjoint intervals $`[p_o,p_o/q]`$ and then pay for the selected units in decreasing height order with the chronological row supplies. For each row $`e`$, the cut guarantees that all selected units above $`b_e`$ are paid before $`e`$, including every unit in a column due at $`e`$. After assigning singleton weights $`x_o=l_o/\alpha`$ and $`y_o=p_o-ql_o/\alpha`$ for selected column length $`l_o`$, the deadline theorem gives strict matching instances by its usual vanishing perturbation and curvature witnesses. In the opposite direction it extracts a valid table from every greedy trajectory. Consequently $`r/\Gamma_{3,3}=\sup_b V_\beta/H`$. The two published proofs give the full extraction, realization and elimination statements. [Finite deadline theorem](../k-bp-fixed-n-directions/serial.md) · [Two-price criterion, §1](../k-bp-three-two-level.md)
@@ -59,23 +61,27 @@ The minimum is realizable as shared weight. It is enough to select the lowest $`
 
 The matching prices are
 
+**(3)**
+
 ```math
 b^*=(1,c,c,q,qc,q^2(1+\alpha/3)).
-\tag{3}
 ```
 
 Let $`s=\alpha/q`$. Four globally valid upper bounds on $`W`$ arise from (2) by replacing each minimum by one of its arguments.
+
+**(4)**
 
 ```math
 \begin{gathered}
 C_A=6b_1-b_2-4b_3-b_4+s(b_5+b_6),\\ C_B=5b_1-b_2-4b_3+s(b_4+b_5+b_6),\\ C_C=\alpha b_1+5b_2-4b_3-b_4+s(b_5+b_6),\\ C_D=\alpha(b_1+b_2+b_3)+2b_4-b_5-b_6 .
 \end{gathered}
-\tag{4}
 ```
 
 The first two use $`e=1`$ with its two terms for deadline 4, the third uses $`e=2`$, and the fourth uses $`e=4`$. At (3) the first two are equal because $`b_4=qb_1`$, and the third is tight against them because $`b_2=(1-\alpha/6)b_1`$. All the selected arguments attain their respective minima. Their common value equals $`C_D`$, which is $`W_*`$. The true cuts at rows 3, 5 and 6 exceed the preceding true cuts by $`\alpha c`$, $`2\alpha q/3`$ and $`\alpha q^2/2`$, respectively. Thus the minimum in (2) is $`W_*`$, and summing (3) gives $`H_*`$. Substitution yields $`V_\beta/H_*=R_{\mathrm I}`$.
 
 For a universal upper bound, let $`L=R_{\mathrm I}-1`$ and take the following weights.
+
+**(5)**
 
 ```math
 \begin{gathered}
@@ -83,15 +89,15 @@ w_D=\alpha\mu-qL,\qquad
 w_B=q(L+\mu-3w_D),\\ w_A=\frac{L-\alpha\mu+\beta-(5-\alpha)w_B}{6-\alpha},\qquad
 w_C=\mu-w_A-w_B-w_D,\\ \nu=L+\mu-6w_C-(1+\alpha)w_D .
 \end{gathered}
-\tag{5}
 ```
 
 These choices give the exact identity
 
+**(6)**
+
 ```math
 3b_3-\beta b_1+\sum_{i\in\{A,B,C,D\}}w_i C_i
 = LH-\nu(b_2-b_3).
-\tag{6}
 ```
 
 The equations for $`w_D,w_B,w_A`$ match the coefficients at $`b_5,b_6`$, $`b_4`$ and $`b_1`$, and $`\nu`$ matches that at $`b_2`$. Evaluating at (3), where all four $`C_i`$ equal $`W_*`$, verifies the remaining $`b_3`$ coefficient. Since the weights sum to $`\mu`$, (6) proves $`V_\beta\le R_{\mathrm I}H`$ whenever all four $`w_i`$ and $`\nu`$ are nonnegative.

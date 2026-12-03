@@ -6,16 +6,20 @@ Each element can receive at most one of $`N\ge2`$ labels. The normalized, monoto
 
 Put $`P=\sum_i C_i`$, $`C(I)=\sum_{i\in I}C_i`$ and $`S=\max\{C(I):3C(I)\le P\}`$. A pair of nested label sets $`I\subseteq J`$ satisfies the capacity condition if
 
+**(1)**
+
 ```math
-C(I)\le P/3\le C(J)\le P/2,\qquad 3C(J)\le P+C(I). \tag{1}
+C(I)\le P/3\le C(J)\le P/2,\qquad 3C(J)\le P+C(I).
 ```
 
 **Theorem.** Suppose $`S\gt 0`$ and no nested pair satisfies (1). For every positive integer $`k`$, the following sufficient condition gives the exact finite ratio.
 
+**(2)**
+
 ```math
 kS\ge\beta\max\left\{4P^2+2P+1,\frac{2P}{r}\right\}
 \quad\Longrightarrow\quad
-\Gamma(kC;1,\beta)=\frac{r}{\,2+r-\beta/(kS)\,}. \tag{2}
+\Gamma(kC;1,\beta)=\frac{r}{\,2+r-\beta/(kS)\,}.
 ```
 
 The guarantee holds under every greedy tie rule. Strictly greedy instances approach the bound with capacities $`kC`$ and actual curvatures $`(1,\beta)`$. If $`\beta\gt 0`$ and the inequality in (2) is strict, every maximizing serial price sequence normalized to first price one has price one on the first $`kS`$ steps and zero thereafter. For $`N\ge3`$, the smallest capacity is at most $`P/3`$, so $`S\gt 0`$. For two labels, $`S\gt 0`$ holds exactly when the smaller capacity is at most $`P/3`$.
@@ -28,41 +32,51 @@ Let the nonincreasing row prices be $`b_1,\ldots,b_D`$ with $`b_1=1`$. Write $`u
 
 Write $`W`$ for the maximum shared coverage at these prices. The greedy price sum $`H`$, total comparison deadline price $`B`$, and nonnegative losses $`L,U`$ give
 
+**(3)**
+
 ```math
 \begin{aligned}
 H&=\sum_{t=1}^{D}t u_t,\qquad B=\sum_{t=1}^{D}M(t)u_t,\\ L(t)&=2t-M(t),\qquad L=2H-B=\sum_{t=1}^{D}L(t)u_t,\qquad U=H-W,\\ R&=\frac{B-\beta+rW}{H}=2+r-\frac{\beta+L+rU}{H}.
-\end{aligned} \tag{3}
+\end{aligned}
 ```
 
 At step $`v+1`$, for $`0\le v\lt D`$, a column can still require at most $`(b_{v+1}-p_o)_+`$ units of sharing. For $`d_o\le v`$ its sharing is already complete, while for $`d_o\gt v`$ the quote on step $`v+1`$ bounds its remaining sharing. Thus the sum of the first $`v`$ row budgets and these residual allowances bounds $`W`$. The coefficient of $`u_t`$ in the first term is $`\min(t,v)`$. Its coefficient in the second term is $`Q-M(t)`$ if $`t\gt v`$, and zero otherwise. Subtract the resulting bound from $`H`$ to obtain
 
+**(4)**
+
 ```math
 \begin{aligned}
 W &\le \sum_{h=1}^{v}b_h+\sum_o(b_{v+1}-p_o)_+,\\ U &\ge \sum_{t\gt v}\bigl(3t-Q-v-L(t)\bigr)u_t.
-\end{aligned} \tag{4}
+\end{aligned}
 ```
 
 For $`v\ge D`$ the second inequality holds because its sum is empty and $`U\ge0`$.
 
 No subset has total exactly $`Q/3`$, since such a subset could serve as both sets in (1). For a serial order $`\pi`$, let $`s_\pi,j_\pi`$ be the successive completed capacities strictly below and above $`Q/3`$. The empty prefix is allowed. If $`j_\pi\le Q/2`$, the failure of (1) gives $`3j_\pi\gt Q+s_\pi`$. If $`j_\pi\gt Q/2`$, this follows from $`s_\pi\lt Q/3`$. Consequently the following margin is positive.
 
+**(5)**
+
 ```math
 \eta=\min_{\pi}\frac{\min\{j_\pi-s_\pi,\;3j_\pi-Q-s_\pi\}}{Q},\qquad
-A_\eta=1+\frac{2}{\eta}+\frac{4}{\eta^2},\qquad B_\eta=\frac{2}{\eta}. \tag{5}
+A_\eta=1+\frac{2}{\eta}+\frac{4}{\eta^2},\qquad B_\eta=\frac{2}{\eta}.
 ```
 
 Fix one order and abbreviate its two capacities as $`s,j`$. Choose $`v=s+\lfloor\eta Q/2\rfloor\lt j`$. For $`s\lt t\lt j`$, no further label has filled, so $`L(t)\ge t-s`$. For $`v\lt t\lt j`$, this gives $`L(t)\gt \eta Q/2`$, and hence $`3t-Q-v\ge-Q\ge-(2/\eta)L(t)`$. For $`t\ge j`$, one has $`3t-Q-v\ge \eta Q/2\ge(\eta/2)(t-s)`$, using $`t\le Q`$. Insert these bounds into (4) and sum the subtracted $`L(t)`$ terms with their weights $`u_t`$. This gives $`\sum_{t\ge j}(t-s)u_t\le (2/\eta)[U+(1+2/\eta)L]`$. Also $`\sum_{s\lt t\lt j}(t-s)u_t\le L`$, while $`t\le s`$ contributes a nonpositive amount to $`H-s`$. Since $`s\le\sigma`$,
 
+**(6)**
+
 ```math
-H\le \sigma+A_\eta L+B_\eta U. \tag{6}
+H\le \sigma+A_\eta L+B_\eta U.
 ```
 
 Equations (3) and (6) now show that
 
+**(7)**
+
 ```math
 \sigma\ge\beta\max\{A_\eta,\;B_\eta/r\}
 \quad\Longrightarrow\quad
-\beta H\le \sigma(\beta+L+rU). \tag{7}
+\beta H\le \sigma(\beta+L+rU).
 ```
 
 Under this condition, $`R\le 2+r-\beta/\sigma`$ for all serial orders. If $`A=kC`$, the integers $`j_\pi-s_\pi`$ and $`3j_\pi-Q-s_\pi`$ are positive multiples of $`k`$. Therefore $`\eta\ge 1/P`$ and $`\sigma=kS`$, giving the upper bound in (2) by the serial theorem. If (2) is strict and $`\beta\gt 0`$, equality in the inverse coefficient forces $`L=U=0`$ and $`H=kS`$. The bounds on both ranges $`s\lt t\lt j`$ and $`t\ge j`$ then force $`u_t=0`$ for all $`t\gt s`$. Since $`s\le kS`$, the mean $`H=kS`$ forces all weight onto $`t=s=kS`$. This proves the claimed equality structure.
@@ -71,9 +85,11 @@ Under this condition, $`R\le 2+r-\beta/\sigma`$ for all serial orders. If $`A=kC
 
 Whenever $`\sigma\gt 0`$, choose labels with total capacity $`\sigma`$. On these labels schedule $`\sigma`$ greedy actions, each covering a separate unit resource. On each greedy element place a comparison action with a label from the complement. For every slot of the selected labels place a second comparison action on a fresh element. These $`2\sigma`$ comparison actions have complementary singleton one and no coverage. Use another $`\sigma`$ complementary-label slots for independent comparison actions that each share one of the greedy resources and have zero complementary singleton. The outside labels have $`Q-\sigma\ge2\sigma`$ slots, so the comparison is feasible. For complementary singleton weights $`y_a`$, take
 
+**(8)**
+
 ```math
 g(X)=\frac{\sum_{a\in X}y_a-\beta\max_{a\in X}y_a}{r},\qquad
-\max_{a\in\varnothing}y_a=0. \tag{8}
+\max_{a\in\varnothing}y_a=0.
 ```
 
 Along the scheduled greedy path, the background has complementary weight zero. Each remaining comparison action has marginal at most one during the initial block. When that block ends, all positive complementary actions have been blocked by occupied elements or saturated labels. All remaining coverage has already been collected. Fill the remaining capacities on fresh elements. Give the prescribed actions strictly decreasing positive modular bonuses in $`f`$, with the total tending to zero. The scheduled choice then strictly beats every feasible competitor at every step. Each shared comparison resource gives a positive coverage singleton with zero marginal after its paired greedy action, witnessing actual submodular curvature one. Two compatible unit complementary actions witness the complementary curvature, since the marginal of the second is $`1/r`$ after the first. The greedy value tends to $`\sigma`$, and the feasible comparison has $`r(f+g)`$ value $`2\sigma-\beta+r\sigma`$. Combined with (7), this proves the exact ratio.
@@ -92,13 +108,15 @@ If a subset has capacity $`P/3`$, the preceding partition construction attains t
 
 Combining the two cases, for each integer direction $`C`$ with $`N\ge3`$, each fixed $`0\le\beta\lt 1`$, and every sufficiently large integer $`k`$,
 
+**(9)**
+
 ```math
 \begin{aligned}
 S_{\mathrm{eff}}&=
 \begin{cases}P/3,&\text{if (1) holds for some }I\subseteq J,\\ S,&\text{otherwise},\end{cases}\\ \frac{r}{\Gamma(kC;1,\beta)}
 &=2+r-\frac{\beta}{kS_{\mathrm{eff}}},\\ \Gamma(kC;1,\beta)
 &=\frac{r}{2+r}+\frac{r\beta}{(2+r)^2 S_{\mathrm{eff}}}\,\frac1k+O(k^{-2}).
-\end{aligned} \tag{9}
+\end{aligned}
 ```
 
 [简体中文](dilation.zh-CN.md) · [Theorems and reproduction](REPRODUCE.md)

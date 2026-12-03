@@ -10,12 +10,13 @@
 
 **定理。** 固定 $`n,\alpha`$，第 2 节的规则生成少于 $`13^{2n}`$ 个候选，重复项计入总数。每个候选由价格平台的长度和两坐标分别非降的一列切割确定。用行列式和有限比较求出候选的两个系数 $`a,c`$。候选集合与 $`\beta`$ 无关，且
 
+**(1)**
+
 ```math
 \boxed{\displaystyle
 \frac{r}{\Gamma_{3,n}(\alpha,\beta)}
 =\max_{\text{retained candidates}}(a-c\beta).
 }
-\tag{1}
 ```
 
 所得保证适用于每个有限实例和每种平局规则。存在保持指定整数容量和实际曲率的严格贪心实例族，使比值任意逼近下界。两档价格失效时仍可用此公式求值。[两档判据与曲率边界](../k-bp-three-two-level.zh-CN.md)
@@ -24,16 +25,19 @@
 
 有限截止定理给出一张截止表。第 $`1,\ldots,D`$ 步各有一列比较动作截止，第 $`n`$ 步再加 $`n`$ 列。比较动作在截止当步仍参与竞争。记 $`M(0)=0`$、$`M(j)=j+n\mathbf 1_{\{j\ge n\}}`$ 及 $`m_j=M(j)-M(j-1)`$。取非增的非负行价格 $`b_1,\ldots,b_D`$，且 $`H=\sum_h b_h\gt 0`$。固定价格的有效比较值为 $`V=\sum_jm_jb_j-\beta b_1+\mu W`$，其中可实现的共享量 $`W`$ 为
 
+**(2)**
+
 ```math
 W=\min_{1\le e\le D}\left[
 \alpha\sum_{h\lt e}b_h+
 \sum_{i\gt e}m_i\min\{b_e-b_i,\alpha b_i/q\}\right].
-\tag{2}
 ```
 
 截止提取涵盖任意贪心轨迹、标签满载顺序以及贪心解与最优解中的共同动作。反向可用两动作共享覆盖实现任意可行表，再加入趋于零的扰动实现严格选择及指定的实际曲率。因此最坏倒数系数为 $`\sup V/H`$。[有限截止定理 (S3)–(S8)](../k-bp-fixed-n-directions/serial.zh-CN.md) · [第 1 节的固定价格公式与实现](../k-bp-three-two-level.zh-CN.md)
 
 归一 $`b_1=1`$，令 $`u_j=b_j-b_{j+1}`$，并置 $`b_{D+1}=0`$。于是 $`u_j\ge0`$、$`\sum_j u_j=1`$、$`H=\sum_j j u_j`$，且 $`\sum_i m_i b_i=\sum_j M(j)u_j`$。对 $`1\le e\le k\le D`$，定义
+
+**(3)**
 
 ```math
 T_{ek;j}=
@@ -42,7 +46,6 @@ T_{ek;j}=
 \end{cases}
 \qquad
 W=\min_{1\le e\le k\le D}T_{ek}\cdot u .
-\tag{3}
 ```
 
 其中 $`z_+=\max(z,0)`$。在 (2) 中，若 $`b_i\ge q b_e`$，内层最小值由第一项给出。若 $`b_i\le q b_e`$，则由第二项给出。因为价格非增，可在 $`e\lt i\le k`$ 取第一项，在 $`i\gt k`$ 取第二项。即使价格等于阈值，也至少有一个 $`k`$ 同时使各项取最小值。将单位阶梯 $`b_i=\mathbf 1_{\{i\le j\}}`$ 代入该线性切割，即得系数 $`T_{ek;j}`$。
@@ -54,11 +57,12 @@ W=\min_{1\le e\le k\le D}T_{ek}\cdot u .
 3. 构造 $`m\times m`$ 矩阵，首行为全一，第 $`h`$ 行取 $`T_{e_h k_h}-T_{e_1 k_1}`$ 限制到 $`J`$，其中 $`2\le h\le m`$。行列式非零时，以 $`(1,0,\ldots,0)^\top`$ 为右端求解 $`u_J`$，并将支撑之外的坐标置零。若 $`u_J`$ 逐坐标严格为正，且 $`w=T_{e_1 k_1}\cdot u=\min_{e\le k}T_{ek}\cdot u`$，就保留该解。
 4. 按下式求出 (1) 的两个系数。
 
+**(4)**
+
 ```math
 a=\frac{\sum_j M(j)u_j+w}{\sum_j j u_j},
 \qquad
 c=\frac{1+w/\alpha}{\sum_j j u_j}.
-\tag{4}
 ```
 
 有理 $`\alpha`$ 可用精确有理运算。对一般实数 $`\alpha`$，矩阵数据及 (4) 是 $`\alpha`$ 的有理式，定义域由行列式和可行性检验确定。在奇异参数处按相同规则运行。跳过奇异的行组合，完备性证明保证最优顶点仍有可逆的行组合，也涵盖简并情形。
@@ -73,11 +77,12 @@ c=\frac{1+w/\alpha}{\sum_j j u_j}.
 
 **每个前缀中的首步数。** 改用 $`\sigma=1`$ 归一。记第 $`i`$ 个正价格平台的价格为 $`P_i`$，长度为 $`L_i=j_i-j_{i-1}`$，截止列数为 $`A_i=M(j_i)-M(j_{i-1})`$。选中的切割 $`(s_i,j_g)`$ 对应方程
 
+**(5)**
+
 ```math
 \left(\alpha L_i-\sum_{\ell=i+1}^{g}A_\ell\right)P_i+
 \sum_{\ell=i+1}^{g}(\alpha L_\ell+A_\ell)P_\ell+
 \sum_{\ell\gt g}(\alpha L_\ell-\alpha A_\ell/q)P_\ell=1 .
-\tag{5}
 ```
 
 所选齐次取等式在 $`(u_J,w)`$ 上的共同核是一条直线。$`\sum u_j=1`$ 和 $`\sigma=1`$ 各与该直线恰交一次。将差分 $`u_J`$ 可逆地换成平台价格 $`P_i`$，再消去 $`w=\alpha H-1`$，即得可逆的 (5)。首步在平台 $`i`$ 的行只涉及 $`P_i,\ldots,P_m`$。因此前 $`h`$ 列至少需要来自前 $`h`$ 个平台首步的 $`h`$ 个所选行。这正是排序后的 $`e_h\le s_h`$，也保证第一步有切割取等。
@@ -94,10 +99,11 @@ c=\frac{1+w/\alpha}{\sum_j j u_j}.
 
 给定候选系数 $`R`$，取非负切割权重 $`\lambda_{ek}`$，满足 $`\sum_{e,k}\lambda_{ek}=1`$。全局上界 $`V\le RH`$ 的充分条件为
 
+**(6)**
+
 ```math
 M(j)-\beta+\mu\sum_{e,k}\lambda_{ek}T_{ek;j}\le Rj
 \qquad(1\le j\le D).
-\tag{6}
 ```
 
 将 (6) 乘 $`u_j`$ 求和即得上界。若有可实现剖面达到 $`R`$，上界即为锐值。

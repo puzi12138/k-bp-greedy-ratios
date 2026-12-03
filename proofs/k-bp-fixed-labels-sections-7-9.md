@@ -12,20 +12,22 @@ Assume $`0\le\beta\lt \alpha\lt 1`$ and write $`b=\alpha-\beta`$, $`B=2+b`$, and
 
 Let $`c_\alpha=(1-e^{-\alpha})/\alpha\gt 1/2`$. Given up to $`u\ge0`$ units of available incoming coverage, the tail has maximum surplus $`p_0(R)u`$, where
 
+**(7.1)**
+
 ```math
 p_0(R)=
 \begin{cases}
 0,&r/R\le q,\\[2pt]
 R(1-q/s)/\alpha,&r/R\gt q.
 \end{cases}
-\tag{7.1}
 ```
 
 In the second case $`s`$ is the unique solution in $`(q,qe^\alpha)`$ of
 
+**(7.2)**
+
 ```math
 q+\frac{1-q/s-q\log(s/q)}{\alpha}=\frac rR.
-\tag{7.2}
 ```
 
 Indeed, the tail uses some actual amount $`L\in[0,u]`$ and chooses $`W\ge L/\alpha`$. If $`r/R\le q`$, the cost $`\mathcal T_\alpha(W,L,0)`$ is at least $`qW`$ and the empty tail attains zero surplus. If $`L=0`$, its cost is $`c_\alpha W`$ and $`r-Rc_\alpha\lt 0`$. Now suppose $`r/R\gt q`$ and $`L\gt 0`$. Set $`s=1-L/W\in[q,1)`$ and let
@@ -55,22 +57,24 @@ C(\theta)=\frac{\alpha}{q}\bigl(2-I(\theta)\bigr).
 
 The function $`C`$ is strictly positive because $`0\le I\le1`$. Each unit actually sent into an ordinary stage contributes $`\mu`$ to the numerator of (F2). Starting from (7.1), make $`N-2`$ updates using
 
+**(7.3)**
+
 ```math
 \begin{aligned}
 p_{j+1}(R)
  &=\max\left\{\,p_j(R),\ \mu+\max_{0\le\theta\le1}\frac{U_R(\theta)+p_j(R)A(\theta)}{C(\theta)}\right\},\\ \Delta_N(R)&=\max_{0\le\theta\le1}
 \bigl\{U_R(\theta)+p_{N-2}(R)A(\theta)\bigr\}.
 \end{aligned}
-\tag{7.3}
 ```
 
 Then $`R_N`$ is the unique zero of $`\Delta_N`$ on $`[2,B]`$, and $`\Gamma_N=r/R_N`$.
 
 To justify the updates, consider a suffix consisting of $`j`$ ordinary stages and the tail. Give it a coverage budget $`u`$ from earlier stages. The flows in (F1) can send this budget to any stage in the suffix, with unused coverage allowed. At the start, the suffix is just the tail, whose optimum is $`p_0u`$. Inductively, assume the suffix has maximum surplus $`p_j u`$ for every $`u\ge0`$, attained also when $`u=0`$. Add one ordinary stage immediately before it. Allocate $`z\in[0,u]`$ to this stage, with $`z\le\lambda C(\theta)`$, and leave the rest available to the suffix. The stage produces at most $`\lambda A(\theta)`$ for later stages. Because $`p_j\ge0`$, providing the entire available budget $`u-z+\lambda A(\theta)`$ to the suffix gives the best possible surplus for fixed $`\theta,\lambda,z`$. The suffix can use any part of that budget. Its chosen incoming amounts can be split between the two sources in any proportions consistent with their budgets, since (F1) allows an edge from every earlier stage to every later stage. The full surplus for these choices is
 
+**(7.4)**
+
 ```math
 p_j u+(\mu-p_j)z+\lambda\bigl[U_R(\theta)+p_jA(\theta)\bigr].
-\tag{7.4}
 ```
 
 If any bracket is positive, set $`u=z=0`$ and take a positive stage scale. This gives positive surplus with no external input and, by zeroing any earlier stages, proves $`R\lt R_N`$. Increasing the scale makes the unnormalized surplus arbitrarily large, so the price interpretation applies only up to this first failed sign test. If all brackets are nonpositive, the smallest allowed scale $`\lambda=z/C(\theta)`$ maximizes (7.4) for fixed $`z,\theta`$. Optimizing $`\theta`$ and then the affine expression in $`z`$ gives an optimum at $`z=0`$ or $`z=u`$. These choices correspond to sending the budget directly into the suffix or passing it through the new stage with its incoming budget saturated. They realize (7.3) and give zero maximum surplus at $`u=0`$, as required for the next induction.
@@ -90,20 +94,22 @@ This is strict decrease. A single nonzero stage with no coverage flows and a sma
 
 Set $`k_j=R-\alpha p_j`$ and $`M_R=\beta+R`$. For a trial angle write
 
+**(7.5)**
+
 ```math
 \begin{aligned}
 h_R(k)&=2-\min_{0\le\theta\le1}
 \{M_R I(\theta)+kQ(\theta)\},\\ d_R(k)&=\min_{0\le\theta\le1}
 \frac{M_R I(\theta)+kQ(\theta)-2}{2-I(\theta)}.
 \end{aligned}
-\tag{7.5}
 ```
 
 The current maximum bracket is $`h_R(k_j)`$ and its maximum after division by $`C(\theta)`$ is $`-q\,d_R(k_j)/\alpha`$. Hence the update in (7.3) becomes
 
+**(7.6)**
+
 ```math
 k_{j+1}=\min\{k_j,\ R-b+q\,d_R(k_j)\}.
-\tag{7.6}
 ```
 
 For each accepted test, $`h_R(k_j)\le0`$ gives $`k_j\ge2`$ by taking $`\theta=0`$. The same angle gives $`d_R(k)\le(k-2)/2`$, so whenever $`k\ge2`$,
@@ -149,10 +155,11 @@ and numerator $`2-\beta I(\theta)+rz`$. The same expression holds for $`z\le Q(\
 
 Let $`R_N^0`$ be the maximum in (F2) subject to $`W=L=0`$. It is the root of the same recursion (7.3) with $`p_0`$ fixed at zero. The two roots satisfy
 
+**(7.7)**
+
 ```math
 R_N^0=R_N \quad\Longleftrightarrow\quad r/q\le R_N,\qquad
 R_N^0\lt R_N \quad\Longleftrightarrow\quad r/q\gt R_N.
-\tag{7.7}
 ```
 
 When $`r/q\le R_N`$, including equality, (7.1) already gives $`p_0(R_N)=0`$, so the restricted root is $`R_N`$. The matching family can have tail gain exactly zero in every finite instance. In the construction of Section 6, set $`W=L=0`$, give the final label capacity $`\sum_j m_j`$, and omit the final-label comparison and competing elements introduced for the positive tail. Keep the early comparison actions on the final label. Use strictly decreasing private bonuses only along the early greedy path, and put both small exact-curvature witness actions on the first label. They are too small to be selected before that label fills and are then infeasible. After the early stages, every remaining feasible action has zero marginal, so every tail tie rule gives zero further gain. The comparison assignment still fits its capacities.
@@ -175,10 +182,11 @@ r h(O)\le R_N^0 H+(r/q)T.
 
 In particular, if $`r/q\gt R_N`$, every sequence approaching the worst ratio satisfies
 
+**(7.8)**
+
 ```math
 \liminf\frac{T}{H+T}\ge
 \frac{R_N-R_N^0}{r/q-R_N^0}\gt 0.
-\tag{7.8}
 ```
 
 If $`r/q\lt R_N`$, the same inequality with $`R_N^0=R_N`$ implies $`T/(H+T)\to0`$ in every such sequence. At $`r/q=R_N`$, the family with identically zero tail still attains the infimum in the limit.
@@ -204,22 +212,24 @@ u_{j+1}=\phi(u_j)\quad(j\ge0).
 
 Then $`u_j\gt 0`$ for all $`j`$. The leading constant in Section 5 is given by the convergent product
 
+**(8.1)**
+
 ```math
 \mathcal L_{\alpha,\beta}
 =u_0\prod_{j=0}^{\infty}\frac{\phi(u_j)}{\rho u_j},
 \qquad
 K_{\alpha,\beta}
 =\frac{r(1-\rho)}{B^2\rho^2}\,\mathcal L_{\alpha,\beta}.
-\tag{8.1}
 ```
 
 Both quantities are strictly positive. Truncating the product at the first $`m`$ factors incurs relative error $`O_{\alpha,\beta}(\rho^m)`$. The approximation of the finite-label ratio has the expansion
+
+**(8.2)**
 
 ```math
 \Gamma_N-\frac rB
 =K_{\alpha,\beta}\rho^N
 \bigl[1+O_{\alpha,\beta}(N\rho^N)\bigr].
-\tag{8.2}
 ```
 
 ### 8.1. The recursion at the universal coefficient
@@ -241,20 +251,22 @@ F_{\varepsilon,x}(\theta)
 
 At $`\theta=0`$, the derivative of $`F_{\varepsilon,x}`$ divided by $`w`$ is $`-\varepsilon-(1+\alpha/2)x`$. This normalized derivative grows with slope $`(2+x)\alpha/(2-\theta)^2\ge\alpha/2`$. For the quotient $`F_{\varepsilon,x}/(2-I)`$, use the function $`E_{B-\varepsilon,2+x}`$ from Section 7. Its initial value is $`(1+\alpha)x+2\varepsilon`$ and its derivative is at most $`-\alpha/2`$, since $`2-I\ge1`$. These bounds put both minimizing angles at $`O_\alpha(x+\varepsilon)`$ as $`x+\varepsilon\downarrow0`$. Up to either minimizing angle, the corresponding derivative has magnitude $`O_\alpha(x+\varepsilon)`$, by monotonicity of the normalized derivative or of $`E`$. Integrating from $`\theta=0`$ gives
 
+**(8.3)**
+
 ```math
 \min_\theta F_{\varepsilon,x}(\theta)
 =x+O_\alpha((x+\varepsilon)^2),\qquad
 d_{B-\varepsilon}(2+x)
 =x/2+O_\alpha((x+\varepsilon)^2).
-\tag{8.3}
 ```
 
 In particular, $`\phi(x)=\rho x+O_\alpha(x^2)`$. Each product factor in (8.1) is positive and at most one, and its distance from one is $`O_\alpha(u_j)`$. Since $`\sum_j u_j\lt \infty`$, the product converges to a positive limit. The product through the first $`m`$ factors equals $`u_m/\rho^m`$ after multiplication by $`u_0`$. The sum of the omitted factor deviations is $`O_{\alpha,\beta}(\rho^m)`$, so
 
+**(8.4)**
+
 ```math
 u_m=\mathcal L_{\alpha,\beta}\rho^m
 \bigl[1+O_{\alpha,\beta}(\rho^m)\bigr].
-\tag{8.4}
 ```
 
 ### 8.2. Comparing the finite-label root with $`B`$
@@ -279,10 +291,11 @@ The tail price is nonincreasing in $`R`$, so $`x_0\le u_0`$. The function $`d_R(
 
 Set $`v_j=(u_j-x_j)/\varepsilon`$. The Lipschitz estimate for $`k_0`$ bounds $`v_0`$ uniformly as $`N\to\infty`$. To compare $`d_B(2+u_j)`$ and $`d_{B-\varepsilon}(2+x_j)`$, evaluate both objectives at a minimizing angle for the first objective for a lower bound on their difference, and at a minimizing angle for the second objective for an upper bound. At any common angle their objective difference, divided by $`\varepsilon`$, is
 
+**(8.5)**
+
 ```math
 \frac{I(\theta)}{2-I(\theta)}
 +v_j\frac{Q(\theta)}{2-I(\theta)}.
-\tag{8.5}
 ```
 
 Here $`0\le I/(2-I)\le1`$ and $`0\le Q/(2-I)\le1/2`$. The latter upper bound follows because $`2Q+I`$ starts at 2 and has derivative $`-w(1+2\eta)\lt 0`$. It follows from the recurrence and (8.5) that $`0\le v_{j+1}\le1+q+\rho v_j`$, so the $`v_j`$ are bounded independently of $`j\le m`$ and large $`N`$. Both minimizing angles in (8.5) are $`O_\alpha(u_j+\varepsilon)`$ by the preceding angle estimates. Since the two coefficient functions in (8.5) have bounded derivatives and begin at 0 and $`1/2`$, respectively,

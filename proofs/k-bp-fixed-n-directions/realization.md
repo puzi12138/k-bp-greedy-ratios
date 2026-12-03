@@ -6,20 +6,22 @@ Fix $`N\ge2`$, a direction $`p\in(0,\infty)^N`$, and actual curvatures $`0\le\be
 
 For a comparison column $`o`$ of mass $`m_o`$, let $`d_o`$ be the minimum of its greedy element's level and its comparison label's cutoff, or the label cutoff alone on an independent element. For a common column, $`d_o`$ is its own block's level. The total loss per unit mass is $`\ell_o\in[0,\alpha b_{d_o}/q]`$. Its cumulative demand per unit mass at the start and end of each level is $`U_o^-(i)`$ and $`U_o^+(i)`$. For an ordinary column both are $`(b_{d_o}+\ell_o-b_{\min(i,d_o)})_+`$. For a common column, set $`v_o=r b_{d_o}+(1+\beta q/\alpha)\ell_o`$. The demand starts at $`(v_o-b_i)_+`$ up to and including level $`d_o`$. It reaches $`\ell_o`$ at the end of level $`d_o`$ and freezes at that value. Let $`s_i`$ be $`\alpha b_i`$ times the noncommon mass of level $`i`$. Feasibility includes the two cumulative budgets
 
+**(R1)**
+
 ```math
 \sum_o m_o U_o^-(i)\le\sum_{k\lt i}s_k,\qquad
 \sum_o m_o U_o^+(i)\le\sum_{k\le i}s_k.
-\tag{R1}
 ```
 
 We construct finite instances with capacity $`C(n)=(\lfloor np_1\rfloor,\ldots,\lfloor np_N\rfloor)`$ for every sufficiently large integer $`n`$. Their scheduled greedy assignment $`S_n`$ and a feasible comparison $`O_n`$ satisfy
+
+**(R2)**
 
 ```math
 h(S_n)=H+O(n^{-1}),\qquad
 r h(O_n)=V+O(n^{-1}),\qquad
 V=\sum_{o\ {\rm ordinary}}m_o\bigl[b_{d_o}+(1-\beta/\alpha)\ell_o\bigr]
 +r\sum_{o\ {\rm common}}m_o(b_{d_o}+\ell_o).
-\tag{R2}
 ```
 
 Every scheduled action is the unique feasible maximizer at its step. The constants in the errors may depend on the fixed profile.
@@ -30,10 +32,11 @@ Each column's cumulative demand is nondecreasing, because $`U_o^+(i-1)\le U_o^-(
 
 This yields nonnegative weights $`w_{eo}`$ from each noncommon block $`e`$ of level $`i(e)`$ to each column $`o`$. If $`m_e`$ is the mass of block $`e`$, these weights satisfy
 
+**(R3)**
+
 ```math
 \sum_o w_{eo}\le \alpha b_{i(e)}m_e,\qquad
 \sum_e w_{eo}=m_o\ell_o.
-\tag{R3}
 ```
 
 Each allocation is supplied as soon as its source is selected. A source for an ordinary column lies strictly before its cutoff level, where the entire demand is already required at the start. A source for a common column can also lie in its cutoff level, among the noncommon blocks scheduled before it. Thus every source precedes the intended use of its resource. The source and target always use distinct elements. For an ordinary column on a greedy element this follows because its cutoff is at most the level of that element. For a common column it follows from the separation of common and noncommon blocks.
@@ -46,31 +49,34 @@ For each allocated weight $`w_{eo}`$, put one coverage resource on each pair con
 
 All the source clones of a noncommon block $`e`$ have the same total shared coverage $`t_e`$. The rounded counts and (R3) give
 
+**(R4)**
+
 ```math
 t_e=\sum_o\frac{K_o w_{eo}}{n m_o M_e}
 =\frac{\sum_o w_{eo}}{n m_e}+O(n^{-2})
 \le \frac{\alpha b_{i(e)}}{n}+O(n^{-2}).
-\tag{R4}
 ```
 
 Give each source clone enough private coverage to make its singleton $`A_e=\max\{b_{i(e)}/n,t_e/\alpha\}`$. The private weight is nonnegative, its possible loss is at most $`\alpha A_e`$, and $`0\le A_e-b_{i(e)}/n\le K/n^2`$ for some constant $`K`$ independent of $`n`$ and $`e`$. In particular, the per-action correction is the same throughout a block. Before a source action is chosen along the schedule, its shared resources are uncovered. Their other holders are ordinary comparison actions, which the schedule never selects, or common actions in later blocks.
 
 For an ordinary column, set $`y_o=b_{d_o}-q\ell_o/\alpha\ge0`$. Give each of its comparison actions weight $`y_o/n`$, and write $`v_a`$ for this weight on action $`a`$, with $`v_a=0`$ elsewhere. Use the following contribution to $`g`$, with the maximum on the empty set interpreted as zero:
 
+**(R5)**
+
 ```math
 G_{\rm ord}(S)=
 \frac{\sum_{a\in S}v_a-\beta\max_{a\in S}v_a}{r}.
-\tag{R5}
 ```
 
 Its marginal on an action of weight $`v`$ against maximum weight $`M`$ is $`[v-\beta(v-M)_+]/r`$. This marginal is nondecreasing in $`M`$ and belongs to $`[v,v/r]`$. Throughout the scheduled trajectory no ordinary comparison action has been selected, so its marginal from (R5) is exactly $`y_o/n`$. Its initial total quote is $`(b_{d_o}+\ell_o)/n`$.
 
 For each common block of column $`o`$ at level $`i=d_o`$, define $`F_o=q\ell_o/\alpha`$ and $`g_o^*=b_i-F_o\ge0`$. In this block let $`u`$ count chosen main actions and $`t\in\{0,1\}`$ indicate selection of its trigger. Give the block a separate contribution to $`g`$:
 
+**(R6)**
+
 ```math
 G_o(u,t)=
 \frac{g_o^* u+(b_i+\beta g_o^*)t-\beta g_o^*\mathbf 1_{\{u+t>0\}}}{n}.
-\tag{R6}
 ```
 
 The marginals are nondecreasing, since the only deduction is the first activation. A main action has singleton $`r g_o^*/n`$ and largest marginal $`g_o^*/n`$. The trigger has singleton $`b_i/n`$ and largest marginal at most $`(b_i+\beta g_o^*)/n`$. Since $`g_o^*\le b_i`$ and $`r(1+\beta)\le1`$, its singleton is at least $`r`$ times that largest marginal. Before its trigger or any action of its block has been selected, a common action has initial quote $`(x_o+r g_o^*)/n=v_o/n`$ less its covered weight. After the trigger, and after all supplying blocks have been selected, its total marginal is $`(F_o+g_o^*)/n=b_i/n`$.
@@ -85,10 +91,11 @@ An ordinary action still available in level $`i`$ must satisfy $`i\le d_o`$. If 
 
 Order all the finitely many blocks as prescribed and number them $`e=1,\ldots,J`$. Give every scheduled action in block $`e`$ an extra modular $`f`$ singleton equal to
 
+**(R7)**
+
 ```math
 \frac{(J-e)(K+2)}{n^2}+\delta_a,\qquad
 0\lt \delta_a\le\frac1{n^2},
-\tag{R7}
 ```
 
 where $`\delta_a`$ decreases strictly in the scheduled order within the block. This gives the trigger priority within its own block. A scheduled action has unperturbed marginal at least $`b_i/n`$. A later block has price at most $`b_i/n`$ and its source correction is at most $`K/n^2`$. The block difference in (R7) more than offsets the correction and the possible difference in $`\delta_a`$. Noncommon actions within a block have identical unperturbed marginals along the schedule. At the selection of a trigger, its untriggered main actions have unperturbed marginal at most that of the trigger. When the trigger has been selected, those actions have identical unperturbed marginal. Thus (R7) gives strict comparisons within a block as well. Ordinary actions carry no bonus, and the positive $`\delta_a`$ beats them even when an ordinary price equals the scheduled price. These inequalities inductively yield the exact schedule under greedy, at zero-price levels as well. The modular addition preserves the curvature bound for $`f`$.

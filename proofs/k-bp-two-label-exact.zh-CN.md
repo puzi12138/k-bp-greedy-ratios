@@ -30,10 +30,11 @@ $$
 
 比值只在动作 $`o`$ 的元素未被分配于背景 $`X`$ 且分母为正时计入最小值。零函数采用曲率为零的约定。记 $`q=1-\alpha`$、$`r=1-\beta`$。正交单调边际和曲率给出
 
+**(1)**
+
 $$
 q f_o\le \Delta_o f(X)\le f_o,\qquad
 g_o\le \Delta_o g(X)\le g_o/r\quad(r>0).
-\tag{1}
 $$
 
 若 $f_o=0$，其 $f$ 边际恒为零。若 $\beta<1$ 且 $g_o=0$，其 $g$ 边际也恒为零。
@@ -55,14 +56,17 @@ w(\theta)&=(1-\theta/2)^\alpha,\\ I(\theta)&=\int_0^\theta w(x)\,dx
 
 **定理 1（精确最坏比）**　当 $0\le\beta<\alpha<1$ 时，定义
 
+**(2)**
+
 ```math
 R_*=\max_{\substack{0\le\theta\le1\\z\ge0}}
 \frac{2-\beta I+r z}
 {J+\displaystyle\int_0^1\max\{qz,(z-\alpha Q)e^{-\alpha x}\}\,dx}.
-\tag{2}
 ```
 
 则全部曲率区间的精确最坏比为
+
+**(3)**
 
 ```math
 \boxed{
@@ -73,7 +77,6 @@ R_*=\max_{\substack{0\le\theta\le1\\z\ge0}}
 (1-\beta)/(3-\beta),&\alpha=1,\ \beta\lt 1,\\[2pt]
 r/R_*,&0\le\beta\lt \alpha\lt 1.
 \end{cases}}
-\tag{3}
 ```
 
 式 (3) 中的保证适用于任意有限容量和所有平局处理。在每一种曲率条件下，下文均构造一族恰好保持实际曲率的两标签实例，在任何平局处理下，贪心比值均趋于相应系数。
@@ -103,9 +106,10 @@ $$
 
 其中后两式来自单点曲率界和 $`f(O)\le\sum_{o\in O}f_o`$、$`rg(O)\le\sum_{o\in O}g_o`$。若 $`r\le q`$，直接有 $`rf(O)\le X_f`$。若 $`r\gt q`$，以权重 $`(r-q)/\alpha`$、$`\beta/\alpha`$ 组合前两条 $`f`$ 不等式，得到 $`rf(O)\le X_f+(\alpha-\beta)F_{\mathrm{ins}}`$。令 $`b=(\alpha-\beta)_+`$，则
 
+**(4)**
+
 $$
 r h(O)\le (2+b)H_{\mathrm{all}}-T .
-\tag{4}
 $$
 
 同样的交换方法适用于任意标签数，每步仍至多删除两项，得到通用保证 $r/[2+(\alpha-\beta)_+]$。式 (4) 已给出 $\alpha\le\beta<1$ 与 $\alpha=1,\beta<1$ 两个分支的普适下界。它也会用于证明中间区间的严格提升。
@@ -126,13 +130,14 @@ $$
 
 其中 $L$ 表示首段所取得的 $f$ 收益对 $D$ 的条件值造成的损失。由正交递减边际及 (1)，
 
+**(5)**
+
 ```math
 \begin{aligned}
 0\le L_{t+1}-L_t
 &=\Delta_{s_{t+1}}f(S_t)-\Delta_{s_{t+1}}f(S_t\cup D)
 \le \alpha a_{t+1}\quad(0\le t\lt m),\\ 0&\le L\le \alpha W .
 \end{aligned}
-\tag{5}
 ```
 
 后一式来自按相同顺序将 $D$ 添加至空分配或 $S_m$ 的两种展开。每一步在 $S_m$ 背景下的边际至少是另一展开中对应边际的 $q$ 倍。
@@ -143,17 +148,19 @@ $$
 
 对 $P$ 中其元素已被贪心分配的动作，记录该元素被选中前的贪心前缀边际。对其余 $P$ 动作记录当前 $S_t$ 处的边际。设两分量之和分别为 $X_t,Y_t$，则
 
+**(6)**
+
 $$
 X_t+Y_t\le H_t+(2m-t)a_{t+1},\qquad
 qF\le X_t,\qquad G_P\le Y_t .
-\tag{6}
 $$
 
 还存在保留 $L_t$ 的约束
 
+**(7)**
+
 $$
 F\le X_t+\alpha f(S_t)-L_t .
-\tag{7}
 $$
 
 证明如下。从 $D\cup P$ 出发，维持由 $D$、贪心前缀及所有尚未占用元素的 $P$ 动作组成的混合分配。第 $i$ 步若贪心动作已在混合分配中，则将其保留。否则若有同元素比较动作，先删除它，再插入新的贪心动作。混合分配始终合法，容量可暂时超过限制。
@@ -183,19 +190,21 @@ $$
 
 联合 (6)、(7)，有 $F-X_t\le \alpha(H_t-L_t/\alpha)$ 和 $F-X_t\le\alpha F$，从而
 
+**(8)**
+
 ```math
 C\le H_t+(2m-t)a_{t+1}+\alpha\min(H_t,k_0),
 \qquad 0\le t\lt m .
-\tag{8}
 ```
 
 $I(\theta)/J(\theta)$ 在 $[0,1]$ 上从 0 严格增加到 1，因为 $I$ 严格递增而 $Q$ 严格递减。取唯一的 $\theta$ 使 $k_0/H=I/J$，并令 $\lambda=H/J$。以下证明 $C\le2\lambda$，同时保留对有限 $m$ 及端点的有效性。
 
 令 $`x=t/m`$、$`s=-\log(1-x/2)`$。比较从零出发的连续方程
 
+**(9)**
+
 $$
 \frac{dy}{ds}=C-y-\alpha\min(y,k_0).
-\tag{9}
 $$
 
 只需考虑 $C>0$。此时连续解单调向平衡值增加，其导数在长度为 $v$ 的后续时间内至多保留 $e^{-v}$ 倍。这是因为右端关于 $y$ 的分段斜率为 $-(1+\alpha)$ 或 $-1$。取 $u=2m-t$，从 $x=t/m$ 至 $(t+1)/m$ 的时间增量为 $-\log(1-1/u)$，所以连续解在这一步的增加量至多为起点导数的 $1/u$ 倍。
@@ -212,18 +221,20 @@ $$
 
 利用 $F\ge k_0=\lambda I$ 和 $L/\alpha\le H-k_0=\lambda Q$，最终得到
 
+**(10)**
+
 $$
 \boxed{rF+G_P\le\lambda(2-\beta I),\qquad L\le\alpha\lambda Q.}
-\tag{10}
 $$
 
 ## 4　尾段离散势函数
 
 本节证明尾段收益满足
 
+**(11)**
+
 ```math
 \boxed{T\ge\int_0^1\max\{qW+G_D,(W-L+G_D)e^{-\alpha x}\}\,dx.}
-\tag{11}
 ```
 
 $D$ 为空时结论显然。否则尾段至少有一步，且每步都使用标签 2。考虑尾段某一步前，记累计贪心收益为 $Z$，其中来自已选 $D$ 动作的贪心收益之和为 $X$。记已选中的 $D$ 动作数为 $c$，剩余步数为 $u$。定义 $N=d-c\ge u$ 和
@@ -235,9 +246,10 @@ $$
 
 若 $u>0$，下一个贪心收益 $a$ 满足
 
+**(12)**
+
 $$
 a\ge \frac{\max(0,A,B)}{N}.
-\tag{12}
 $$
 
 为证 $`A\le Na`$，考虑从 $`S_m\cup D`$ 出发，依贪心顺序补入此前尾段选中的非 $`D`$ 动作。每一步的 $`f`$ 边际至少为同一步贪心 $`f`$ 边际的 $`q`$ 倍。从当前贪心分配补入 $`D`$ 中未选动作得到同一个并集。记 $`X_f,Z_f`$ 为 $`X,Z`$ 中的 $`f`$ 部分，$`E`$ 为此前尾段已选的动作集合，由两种展开及正交递减边际，
@@ -302,25 +314,28 @@ $$
 
 因 $r g(O)\le G_P+G_D$ 且 $f(O)=F+W$，由 (10) 得
 
+**(13)**
+
 $$
 rh(O)\le\lambda(2-\beta I)+rW+G_D .
-\tag{13}
 $$
 
 令 $`z=W/\lambda`$、$`c_\alpha=\int_0^1e^{-\alpha x}\,dx=(1-e^{-\alpha})/\alpha\gt 1/2`$。在 (11) 的被积函数中加入 $`G_D`$，使其每点至少增加 $`G_De^{-\alpha x}`$。再用 $`L\le\alpha\lambda Q`$，得到
+
+**(14)**
 
 ```math
 H_{\mathrm{all}}\ge
 \lambda\left[J+\int_0^1\max\{qz,(z-\alpha Q)e^{-\alpha x}\}\,dx\right]
 +c_\alpha G_D .
-\tag{14}
 ```
 
 记
 
+**(15)**
+
 $$
 M=\max_{0\le\theta\le1}\frac{2-\beta I(\theta)}{J(\theta)}.
-\tag{15}
 $$
 
 变分式中取 $`z=0`$ 给出 $`R_*\ge M`$。函数 $`(2-\beta I)/J`$ 在 $`\theta=0`$ 时取 2，右导数为 $`\alpha-\beta\gt 0`$，故 $`M\gt 2`$。因此 $`R_*c_\alpha\gt 1`$。联合 (13)、(14) 与 $`R_*`$ 的定义，得到 $`R_*H_{\mathrm{all}}\ge r h(O)`$。
@@ -341,9 +356,10 @@ $$
 
 即 $2-\beta I<(2+b)J$。在 $\theta=0$ 时，分式 $(2-\beta I)/J=2<2+b$。因此在闭区间上的最大值也满足 $M<2+b$。另一方面，(10)、(11) 给出
 
+**(16)**
+
 $$
 rh(O)\le MH+(r/q)T.
-\tag{16}
 $$
 
 再与 (4) 合用，令 $x=T/H_{\mathrm{all}}$，则
@@ -378,10 +394,11 @@ $$
 
 为这些主要比较动作赋互补权 $\omega_o=1-b_o/\alpha$，其余所有动作的互补权为零。定义
 
+**(17)**
+
 $$
 g(X)=\frac{\sum_{o\in X}\omega_o-\beta\max_{o\in X}\omega_o}{r},
 \qquad \max\varnothing=0 .
-\tag{17}
 $$
 
 当背景最大权为 $`b`$ 时，加入权重 $`\omega`$ 的动作，增益为 $`[\omega-\beta(\omega-b)_+]/r`$。它随 $`b`$ 弱增，介于 $`\omega`$ 与 $`\omega/r`$ 之间，故 $`g`$ 单调且满足正交超模性。$`(u_1,2)`$ 的权为 1，且可以与任一正权的 $`(v_j,1)`$ 相容，使后者的 $`g`$ 边际达到其单点的 $`1/r`$ 倍。因此实际 $`\kappa_g=\beta`$。每个主要比较动作的 $`h`$ 单点等于 1。
@@ -400,10 +417,11 @@ $$
 
 覆盖的每个动作所能损失的资源权至多占其单点的 $\alpha$ 比例。对 $i\le p$ 的前缀动作，共享资源总权为 $\alpha l_i$，单点为 $l_i+\varepsilon_n$。对主要比较动作，共享资源总权为 $b_o$，单点为 $b_o/\alpha$。其余正覆盖动作只有私有资源。任一 $b_o>0$ 的主要比较动作在选中全部与其共享资源的前缀动作后恰好损失 $\alpha$ 比例，该背景合法。因此实际 $\kappa_f=\alpha$。全选主要比较动作是合法可行分配，它们的覆盖资源互相独立。由于主要比较动作的 $f$ 单点总和为 $I_p$，且 $\max_o\omega_o=1$，指定比较值 $V_n$ 和贪心值分别为
 
+**(18)**
+
 $$
 rV_n=2n-\beta(I_p+1),\qquad
 h(S)=I_p+(n-p)l+n\varepsilon_n .
-\tag{18}
 $$
 
 ### 6.3　正收益尾段
@@ -443,13 +461,14 @@ y_{j+1}=\max\{qB_n,(1-\alpha/\ell)y_j\},
 
 全选 $2n$ 个主要比较动作和 $\ell$ 个尾段比较动作构成可行分配。指定比较动作的覆盖资源彼此独立，正互补权仅分布于主要比较动作，故指定比较值 $V_n$ 与贪心值满足
 
+**(19)**
+
 $$
 \begin{aligned}
 r V_n&=2n-\beta(I_p+1)+rn z_n,\\
 h(S)&=I_p+(n-p)l+n\varepsilon_n
 +\sum_{j=0}^{d-1}(y_j+\eta_n).
 \end{aligned}
-\tag{19}
 $$
 
 ### 6.4　极限与紧性
@@ -545,10 +564,11 @@ $$
 
 对 $R\in[M,r/q]$，取唯一的 $s(R)$ 使 $\Psi(s(R))=r/R$，并令 $K(R)=Rq/s(R)$。则 $R_*$ 是
 
+**(20)**
+
 ```math
 \max_{0\le\theta\le1}
 \{2-(\beta+R)I(\theta)-K(R)Q(\theta)\}=0
-\tag{20}
 ```
 
 在区间 $(M,r/q)$ 内的唯一根。

@@ -14,16 +14,19 @@ Let $`\Gamma_{N,n}`$ be the infimum of greedy value divided by positive optimum 
 
 Define the prices and their sums by
 
+**(1)**
+
 ```math
 \begin{gathered}
 w=1-\frac{\alpha}{2n-1},\qquad
 U=qw,\qquad Z=U\left(1-\frac{\alpha}{n-1}\right),\\ H_0=1+(n-1)w,\qquad T=(n-\alpha)U,\qquad
 R=\frac{2n-2\beta+(r/q)T}{H_0+T}.
 \end{gathered}
-\tag{1}
 ```
 
 The four cut weights and the intermediate residual coefficients are
+
+**(2)**
 
 ```math
 \begin{gathered}
@@ -31,21 +34,23 @@ v_D=r-qR,\qquad v_C=nqv_D,\\ v_A=\frac{R-1+\beta-\alpha\mu}{2n-1-\alpha},\qquad
 v_B=\mu-v_A-v_C-v_D,\\ s_j=\frac{\beta}{\alpha}(2n-j)-R(n-j)
        +v_D[2n-j+\alpha(n-j)] (2\le j\lt n).
 \end{gathered}
-\tag{2}
 ```
 
 **Theorem.** One has $`R_3\ge R`$, and
+
+**(3)**
 
 ```math
 R_3=R
 \quad\Longleftrightarrow\quad
 v_A,v_B,v_C,v_D\ge0\ \text{ and }\ s_j\ge0\quad(2\le j\lt n).
-\tag{3}
 ```
 
 At $`n=2`$ the residual condition is empty. For $`n\ge3`$, it suffices to check $`s_2`$ and $`s_{n-1}`$, because the coefficients $`s_j`$ are affine in $`j`$. All tests in (3) are affine in $`\beta`$ at fixed $`n,\alpha`$. When (3) holds, every tie rule has guarantee $`r/R`$, and strictly greedy instances at the prescribed capacities and actual curvatures approach this value.
 
 There is a positive-length region below the two-level profile's curvature threshold. Define
+
+**(4)**
 
 ```math
 h_0=\frac{n-1}{2n-1},\qquad
@@ -53,7 +58,6 @@ h_1=\frac{n-2}{2n-2},\qquad
 \alpha_-=\frac{n}{n+2-h_0},\qquad
 \alpha_+=\frac{n}{n+1},\qquad
 \beta_*=\frac{H_0-2nq}{H_0-2q}.
-\tag{4}
 ```
 
 For every $`\alpha\in(\alpha_-,\alpha_+)`$, one has $`0\lt \beta_*\lt \alpha`$. The test (3) holds at $`\beta_*`$ and on an interval immediately to its left. On that left interval the exact three-label guarantee is strictly below the two-label guarantee at the same capacity and curvatures. Among $`0\lt \alpha\lt \alpha_+`$, the projection of the equality region onto the $`\alpha`$-axis is exactly $`[\alpha_-,\alpha_+)`$. At $`\alpha_-`$, the only admissible $`\beta`$ is $`\beta_*`$. The two-level profile can be optimal only at $`\alpha\ge\alpha_+`$. [Published two-level criterion, §4](../k-bp-three-two-level.md#4-the-curvature-threshold-and-a-strict-drop-from-two-labels)
@@ -62,17 +66,20 @@ For every $`\alpha\in(\alpha_-,\alpha_+)`$, one has $`0\lt \beta_*\lt \alpha`$. 
 
 The finite deadline table has one comparison column due at every step $`j=1,\dots,2n`$ and $`n`$ additional columns due at step $`n`$. The column counts and cumulative counts are $`a_j=1+n\mathbf 1_{\{j=n\}}`$ and $`M(j)=j+n\mathbf 1_{\{j\ge n\}}`$. A comparison action can compete at its deadline. A row supplies shared coverage only to columns with later deadlines. For nonincreasing prices $`b_1=1,\ldots,b_{2n}\ge0`$, put $`b_{2n+1}=0`$, $`u_j=b_j-b_{j+1}`$, $`H=\sum_j b_j`$, and $`B_{\rm tot}=\sum_j a_j b_j`$. The fixed-price effective comparison value is
 
+**(5)**
+
 ```math
 V=B_{\rm tot}-\beta+\mu W,\qquad
 W=\min_{1\le e\le 2n} C_e,\qquad
 C_e=\alpha\sum_{h\lt e}b_h+
     \sum_{d\gt e}a_d\min\{b_e-b_d,\alpha b_d/q\}.
-\tag{5}
 ```
 
 The deadline theorem gives $`R_3=\max_b V/H`$. It extracts a valid table from every greedy trajectory and realizes feasible tables by limits of strictly greedy instances. Formula (5) follows by allocating the shared coverage to the lowest available height intervals at the fixed deadline prices. [Finite deadline theorem](../k-bp-fixed-n-directions/serial.md) · [Fixed-price elimination, §1](../k-bp-three-two-level.md#1-eliminating-shared-weights-at-fixed-prices)
 
 For the cut $`(e,k)`$, use the price-difference term in the minimum for $`e\lt d\le k`$ and the column-budget term for $`d\gt k`$. This gives the linear bound $`T_{e,k}\cdot u`$, where $`z_+=\max(z,0)`$ and
+
+**(6)**
 
 ```math
 T_{e,k;j}=
@@ -81,17 +88,17 @@ T_{e,k;j}=
 \end{cases}
 \qquad
 W=\min_{1\le e\le k\le2n}T_{e,k}\cdot u .
-\tag{6}
 ```
 
 The identity follows because the price-difference term is minimal exactly when $`b_d\ge qb_e`$, allowing ties at the threshold. [Ordered-cut formula](three-ordered-profiles.md)
 
 Consider the profile
 
+**(7)**
+
 ```math
 b^*=(1,\underbrace{w,\ldots,w}_{n-1},
              U,\underbrace{Z,\ldots,Z}_{n-1}).
-\tag{7}
 ```
 
 It has $`q\lt w\lt 1`$ and $`U\gt Z\ge qU\gt 0`$. At $`e=1`$, the early columns contribute $`(2n-1)(1-w)=\alpha`$ to the second term of (5), and the late columns take their column-budget terms. At $`e=2`$, the earlier row supplies $`\alpha`$, and the first late price $`U=qw`$ is a threshold tie. Thus $`C_1=C_2=\alpha+(\alpha/q)T`$, with tight linear cuts $`A=(1,n)`$, $`B=(2,n)`$, and $`C=(2,n+1)`$. For $`3\le e\le n`$ the excess is $`\alpha(e-2)w`$.
@@ -110,10 +117,11 @@ Give all designated greedy actions strictly decreasing positive private bonuses,
 
 Use the weights $`v_A,v_B,v_C,v_D`$ of (2), whose sum is $`\mu`$. If they are nonnegative, (6) gives the following bound for every price vector.
 
+**(8)**
+
 ```math
 RH-V\ge \sum_{j=1}^{2n}\widehat s_j u_j,\qquad
 \widehat s_j=Rj-M(j)+\beta-\sum_{i\in\{A,B,C,D\}}v_i T_{i;j}.
-\tag{8}
 ```
 
 At coordinate $`1`$, the four cut coefficients are $`2n-1,\alpha,\alpha,\alpha`$. The identity $`\widehat s_1=0`$ gives $`v_A`$. Across $`j=n+1,\dots,2n`$, the first three cuts have slope $`\alpha/q`$ and the fourth has slope $`-1`$. Setting the residual slope to zero gives $`v_D=r-qR`$. Between $`j=n`$ and $`j=n+1`$ the cut increments are $`\alpha/q,\alpha/q,-1,n-1`$. The equality of those two residuals gives $`v_C=nqv_D`$. The four cuts are tight at (7), which also has $`V=RH`$. Its positive price drops are at $`1,n,n+1,2n`$, so the identity in (8) at (7) forces $`\widehat s_n=\cdots=\widehat s_{2n}=0`$.
@@ -126,9 +134,10 @@ For $`n\ge3`$, in (7) raise $`b_{n+2}`$ by $`\varepsilon`$ and lower $`b_{2n}`$ 
 
 For $`n=2`$, the two additional tight cuts in (7) are $`E=(3,3)`$ and $`F=(4,4)`$. Their full coordinate vectors satisfy
 
+**(9)**
+
 ```math
 T_E=qT_B+\alpha T_C,\qquad T_F=\alpha T_D+qT_E .
-\tag{9}
 ```
 
 Both are convex combinations of the four chosen cuts. Thus any global certificate can use only those four while preserving its residuals. All four price drops are positive, and the same equations again force (2). This proves (3), including $`R_3\gt R`$ when the test fails.
@@ -137,12 +146,13 @@ Both are convex combinations of the four chosen cuts. Thus any global certificat
 
 For the early profile alone, define $`P(\beta)=(2n-2\beta)/H_0`$. The equation $`P(\beta)=r/q`$ gives $`\beta_*`$, and
 
+**(10)**
+
 ```math
 \frac{\beta_*}{P(\beta_*)}=\frac{H_0-2nq}{2(n-1)},\qquad
 \alpha h_1\lt \frac{\beta_*}{P(\beta_*)}\lt \alpha h_0
 \quad\Longleftrightarrow\quad
 \alpha_-\lt \alpha\lt \alpha_+ .
-\tag{10}
 ```
 
 Indeed $`H_0=n-\alpha h_0`$, so the two bounds in (10) respectively require $`\alpha(n+2-h_0)\gt n`$ and $`\alpha(n+1)\lt n`$. In the stated range $`H_0-2nq\gt 0`$ and $`H_0\lt 2n-2\alpha`$, giving $`0\lt \beta_*\lt \alpha`$. Also $`h_0\lt 1`$, so the interval in $`\alpha`$ is nonempty.
@@ -153,22 +163,24 @@ The finite two-label table consists of the early rows and columns. The profile $
 
 To check the left endpoint of the projection, $`v_D\ge0`$ first requires $`\beta\le\beta_*`$. For $`n=2`$ this already excludes all $`\alpha\lt \alpha_-`$, since there $`\beta_*\lt 0`$. For $`n\ge3`$, write $`c_R=-\partial_\beta R=(2+T/q)/(H_0+T)`$ and $`c_D=-\partial_\beta v_D=(H_0-2q)/(H_0+T)`$. Here $`0\lt c_D\lt 1`$, and the first identity below implies $`c_R\gt \alpha`$.
 
+**(10a)**
+
 ```math
 \begin{gathered}
 (H_0+T)(c_R-\alpha)=2-\alpha+wq(nq+\alpha^2)\gt 0,\\ \partial_\beta s_2=(2n-2)(1/\alpha-c_D)+(n-2)(c_R-\alpha c_D)\gt 0 .
 \end{gathered}
-\tag{10a}
 ```
 
 If $`\alpha\lt \alpha_-`$ and $`\beta_*\ge0`$, then $`s_2(\beta_*)\lt 0`$ by (10). Thus no $`\beta\le\beta_*`$ works. At $`\alpha=\alpha_-`$ and $`\beta=\beta_*`$, the two early weights are positive and the tail weights vanish. For $`n\ge3`$, (10) gives $`s_2=0`$ and all other intermediate residuals are nonnegative. Strict increase of $`s_2`$ excludes every smaller $`\beta`$. For $`n=2`$, $`\beta_*=0`$ already gives uniqueness.
 
 For $`n=3`$, $`\alpha=7/10`$, the interval and value supplied by (3) are
 
+**(11)**
+
 ```math
 \frac{12789}{45317}\le\beta\le\frac{23}{53},
 \qquad
 R_3=\frac{39890-19890\beta}{16567}.
-\tag{11}
 ```
 
 Here the left endpoint occurs when $`s_2=0`$, and $`v_D=v_C=0`$ at the right endpoint. [General ordered-cut enumeration](three-ordered-profiles.md)

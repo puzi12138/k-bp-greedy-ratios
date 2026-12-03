@@ -6,6 +6,8 @@ For separate capacities, a companion proof determines the exact ratio at each fi
 
 Consider a greedy assignment algorithm with a total capacity or with separate label capacities. Each element can receive at most one label. The objective is the sum of a component with diminishing marginal gains and a component with increasing marginal gains. Let their respective curvatures be $\alpha$ and $\beta$. For $\beta<1$, the sharp worst-case approximation ratio of greedy is
 
+**(1)**
+
 ```math
 \boxed{\displaystyle
 \frac{1-\beta}{p+\max\{\alpha-\beta,0\}}},
@@ -14,7 +16,6 @@ p=
 \begin{cases}
 1 & \text{for a total capacity},\\ 2 & \text{for separate label capacities}.
 \end{cases}
-\tag{1}
 ```
 
 The lower bound holds for every resolution of ties. Sharpness means an infimum over instances with the specified actual curvatures and with arbitrarily large ground sets. Two labels suffice for the total-capacity constructions. For separate capacities, the construction with $\beta<\alpha<1$ allows the number of labels to grow. The matching constructions for $\alpha\le\beta$ and $\alpha=1$ use two labels. At $(\alpha,\beta)=(3/5,1/5)$, the two ratios in (1) are $4/7$ and $1/3$.
@@ -35,10 +36,11 @@ Use the following full-domain curvatures, with both minima taken over legal addi
 
 An empty minimum in these definitions is taken to be $1$. Set $q=1-\alpha$ and $r=1-\beta>0$. For every legal addition,
 
+**(2)**
+
 $$
 q f_s\le \Delta_s f(A)\le f_s,\qquad
 g_s\le \Delta_s g(A)\le g_s/r.
-\tag{2}
 $$
 
 The $f$ marginal is zero everywhere if $f_s=0$. If $g_s=0$ and some legal background gives a positive $g$ marginal, the second curvature is $1$. Thus (2) covers zero singleton values as well.
@@ -72,9 +74,10 @@ Charge each action of $O$ once, at its first deletion or, if it is kept until se
 
 Let $X,Y$ be the sums of the $f$ and $g$ marginals of the charged actions, evaluated at their charging prefixes. Let $F_I$ be the sum of the greedy $f$ gains on insertion steps. Greedy compares the sum of both component gains, so $X+Y\le pH$. The component bounds are
 
+**(3)**
+
 $$
 f(O)\le X+\alpha F_I,\qquad qf(O)\le X,\qquad rg(O)\le Y.
-\tag{3}
 $$
 
 For the first bound, delete old actions one at a time. The background after each deletion contains the greedy prefix, so the $f$ loss is at most the charged marginal. On insertion, (2) gives an $f$ gain at least $q$ times the gain of the same action at the greedy prefix. If $X_D$ is the $f$ charge from deletions, summing changes from $Y_0$ to $Y_T$ gives $f(O)-f(S)\le X_D-qF_I$. Retention gains contribute $X-X_D$ to $f(S)$, so $f(S)=F_I+X-X_D$ and the first bound follows.
@@ -83,9 +86,10 @@ For the second bound, add the actions of $O$ in any order. Their $f$ gains are a
 
 Put $`b=\max\{r-q,0\}=\max\{\alpha-\beta,0\}`$. When $`r\le q`$, (3) gives $`rf(O)\le X`$. When $`r\gt q`$, combine the first two bounds in (3) with respective weights $`(r-q)/\alpha`$ and $`(1-r)/\alpha`$. Both are nonnegative and sum to $`1`$, giving $`rf(O)\le X+b F_I`$. Thus
 
+**(4)**
+
 ```math
 r\,\mathrm{OPT}\le pH+b F_I\le pH+b f(S)\le(p+b)H.
-\tag{4}
 ```
 
 This proves the lower bound in (1). The term $pH+b f(S)$ also gives a bound using the component value $f(S)$ from the greedy run.
@@ -96,10 +100,11 @@ The examples use weighted coverage or a nondecreasing concave function of the nu
 
 For the increasing-marginal component, give actions nonnegative weights $w_s$ and set
 
+**(5)**
+
 $$
 G_w(A)=\frac{\sum_{s\in A}w_s-\beta\max_{s\in A}w_s}{r},
 \qquad \max\varnothing=0.
-\tag{5}
 $$
 
 If the current maximum weight is $`M`$, an action of weight $`w`$ gains $`[w-\beta(w-M)_+]/r`$, with $`(z)_+=\max\{z,0\}`$. This is nondecreasing in $`M`$, and lies between $`w`$ and $`w/r`$. When two compatible actions have unit weight and the first is present, the second gains $`1/r`$ from a singleton value of $`1`$. The constructions have such actions, so the actual curvature of $`G_w`$ is $`\beta`$.

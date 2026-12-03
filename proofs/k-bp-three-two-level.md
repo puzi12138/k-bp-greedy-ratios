@@ -24,22 +24,28 @@ P(t)=(n-1)[R-1-\mu\alpha+\mu(1+\alpha)t]+n(\mu t-1).
 
 Then
 
+**(1)**
+
 ```math
-\Gamma_{3,n}=\frac rR \quad\Longleftrightarrow\quad t_0\le1\ \land\ P(t_0)\le0 .\tag{1}
+\Gamma_{3,n}=\frac rR \quad\Longleftrightarrow\quad t_0\le1\ \land\ P(t_0)\le0 .
 ```
 
 When the test fails, $`\Gamma_{3,n}\lt r/R`$. When it holds, every tie rule satisfies the bound, and instances with strict greedy choices approach it at the given capacities and actual curvatures. For $`n=1`$ the coefficient $`r/\Gamma_{3,1}`$ is $`\max\{2-\beta,(2+r-\beta)/(1+q)\}`$. [Three unit capacities](k-bp-finite-parity.md)
 
 The projection of the equality region onto the $`\alpha`$-axis is precisely $`[n/(n+1),1)`$. A unique $`\beta`$ works at its left endpoint. At every larger $`\alpha\lt 1`$ an interval of positive length works. In particular, for each finite $`n\ge2`$, (1) holds on the open set
 
+**(2)**
+
 ```math
-0\lt 1-\beta\lt \frac1{4n},\qquad 0\lt 1-\alpha\lt \frac{1-\beta}{4}. \tag{2}
+0\lt 1-\beta\lt \frac1{4n},\qquad 0\lt 1-\alpha\lt \frac{1-\beta}{4}.
 ```
 
 There the third label strictly lowers the guarantee obtained with two labels of the same capacity. Another example occurs at $`n=2,\alpha=9/10,\beta=1/5`$, where $`\Gamma_{3,2}=44/135`$. For every fixed $`0\le\beta\lt \alpha\lt 1`$, the equal-capacity limit satisfies
 
+**(3)**
+
 ```math
-\gamma_3(1,1,1)\lt \frac{r(1+q)}{2+r}. \tag{3}
+\gamma_3(1,1,1)\lt \frac{r(1+q)}{2+r}.
 ```
 
 ## 1. Eliminating shared weights at fixed prices
@@ -52,9 +58,11 @@ The theorem identifies $`r/\Gamma_{3,n}`$ with $`\sup_{b:H\gt 0} V(b)/H`$. Row $
 V(b)=B-\beta b_1+\mu W(b).
 ```
 
+**(4)**
+
 ```math
 W(b)=\min_{1\le e\le D}\left\{\alpha\sum_{h\lt e}b_h+
-      \sum_o\min\!\left((b_e-p_o)_+,\,\frac{\alpha}{q}p_o\right)\right\}.\tag{4}
+      \sum_o\min\!\left((b_e-p_o)_+,\,\frac{\alpha}{q}p_o\right)\right\}.
 ```
 
 This elimination works for any ordinary deadline list having a column due at the first step. In a cut at $`e`$, only columns with $`d_o\gt e`$ can contribute to the second term. For them $`b_e-p_o\ge0`$. Each cut, and hence its minimum, is concave and piecewise linear on the price cone.
@@ -77,14 +85,18 @@ Write the perturbed prices as $`1-\varepsilon a_i`$ and $`q+\varepsilon c_i`$ in
 
 Every such direction is feasible for sufficiently small positive $`\varepsilon`$. Put $`A=\sum_i a_i,\ C=\sum_i c_i,\ C_-=\sum_i\min(c_i,0)`$. The derivatives of the two active cuts are
 
+**(5)**
+
 ```math
-L_1=A+n a_n-C+C_-/q,\qquad L_2=-\alpha A+n c_1-C. \tag{5}
+L_1=A+n a_n-C+C_-/q,\qquad L_2=-\alpha A+n c_1-C.
 ```
 
 In the first cut a late column contributes $`\min(-c_i,\alpha c_i/q)=-c_i+\min(c_i,0)/q`$. The second cut uses the first late price and counts only early supplies. With $`F=V-RH`$, the base point has $`F=0`$ and its directional derivative is
 
+**(6)**
+
 ```math
-F'=(R-1)A-n a_n-(R-1)C+\mu\min(L_1,L_2). \tag{6}
+F'=(R-1)A-n a_n-(R-1)C+\mu\min(L_1,L_2).
 ```
 
 Concavity gives global optimality if all these derivatives are nonpositive. A strictly positive derivative gives a strict improvement with the same integer capacities by a sufficiently small perturbation and the realization theorem.

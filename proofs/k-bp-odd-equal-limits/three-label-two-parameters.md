@@ -8,11 +8,12 @@ Let $`0\le\beta\lt \alpha\lt 1`$, $`q=1-\alpha`$, $`r=1-\beta`$, and $`\mu=1-\be
 
 Define $`\Phi(x)=0`$ for $`x\lt 1`$. For $`x\ge1`$ set
 
+**(1)**
+
 ```math
 \Phi(x)=x^{1/\alpha}\sum_{j=0}^{\lfloor\log x/d\rfloor}
  \frac{(-q^{1/\alpha}/\alpha)^j}{j!}(\log x-jd)^j,
 \qquad d=-\log q.
-\tag{1}
 ```
 
 Use $`1`$ for the $`j=0`$ term, including at $`x=1`$. Choose a tail price distribution $`\nu`$ of mass one and a nonnegative deficit budget $`K`$ by either of these rules.
@@ -23,32 +24,36 @@ Use $`1`$ for the $`j=0`$ term, including at $`x=1`$. Choose a tail price distri
 
 For each family write $`t=\int p\,d\nu(p)`$ and
 
+**(2)**
+
 ```math
 \lambda=\frac{K+q^{-1}\int\min(p,q)\,d\nu(p)-(1+\alpha)t}{\alpha}.
-\tag{2}
 ```
 
 If $`\lambda\ge1`$, take the least head cost $`h=1`$. For $`0\le\lambda\lt 1`$, let $`B\in(1,e^\alpha]`$ be the unique solution of
 
+**(3)**
+
 ```math
 B^{1/\alpha}\left(1+\lambda+\int\left[1-\max\{1,\min(B,p/q)\}^{-1/\alpha}\right]d\nu(p)\right)=2.
-\tag{3}
 ```
 
 The least head cost is then
 
+**(4)**
+
 ```math
 h=\frac{2B-1+\alpha\lambda+\int\bigl(\min(B,p/q)-1\bigr)_+\,d\nu(p)}{1+\alpha}.
-\tag{4}
 ```
 
 Take the maximum over the three families above. Then
+
+**(5)**
 
 ```math
 \boxed{\displaystyle
 \frac r{\gamma_3^{=}}=1+\alpha-\beta+
 \max\frac{1-\mu K}{h+t}.}
-\tag{5}
 ```
 
 The formula uses two scalar parameters in each family. Equation (3) is a monotone scalar root. The integrals split at the geometric price thresholds in (1) and at the indicated truncations, where they evaluate by powers and logarithms.
@@ -61,9 +66,10 @@ For fixed head cost $`h`$, tail cost $`t`$, and budget $`K\gt 0`$, the general t
 
 On a varying tail put $`T(y)=J(y)-(h-y)`$ for $`0\le y\le1`$. Thus $`T(y)=t-y`$ for $`y\le a`$ and $`T(y)=0`$ for $`y\ge b`$ in this interval. On $`(a,b)`$ the tight cut equation is
 
+**(6)**
+
 ```math
 \alpha y T'(y)=(1+\alpha)T(y)-T(qy)/q+\alpha^2t/q+K.
-\tag{6}
 ```
 
 The right derivative at $`a`$ is $`-1+K/(\alpha a)`$. It lies strictly between $`-1`$ and $`0`$ because $`K\gt 0`$ and $`T(a)\gt 0`$. At $`b`$ the left derivative is nonpositive. The cut at $`b`$ with tail slope zero requires $`T(qb)/q-\alpha^2t/q-K\le0`$, so (6) gives a nonnegative left derivative there. At $`b=1`$ this tail-only condition follows from the full cut, since head mass at $`1`$ can only add to the deficit there. Hence the left derivative is zero and there is no atom at the upper end of the varying tail.
@@ -84,16 +90,18 @@ Y_t(y)=\int_{p\le y}\left[\alpha p-\min(y-p,\alpha p/q)\right]d\nu(p).
 
 For $`1\le y\lt 1/q`$, let $`C(y)`$ denote the mass of head prices at most $`y`$, including any atom at $`1`$. The head deficit is $`\alpha yC(y)-(1+\alpha)\int_1^y C(s)\,ds`$, since every head price present in this cut is above $`qy`$. The extra comparison mass contributes the subtraction $`y-1`$. The cut inequality therefore gives
 
+**(7)**
+
 ```math
 \alpha y C(y)\le K+(y-1)-Y_t(y)+(1+\alpha)\int_1^y C(s)\,ds.
-\tag{7}
 ```
 
 At $`1`$ the residual budget permits head mass $`\lambda=(K-Y_t(1))/\alpha`$, which equals (2) and is nonnegative for all three families. If it is at least one, all head mass can take price $`1`$. Otherwise choose an atom of mass $`\lambda`$ at $`1`$ and maintain equality in (7) until the cumulative head count reaches one. Its differential equation is
 
+**(8)**
+
 ```math
 \alpha y C'(y)=C(y)+\nu((qy,1])+1.
-\tag{8}
 ```
 
 The right-hand side is at least one. The cumulative head count reaches one by $`e^\alpha\lt 1/q`$, and is strictly increasing before reaching one. Beyond that height all rows are in the cut. Their deficit is nonincreasing, because the remaining reduction terms are nondecreasing. Thus this head is feasible. The inequality (7) has a nonnegative integral kernel. Subtract its equality solution and apply the integral comparison to the positive part to see that any admissible cumulative head count is bounded above by this one until it reaches one. Thereafter the bound follows from the unit mass. This gives the least possible mean head price.

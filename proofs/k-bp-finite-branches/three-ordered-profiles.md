@@ -10,12 +10,13 @@ Each of three labels has capacity $`n\ge1`$, and each element can receive at mos
 
 **Theorem.** For fixed $`n,\alpha`$, the rule in §2 generates fewer than $`13^{2n}`$ candidates, counting repetitions. Each candidate is specified by the lengths of its constant-price plateaus and a list of cuts with both indices nondecreasing. Determinants and finite comparisons give its two coefficients $`a,c`$. The set of candidates is independent of $`\beta`$, and
 
+**(1)**
+
 ```math
 \boxed{\displaystyle
 \frac{r}{\Gamma_{3,n}(\alpha,\beta)}
 =\max_{\text{retained candidates}}(a-c\beta).
 }
-\tag{1}
 ```
 
 The resulting guarantee holds for every finite instance and every tie rule. A strictly greedy family with the given integer capacities and actual curvatures approaches the ratio. The formula also applies at parameters for which the two-price profile is suboptimal. [Two-price criterion and curvature endpoints](../k-bp-three-two-level.md)
@@ -24,16 +25,19 @@ The resulting guarantee holds for every finite instance and every tie rule. A st
 
 The finite deadline theorem gives a table with one comparison column due at each step $`1,\ldots,D`$ and $`n`$ additional columns due at step $`n`$. A comparison action is still eligible at its deadline. Write $`M(0)=0`$, $`M(j)=j+n\mathbf 1_{\{j\ge n\}}`$, and $`m_j=M(j)-M(j-1)`$. For any nonincreasing row prices $`b_1,\ldots,b_D\ge0`$ with $`H=\sum_h b_h\gt 0`$, the fixed-price coefficient is $`V=\sum_jm_jb_j-\beta b_1+\mu W`$, where the attainable shared weight $`W`$ is
 
+**(2)**
+
 ```math
 W=\min_{1\le e\le D}\left[
 \alpha\sum_{h\lt e}b_h+
 \sum_{i\gt e}m_i\min\{b_e-b_i,\alpha b_i/q\}\right].
-\tag{2}
 ```
 
 The deadline extraction includes arbitrary greedy trajectories, saturation orders, and actions common to the greedy and optimum assignments. In the reverse direction, the deadline theorem realizes any feasible table through pairwise shared coverage and vanishing perturbations for strict greedy choices and actual curvatures. The worst inverse coefficient is therefore $`\sup V/H`$. [Finite deadline theorem (S3)–(S8)](../k-bp-fixed-n-directions/serial.md) · [Attainability of (2), §1](../k-bp-three-two-level.md#1-eliminating-shared-weights-at-fixed-prices)
 
 Normalize $`b_1=1`$ and let $`u_j=b_j-b_{j+1}`$, using $`b_{D+1}=0`$. Then $`u_j\ge0`$, $`\sum_j u_j=1`$, $`H=\sum_j j u_j`$, and $`\sum_i m_i b_i=\sum_j M(j)u_j`$. For $`1\le e\le k\le D`$ define
+
+**(3)**
 
 ```math
 T_{ek;j}=
@@ -42,7 +46,6 @@ T_{ek;j}=
 \end{cases}
 \qquad
 W=\min_{1\le e\le k\le D}T_{ek}\cdot u .
-\tag{3}
 ```
 
 Here $`z_+=\max(z,0)`$. In (2), the first argument of the inner minimum is active for $`b_i\ge q b_e`$, and the second is active for $`b_i\le q b_e`$. Monotonicity lets one select the first argument for $`e\lt i\le k`$ and the second for $`i\gt k`$. At least one choice of $`k`$ minimizes all summands simultaneously, including when a price equals the threshold. Evaluating this linear cut on the unit step $`b_i=\mathbf 1_{\{i\le j\}}`$ gives its coefficient $`T_{ek;j}`$.
@@ -54,11 +57,12 @@ Here $`z_+=\max(z,0)`$. In (2), the first argument of the inner minimum is activ
 3. Form the $`m\times m`$ matrix whose first row consists of ones. Row $`h`$, for $`2\le h\le m`$, is $`T_{e_h k_h}-T_{e_1 k_1}`$ restricted to $`J`$. For a nonzero determinant, solve for $`u_J`$ with right-hand side $`(1,0,\ldots,0)^\top`$, and set coordinates outside $`J`$ to zero. Keep the solution if $`u_J\gt 0`$ coordinatewise and $`w=T_{e_1 k_1}\cdot u=\min_{e\le k}T_{ek}\cdot u`$.
 4. Use the following coefficients in (1).
 
+**(4)**
+
 ```math
 a=\frac{\sum_j M(j)u_j+w}{\sum_j j u_j},
 \qquad
 c=\frac{1+w/\alpha}{\sum_j j u_j}.
-\tag{4}
 ```
 
 For rational $`\alpha`$, the procedure uses exact rational arithmetic. For real $`\alpha`$, the matrix entries and (4) are rational functions of $`\alpha`$ on the domain specified by the determinant and feasibility tests. Run the same rule at singular parameter values. A singular choice of rows is skipped, and the completeness proof guarantees an invertible choice at an optimal vertex, including at degenerate parameters.
@@ -73,11 +77,12 @@ Use the compact polytope $`\sum_j u_j=1,\ u\ge0,\ -1\le w\le T_{ek}\cdot u`$ for
 
 **The number of starts in each prefix.** Normalize instead by $`\sigma=1`$. Write $`P_i`$ for the $`i`$-th positive plateau price, $`L_i=j_i-j_{i-1}`$ for its length, and $`A_i=M(j_i)-M(j_{i-1})`$ for its number of deadlines. The equation for a selected cut $`(s_i,j_g)`$ becomes
 
+**(5)**
+
 ```math
 \left(\alpha L_i-\sum_{\ell=i+1}^{g}A_\ell\right)P_i+
 \sum_{\ell=i+1}^{g}(\alpha L_\ell+A_\ell)P_\ell+
 \sum_{\ell\gt g}(\alpha L_\ell-\alpha A_\ell/q)P_\ell=1 .
-\tag{5}
 ```
 
 The selected homogeneous cut equations in $`(u_J,w)`$ have a one-dimensional kernel. Both $`\sum u_j=1`$ and $`\sigma=1`$ intersect this line once. The invertible change from the differences $`u_J`$ to the prices $`P_i`$, together with eliminating $`w=\alpha H-1`$, gives an invertible system in (5). A row starting on plateau $`i`$ involves only $`P_i,\ldots,P_m`$. The first $`h`$ columns therefore need at least $`h`$ rows from the first $`h`$ starts. This is equivalent to $`e_h\le s_h`$ for the sorted rows. In particular, a first-step cut must be tight.
@@ -94,10 +99,11 @@ When a first-step cut is tight, full use of the first-step budget sets the initi
 
 For a candidate coefficient $`R`$, take cut weights $`\lambda_{ek}\ge0`$ with $`\sum_{e,k}\lambda_{ek}=1`$. A sufficient condition for the global bound $`V\le RH`$ is
 
+**(6)**
+
 ```math
 M(j)-\beta+\mu\sum_{e,k}\lambda_{ek}T_{ek;j}\le Rj
 \qquad(1\le j\le D).
-\tag{6}
 ```
 
 Multiplying (6) by $`u_j`$ and summing proves the bound. If a realizable profile reaches $`R`$, the bound is sharp.

@@ -37,14 +37,17 @@ J(\theta)&=I(\theta)+Q(\theta).
 
 In formulas with a free parameter $\theta$, $I,Q,J$ are evaluated at that parameter. Define $R_*$ by
 
+**(1)**
+
 ```math
 R_*=\max_{\substack{0\le\theta\le1\\z\ge0}}
 \frac{2-\beta I+r z}
 {J+\displaystyle\int_0^1\max\{qz,(z-\alpha Q)e^{-\alpha x}\}\,dx}.
-\tag{1}
 ```
 
 **Theorem.** The complete ratio is
+
+**(2)**
 
 $$
 \Gamma_2(\alpha,\beta)=
@@ -54,7 +57,6 @@ r/2, & 0\le\alpha\le\beta<1,\\
 r/(3-\beta), & \alpha=1,\ 0\le\beta<1,\\
 r/R_*, & 0\le\beta<\alpha<1.
 \end{cases}
-\tag{2}
 $$
 
 The lower bounds hold for every pair of finite capacities and every tie rule. For each curvature pair, a sequence of finite instances approaches the corresponding bound under every tie rule. The positive-gain construction uses capacity ratios tending to infinity. The result concerns the infimum over variable capacities. The sharp ratio for a prescribed finite capacity pair or capacity ratio is a separate question.
@@ -80,28 +82,31 @@ $$
 
 Diminishing marginals and the curvature bound give
 
+**(3)**
+
 ```math
 0\le L_{t+1}-L_t
 =\Delta_{s_{t+1}}f(S_t)-\Delta_{s_{t+1}}f(S_t\cup D)
 \le \alpha a_{t+1}\quad(0\le t\lt m),\qquad 0\le L\le\alpha W.
-\tag{3}
 ```
 
 For the last inequality, add $D$ in the same order from $S_m$ and from the empty assignment. Each marginal in the first sequence is at least $q$ times the corresponding marginal in the second sequence.
 
 For each action of $P$ whose element is already assigned at $S_t$, record its $f$- and $g$-marginals just before that element was assigned. For every other action of $P$, record the two marginals at $S_t$. Denote the sums by $X_t,Y_t$, respectively. For $0\le t<m$, greedy and the singleton bounds give
 
+**(4)**
+
 $$
 X_t+Y_t\le H_t+(2m-t)a_{t+1},\qquad
 qF\le X_t,\qquad G_P\le Y_t .
-\tag{4}
 $$
 
 The first bound charges at most one already assigned element per step. For the second, use $F\le\sum_{o\in P} f_o$. To keep track of the loss $L_t$, we also use
 
+**(5)**
+
 $$
 F\le X_t+\alpha f(S_t)-L_t.
-\tag{5}
 $$
 
 To prove (5), start with $`D\cup P`$. At step $`i\le t`$, retain $`s_i`$ if the hybrid assignment already contains it. Otherwise remove the action of $`P`$ on that element, if any, and insert $`s_i`$. Before any removal the rest of the hybrid assignment contains $`S_{i-1}`$. The $`f`$-loss of removing the action is therefore at most its recorded $`f`$-marginal. Each insertion has $`f`$-gain at least $`q\,\Delta_{s_i}f(S_{i-1})`$. The final hybrid consists of $`D\cup S_t`$ and the surviving actions of $`P`$ on unassigned elements. Their combined gain over $`D\cup S_t`$ is at most the sum of their $`f`$-marginals at $`S_t`$. Also, $`f(S_t\mid D)=f(S_t)-L_t`$. Summing the changes, and observing that the $`f`$-marginals of the retained actions also appear in $`X_t`$, proves (5). The hybrid at every step is legal, and its value is defined regardless of its label counts.
@@ -114,9 +119,10 @@ k_0=\min\{F,H-L/\alpha\},\qquad C=F+G_P.
 
 From (4) and (5), $`F-X_t\le\alpha\min\{H_t,k_0\}`$. Consequently
 
+**(6)**
+
 ```math
 C\le H_t+(2m-t)a_{t+1}+\alpha\min\{H_t,k_0\}.
-\tag{6}
 ```
 
 The assumption of a positive optimum gives $H>0$. Otherwise the first greedy marginal is zero, all singletons have zero value, and the bounds on both components imply that $h$ is identically zero. Since $0\le k_0\le H$, choose the unique $\theta$ with $k_0/H=I/J$, and put $\lambda=H/J$. The continuous ratio $I/J$ strictly increases from 0 to 1 because $I$ strictly increases, $Q$ strictly decreases, $I(0)=Q(1)=0$, and $J=I+Q$ is always positive.
@@ -131,19 +137,21 @@ After any time interval of length $v$ along the nondecreasing solution, its deri
 
 For $C=2\lambda$, the solution in the $x$-coordinate is $y(x)=\lambda I(x)$ up to $\theta$. It reaches $k_0$ there and then has constant derivative $\lambda w(\theta)$ with respect to $x$. Its value at $x=1$ is $\lambda J=H$. The endpoint strictly increases with $C$, by comparison for this scalar Lipschitz equation. Thus $C\le2\lambda$. As $F\ge k_0=\lambda I$ and $L\le\alpha(H-k_0)$, we have
 
+**(7)**
+
 $$
 rF+G_P\le\lambda(2-\beta I),\qquad
 L\le\alpha\lambda Q.
-\tag{7}
 $$
 
 ## 3. The gain after the first label fills
 
 We prove the finite-instance bound
 
+**(8)**
+
 ```math
 T\ge\int_0^1\max\{qW+G_D,(W-L+G_D)e^{-\alpha x}\}\,dx.
-\tag{8}
 ```
 
 After some of the last $d$ steps, let $Z$ be their total gain and $X$ the part contributed by actions in $D$. Let $c$ be the number of these matched actions, $u$ the number of steps left, and $K=d-c\ge u$. Define
@@ -276,10 +284,11 @@ For sufficiently large $n$, the first $n$ greedy steps are the same as in the ze
 
 The assignment of all main comparison actions together with all new comparison actions is feasible. Their covered resources are mutually disjoint. The total shared weight assigned to the main comparison actions is $\alpha\sum_{i=1}^p l_i$, so their coverage value is $\sum_{i=1}^p l_i$ and their total complementarity weight is $2n-\sum_{i=1}^p l_i$. Writing $I_p=\sum_{i=1}^p l_i$ and $V_n$ for the comparison assignment's value, and using the maximum complementarity weight of 1, we have
 
+**(9)**
+
 $$
 rV_n=2n-\beta(I_p+1)+rnz_n,\qquad
 h(S)=I_p+(n-p)l+n\varepsilon_n+\sum_{j=0}^{d-1}(y_j+\eta_n).
-\tag{9}
 $$
 
 For the zero-gain version use $z_n=0$ and omit the final sum. Taking logarithms in the product for $l_i$ gives $l_i=(1-(i-1)/(2n))^\alpha+O(1/n)$, uniformly over the prefix. Hence $I_p/n\to I$ and $Q_n\to Q$. For positive $z$,
@@ -316,10 +325,11 @@ On this interval $\Psi$ strictly increases from $q$ to $c_\alpha$. Beyond it, $\
 
 Subtract $R$ times the denominator in (1) from the numerator and maximize over $z$. For $z\le Q$ the $z$-dependent part is $(r-Rq)z$, which is nondecreasing. For $z\ge Q>0$ its derivative is $r-R\Psi(s)$. Thus a maximizing choice is $z=\alpha Q/(1-s(R))$. As $\alpha\Phi'(s)=1-q/s$, substitution gives maximum contribution $(R-K(R))Q$. If $Q=0$, the maximum contribution is zero since $R c_\alpha>r$. Consequently $R_*$ is the unique solution in $(M,r/q)$ of
 
+**(10)**
+
 ```math
 \max_{0\le\theta\le1}
 \bigl\{2-(\beta+R)I(\theta)-K(R)Q(\theta)\bigr\}=0.
-\tag{10}
 ```
 
 The left side is continuous. Before elimination it is the maximum of affine functions of $`R`$ with slopes bounded above by $`-\min_\theta J(\theta)\lt 0`$, so it strictly decreases. At $`R=r/q`$, $`K=R\gt M`$, giving a strictly negative value. At $`R=M`$, $`K\lt M`$. For $`\beta\gt 0`$, the prefix quotient decreases as $`\theta`$ approaches 1 from the left, because $`I'=w`$ and $`J'(1)=0`$. A prefix maximizer therefore has $`Q\gt 0`$, giving strict positivity at $`R=M`$. For $`\beta=0`$, the prefix maximizer is $`\theta=1`$. The expression in braces has derivative $`(K-M)w(1)\lt 0`$ there, so moving left gives strict positivity in this case as well. To evaluate the maximization in (10), minimize $`(\beta+R)I+KQ`$. Its derivative has the sign of $`\beta+R-K[1+\alpha(1-\theta)/(2-\theta)]`$, which increases with $`\theta`$. The minimum occurs at an endpoint or at the unique interior stationary point. At $`R=R_*`$ in the positive-tail regime, $`K(R_*)\lt R_*`$, so the derivative is positive at $`\theta=1`$. The maximizing parameter $`\theta_*\lt 1`$ is unique and $`Q(\theta_*)\gt 0`$. The associated parameter $`z_*=\alpha Q(\theta_*)/[1-s(R_*)]\gt Q(\theta_*)`$ is also unique.
@@ -345,9 +355,10 @@ The loss $L$ must also be a positive fraction. The exponential branch in (8) giv
 
 For $\beta<1$, a short exchange argument gives the bound
 
+**(11)**
+
 $$
 r h(O)\le [2+(\alpha-\beta)_+]h(S).
-\tag{11}
 $$
 
 Maintain a feasible hybrid assignment containing the current greedy prefix, starting from $O$. At a greedy step, retain the chosen action if it is already in the hybrid. Otherwise delete a conflicting action on the same element if present, delete an additional action outside the prefix on the chosen label if its capacity is still full, and insert the greedy action. The greedy action is feasible for the prefix, so such a deletion is possible. By maximality of the final greedy assignment no action outside it remains in the final hybrid.

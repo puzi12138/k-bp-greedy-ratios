@@ -12,9 +12,10 @@ s=\left\lceil\frac{(2+\beta)(1+\alpha)}q\right\rceil.
 
 对每个整数 $`n\gt s`$，其精确有限比给出极限的双边界。
 
+**(1)**
+
 ```math
 \boxed{(1-s/n)\Gamma_{N,n}\ \le\ \gamma_N^{\rm eq}\ \le\ \Gamma_{N,n}.}
-\tag{1}
 ```
 
 区间宽度至多为 $`rs/[n(2-\beta/(kn))]`$，因而也至多为 $`rs/[n(2-\beta)]`$。误差常数可取为与 $`N`$ 无关。用有限有序切割公式计算一个指定整数容量的比值，即可得到 (1) 的两个端点。[有限有序切割公式](three-ordered-profiles.zh-CN.md)
@@ -23,6 +24,8 @@ s=\left\lceil\frac{(2+\beta)(1+\alpha)}q\right\rceil.
 
 在 $`\lceil N/2\rceil`$ 个阶段中，每段取 $`n`$ 个行档，价格 $`b_i`$ 非负且非增。每档 $`i`$ 有一个质量 $`c_o=1`$、截止于 $`d_o=i`$ 的比较组。前 $`k`$ 段的段末另有一个质量 $`c_o=n`$ 的组。记组 $`o`$ 的两项单点值之和分别为 $`X_o,Y_o`$，第 $`i`$ 行与该组的共享覆盖为 $`w_{io}`$。这些量均非负。档末规划在以下约束下最大化 $`V=\sum_o(rX_o+Y_o)`$。
 
+**(2)**
+
 ```math
 \begin{gathered}
 \sum_i b_i=1,\qquad
@@ -30,7 +33,6 @@ w_{io}=0\quad(i\gt d_o),\qquad
 \sum_o w_{io}\le\alpha b_i,\qquad
 \sum_i w_{io}\le\alpha X_o,\\ X_o+Y_o-\sum_{t\le i}w_{to}\le c_o b_i\qquad(i\le d_o).
 \end{gathered}
-\tag{2}
 ```
 
 时间分档定理给出 $`R=\max V\ge r/\gamma_N^{\rm eq}`$。(2) 使行价、共享量和单点值均有界，最大值可取到。首段各行价格取 $`1/n`$，在首段截止的 $`2n`$ 个比较动作的互补单点值各取 $`1/n`$，其余权重取零，即得到 $`R\ge2`$。[时间分档定理](../k-bp-fixed-n-directions/time.zh-CN.md)
@@ -41,9 +43,10 @@ w_{io}=0\quad(i\gt d_o),\qquad
 
 根据 (2) 及 $`r\le1`$，每个删去组的有效比较价值至多为其截止价加所获共享。每个保留组损失的价值至多为它失去的共享。这两笔损失使用互不重叠的共享量，总共享至多为 $`\alpha H_0`$。保留的有效比较价值 $`V_1`$ 满足
 
+**(3)**
+
 ```math
 V_1\ge R-(1+\alpha)H_0=R H_1+(R-1-\alpha)H_0.
-\tag{3}
 ```
 
 有 $`H_1\gt 0`$。若 $`H_1=0`$，保留行的价格和供给均为零，各档末报价约束迫使保留单点值全部为零，这与 (3) 及 $`R\ge2\gt 1+\alpha`$ 矛盾。
@@ -54,9 +57,10 @@ V_1\ge R-(1+\alpha)H_0=R H_1+(R-1-\alpha)H_0.
 
 记新总价为 $`H'`$，取 $`A=n/(n-s)`$。设 $`D=\lceil N/2\rceil n`$，顺延价格增加 $`c-a_D\le c`$。原价格非增也给出 $`H_0\ge s a_1`$。因此
 
+**(4)**
+
 ```math
 H'\le A H_1+c,\qquad H_0\ge s a_1.
-\tag{4}
 ```
 
 ## 在指定整数容量上实现
@@ -65,9 +69,10 @@ H'\le A H_1+c,\qquad H_0\ge s a_1.
 
 函数 $`(R-1-\alpha)/(R+\beta)`$ 在 $`R\ge2`$ 时递增且至少为 $`q/(2+\beta)`$。由 $`s`$ 的定义及 (4)，有 $`(R-1-\alpha)H_0\ge(R+\beta)c`$。结合 (3) 及 $`A\ge1`$ 得
 
+**(5)**
+
 ```math
 V_1-\beta c\ge R H_1+R c\ge R H'/A.
-\tag{5}
 ```
 
 于是 $`r/\Gamma_{N,n}\ge R/A`$，而 $`R\ge r/\gamma_N^{\rm eq}`$。这给出 (1) 的第一侧。另一侧由整数射线定理 $`\gamma_N^{\rm eq}=\inf_{\ell\ge1}\Gamma_{N,\ell}`$ 得到。[容量方向极限定理，第 3 节](../k-bp-capacity-proportions.zh-CN.md)

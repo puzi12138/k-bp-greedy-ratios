@@ -25,11 +25,12 @@ Let $`\mathcal P`$ be the five rows of prices $`(x,y,z)`$ and sharing totals $`w
 
 Then
 
+**(1)**
+
 ```math
 \Gamma_{3,2}
 =\frac{r}{\displaystyle\max_{(x,y,z,w)\in\mathcal P}
        \left(1+\frac{2x-\beta+\mu w}{1+x+y+z}\right)} .
-\tag{1}
 ```
 
 The bound holds for every tie rule. For each choice of curvatures in the stated range, instances with strict greedy choices approach the bound with both curvatures held fixed. The other parts of the curvature square were established previously. The ratio is zero if $`\beta=1`$, it is $`r/(2-\beta/2)`$ if $`\alpha\le\beta\lt 1`$, and it is $`r/(2+r-\beta/2)`$ if $`\alpha=1`$ and $`\beta\lt 1`$. [Three-label curvature boundary proof](k-bp-three-two-level.md#6-curvature-boundaries)
@@ -68,24 +69,27 @@ D=\alpha(1+x).
 
 The separate terms in $`m`$ give the bounds
 
+**(2)**
+
 ```math
 W\le U+kT,\qquad W\le V+kT-y/q,\qquad W\le D+2y-T.
-\tag{2}
 ```
 
 For the first bound, use $`m(1,x)\le1-x`$ and cap all terms with the last two prices by $`k`$ times their prices in both $`W_1`$ and $`W_2`$. For the second bound use $`m(1,x)\le1-x`$, $`m(1,y)\le1-y`$, $`m(x,y)\le x-y`$, and cap the terms with $`z`$ by $`kz`$. The third follows from $`m(y,z)\le y-z`$. Averaging the last two bounds with weights $`2q/(1+2q)`$ and $`1/(1+2q)`$ cancels $`y`$, so that
 
+**(3)**
+
 ```math
 W\le \widehat W(x,T)=
  \min\left\{U+kT,\frac{D+2qV+(1-2q)T}{1+2q}\right\}.
-\tag{3}
 ```
 
 The lines in (3) intersect at
 
+**(4)**
+
 ```math
 T_\ast(x)=q\bigl[D+2qV-(1+2q)U\bigr]\ge0 .
-\tag{4}
 ```
 
 Indeed $`D\ge U`$ and $`V\ge U`$ on $`[0,1]`$. The slope of the first line exceeds that of the second by $`1/[q(1+2q)]`$. Thus the first line applies on $`[0,T_\ast]`$, and the second applies on $`[T_\ast,\infty)`$.
@@ -96,10 +100,11 @@ At $`T=0`$ the numerator uses $`U`$. The only break of $`U`$ is at $`x=A`$, so t
 
 The remaining five pairs $`(x,T)`$ are
 
+**(5)**
+
 ```math
 (1,0),\quad (A,0),\quad (1,2q),\quad
 (A,q(1+q)A),\quad (L,q+z_L).
-\tag{5}
 ```
 
 These are exactly the table's five choices after keeping only $`x`$ and $`T=y+z`$.

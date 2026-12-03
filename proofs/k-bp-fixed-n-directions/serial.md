@@ -8,29 +8,34 @@ For a permutation $`\pi`$ of the labels write $`c_i=C_{\pi_i}`$ and $`S_i=\sum_{
 
 Let $`i`$ be the stage containing step $`D`$. Put $`m=S_{i-1}`$, $`c=c_i`$, $`F=P-S_i`$, and $`K=P-2m`$. Then $`K>0`$, and
 
+**(S1)**
+
 ```math
 t=\min(c,K),\qquad u=K-t,\qquad D=m+t.
-\tag{S1}
 ```
 
 Here $`t`$ counts the step entries of the last retained stage and $`u`$ counts its extra entries. Call $`\pi`$ admissible if
 
+**(S2)**
+
 ```math
 F\ge t\quad\text{when }t\lt c,\qquad
 F\ge c-1\quad\text{when }t=c.
-\tag{S2}
 ```
 
 The second condition allows the saturation step to contribute an independent comparison action on the current label.
 
 For a fixed list $`d=(d_1,\ldots,d_P)`$, define $`R_\pi`$ as the maximum of
 
+**(S3)**
+
 ```math
 r\sum_{o=1}^P x_o+\sum_{o=1}^P y_o-\beta z
-\tag{S3}
 ```
 
 over nonnegative prices $`b_1,\ldots,b_D`$, coverage singletons $`x_o`$, complementarity singletons $`y_o`$, a variable $`z`$, and weights $`w_{ho}`$ for $`1\le h<d_o`$. Impose
+
+**(S4)**
 
 ```math
 \begin{aligned}
@@ -40,17 +45,17 @@ over nonnegative prices $`b_1,\ldots,b_D`$, coverage singletons $`x_o`$, complem
 &x_o+y_o-\sum_{h\lt j}w_{ho}\le b_j
        \qquad(1\le j\le d_o,\ 1\le o\le P).
 \end{aligned}
-\tag{S4}
 ```
 
 Here $`z\le1`$ is harmless because $`x_o+y_o\le b_1\le1`$. All variables are bounded by one. The feasible set is closed, and positive modular values give a positive objective, so the maximum exists. There are $`O(PD)`$ variables and constraints.
 
 **Theorem.** For every positive integer capacity vector,
 
+**(S5)**
+
 ```math
 \max_{\pi\ {\rm admissible}}R_\pi
 \ \le\ \frac r{\Gamma(C)}\ \le\ \max_{\pi}R_\pi .
-\tag{S5}
 ```
 
 If a permutation maximizing $`R_\pi`$ is admissible, the right-hand side is exact using at most $`N!`$ linear programs. This includes capacity vectors for which every permutation is admissible. Each comparison action in the realizing instances lies outside the greedy assignment. In the exact cases the ratio infimum is approached by instances with the original capacities, the prescribed actual curvatures, and strict greedy choices.
@@ -61,9 +66,10 @@ In an arbitrary $`P`$-step greedy path let $`\pi`$ be the order in which labels 
 
 For each comparison action the last feasible step is the earlier of the step occupying its element and the step filling its label. Give an element that greedy never occupies occupation time $`P+1`$. Feasibility is tested just before each step, so an action can compete on the step that occupies its element or fills its label. By the end of step $`v`$, at most $`v`$ comparison elements have been occupied. Saturated labels contribute at most $`\sum_{i:S_i\le v}c_i`$ additional comparison actions. The number of comparison deadlines at or before $`v`$ is thus at most
 
+**(S6)**
+
 ```math
 \min\left(P,\,v+\sum_{i:S_i\le v}c_i\right).
-\tag{S6}
 ```
 
 This is exactly the number of serial deadlines at or before $`v`$. On sorting both lists, each serial deadline is at most the corresponding actual deadline.
@@ -74,9 +80,10 @@ Take $`y_o=g(\{o\})`$. Residual coverage plus $`y_o`$ is nonincreasing and at ev
 
 To bound the comparison's supermodular value, expand $`g(O)`$ by first adding an action of largest singleton $`z^0=\max_o y_o`$. Its first marginal is $`z^0`$, and the marginal of every later action is at most $`y_o/r`$. Hence
 
+**(S7)**
+
 ```math
 r h(O)\le r\sum_o x_o+\sum_o y_o-\beta z^0.
-\tag{S7}
 ```
 
 This bound uses all comparison actions, including those common to the original greedy path. By construction $`0<H_0=\sum_{h\le D}b_h^0\le1`$. Divide the quantities by $`H_0`$ to obtain a feasible point of (S4). The resulting objective is at least $`r h(O)/H_0\ge r h(O)`$, as required for the upper bound on $`r/\Gamma(C)`$ in (S5).
@@ -99,9 +106,10 @@ Take any feasible point of (S4) and use the assignment just described. Give gree
 
 Put a weight $`y_o`$ on comparison action $`o`$, and weight zero on all other actions. For the complementary component use
 
+**(S8)**
+
 ```math
 g(X)=\frac{\sum_{a\in X} y_a-\beta\max_{a\in X}y_a}{r}
-\tag{S8}
 ```
 
 with the empty maximum set to zero. Its marginals increase and range from the action's singleton $`y_a`$ to $`y_a/r`$, giving $`g`$-curvature at most $`\beta`$. Along the greedy path no comparison action is selected, and its marginal from (S8) equals its singleton. Thus all comparisons at step $`j\le D`$ are bounded by $`b_j`$ by (S4). A future greedy row has price at most $`b_j`$. Give all remaining greedy rows after $`D`$ zero price. By then every comparison action has lost feasibility. The greedy value is one, and $`r`$ times the comparison value is the objective (S3) at a maximizing point with $`z=\max_o y_o`$.
@@ -122,10 +130,11 @@ For $`C=(1,1,1)`$ the serial deadlines are $`(1,1,2)`$. In (S4), the first two c
 
 For the column with deadline two, write $`a=x+y`$. In the range $`0\le\beta<\alpha<1`$, the best choice is $`a=\min(b_1,b_2/q)`$ and $`x=(a-b_2)_+/\alpha`$. Indeed minimal coverage suffices to pay the needed loss and maximizes $`r x+y=a-\beta x`$. For $`s=b_2/b_1`$, the resulting coefficient is fractional linear on each of $`[0,q]`$ and $`[q,1]`$. It is decreasing on $`[q,1]`$, because its derivative there has the sign of $`2\beta/\alpha+\beta-3<0`$. Only $`s=0,q`$ need be considered. Therefore
 
+**(S9)**
+
 ```math
 \Gamma(1,1,1)=
 \frac{r}{\max\bigl\{2-\beta,\,(3-2\beta)/(2-\alpha)\bigr\}}.
-\tag{S9}
 ```
 
 For $`(\alpha,\beta)=(0.9,0.2)`$, this gives $`22/65`$.

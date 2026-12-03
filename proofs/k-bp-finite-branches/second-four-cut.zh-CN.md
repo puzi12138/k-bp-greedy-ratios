@@ -14,16 +14,19 @@
 
 定义价格及其分段总价
 
+**(1)**
+
 ```math
 \begin{gathered}
 w=1-\frac{\alpha}{2n-1},\qquad
 U=qw,\qquad Z=U\left(1-\frac{\alpha}{n-1}\right),\\ H_0=1+(n-1)w,\qquad T=(n-\alpha)U,\qquad
 R=\frac{2n-2\beta+(r/q)T}{H_0+T}.
 \end{gathered}
-\tag{1}
 ```
 
 四个切割的权重及中间坐标的余量如下。
+
+**(2)**
 
 ```math
 \begin{gathered}
@@ -31,21 +34,23 @@ v_D=r-qR,\qquad v_C=nqv_D,\\ v_A=\frac{R-1+\beta-\alpha\mu}{2n-1-\alpha},\qquad
 v_B=\mu-v_A-v_C-v_D,\\ s_j=\frac{\beta}{\alpha}(2n-j)-R(n-j)
        +v_D[2n-j+\alpha(n-j)] (2\le j\lt n).
 \end{gathered}
-\tag{2}
 ```
 
 **定理。** 有 $`R_3\ge R`$，且
+
+**(3)**
 
 ```math
 R_3=R
 \quad\Longleftrightarrow\quad
 v_A,v_B,v_C,v_D\ge0\ \text{ and }\ s_j\ge0\quad(2\le j\lt n).
-\tag{3}
 ```
 
 当 $`n=2`$ 时无须检查余量。当 $`n\ge3`$ 时，因 $`s_j`$ 对 $`j`$ 仿射，只需检查 $`s_2,s_{n-1}`$。固定 $`n,\alpha`$ 后，(3) 的全部判据都对 $`\beta`$ 仿射。判据成立时，每种平局规则均有 $`r/R`$ 的保证。保持容量与实际曲率的严格贪心实例可逼近此值。
 
 在两档价格的曲率门槛以下仍有一个正长度的参数区间。令
+
+**(4)**
 
 ```math
 h_0=\frac{n-1}{2n-1},\qquad
@@ -53,7 +58,6 @@ h_1=\frac{n-2}{2n-2},\qquad
 \alpha_-=\frac{n}{n+2-h_0},\qquad
 \alpha_+=\frac{n}{n+1},\qquad
 \beta_*=\frac{H_0-2nq}{H_0-2q}.
-\tag{4}
 ```
 
 对每个 $`\alpha\in(\alpha_-,\alpha_+)`$，有 $`0\lt \beta_*\lt \alpha`$，且 (3) 在 $`\beta_*`$ 和紧邻其左侧的一个区间成立。在该左区间，三标签精确保证严格低于相同容量和曲率下的两标签保证。在 $`0\lt \alpha\lt \alpha_+`$ 内，等式区域的 $`\alpha`$ 轴投影恰为 $`[\alpha_-,\alpha_+)`$。在 $`\alpha_-`$ 处只有 $`\beta_*`$ 满足判据。两档价格达到最坏比要求 $`\alpha\ge\alpha_+`$。[已发表的两档判据第 4 节](../k-bp-three-two-level.zh-CN.md)
@@ -62,17 +66,20 @@ h_1=\frac{n-2}{2n-2},\qquad
 
 有限截止表中，步骤 $`j=1,\dots,2n`$ 各有一个比较列到期，第 $`n`$ 步另有 $`n`$ 个。第 $`j`$ 步的到期列数及累计到期列数分别为 $`a_j=1+n\mathbf 1_{\{j=n\}}`$ 和 $`M(j)=j+n\mathbf 1_{\{j\ge n\}}`$。比较动作在其截止步仍可竞争。每行只能向截止更晚的列提供共享覆盖。对非增价格 $`b_1=1,\ldots,b_{2n}\ge0`$，令 $`b_{2n+1}=0`$、$`u_j=b_j-b_{j+1}`$、$`H=\sum_j b_j`$、$`B_{\rm tot}=\sum_j a_j b_j`$。固定价格的有效比较值为
 
+**(5)**
+
 ```math
 V=B_{\rm tot}-\beta+\mu W,\qquad
 W=\min_{1\le e\le 2n} C_e,\qquad
 C_e=\alpha\sum_{h\lt e}b_h+
     \sum_{d\gt e}a_d\min\{b_e-b_d,\alpha b_d/q\}.
-\tag{5}
 ```
 
 截止定理给出 $`R_3=\max_b V/H`$。任意贪心轨迹都可提取有效的截止表，可行表也能用严格贪心实例逼近实现。式 (5) 用各列给定截止价所确定的高度区间，选择最低部分并分配共享覆盖。[有限截止定理](../k-bp-fixed-n-directions/serial.zh-CN.md) · [固定价格消元](../k-bp-three-two-level.zh-CN.md)
 
 切割 $`(e,k)`$ 对 $`e\lt d\le k`$ 使用最小值中的价格差项，对 $`d\gt k`$ 使用列预算项，给出线性上界 $`T_{e,k}\cdot u`$。记 $`z_+=\max(z,0)`$，则
+
+**(6)**
 
 ```math
 T_{e,k;j}=
@@ -81,17 +88,17 @@ T_{e,k;j}=
 \end{cases}
 \qquad
 W=\min_{1\le e\le k\le2n}T_{e,k}\cdot u .
-\tag{6}
 ```
 
 价格差项在 $`b_d\ge qb_e`$ 时取到最小值，允许阈值处两项同时取等。这说明 (6) 的等式成立。[有序切割公式](three-ordered-profiles.zh-CN.md)
 
 考虑价格向量
 
+**(7)**
+
 ```math
 b^*=(1,\underbrace{w,\ldots,w}_{n-1},
              U,\underbrace{Z,\ldots,Z}_{n-1}).
-\tag{7}
 ```
 
 有 $`q\lt w\lt 1`$ 和 $`U\gt Z\ge qU\gt 0`$。在 $`e=1`$ 处，早列对 (5) 的后项贡献 $`(2n-1)(1-w)=\alpha`$，晚列取列预算项。在 $`e=2`$ 处，首行已提供 $`\alpha`$，且第一个尾价 $`U=qw`$ 恰等于切换阈值。因此 $`C_1=C_2=\alpha+(\alpha/q)T`$，线性切割 $`A=(1,n)`$、$`B=(2,n)`$、$`C=(2,n+1)`$ 取等。对 $`3\le e\le n`$，切割多出 $`\alpha(e-2)w`$。
@@ -110,10 +117,11 @@ b^*=(1,\underbrace{w,\ldots,w}_{n-1},
 
 用 (2) 的 $`v_A,v_B,v_C,v_D`$，其和为 $`\mu`$。当它们非负时，(6) 对任一价格向量给出
 
+**(8)**
+
 ```math
 RH-V\ge \sum_{j=1}^{2n}\widehat s_j u_j,\qquad
 \widehat s_j=Rj-M(j)+\beta-\sum_{i\in\{A,B,C,D\}}v_i T_{i;j}.
-\tag{8}
 ```
 
 坐标 $`1`$ 上，四个切割的系数分别为 $`2n-1,\alpha,\alpha,\alpha`$，由 $`\widehat s_1=0`$ 得到 $`v_A`$。在 $`j=n+1,\dots,2n`$ 上，前三割斜率为 $`\alpha/q`$，第四割斜率为 $`-1`$。由余量的斜率为零得到 $`v_D=r-qR`$。从 $`j=n`$ 到 $`j=n+1`$ 四个切割分别增加 $`\alpha/q,\alpha/q,-1,n-1`$，由两处余量相等得到 $`v_C=nqv_D`$。价格表 (7) 在四个切割上均取等，且 $`V=RH`$。其正价格差位于 $`1,n,n+1,2n`$，故 (8) 在 (7) 处的等式迫使 $`\widehat s_n=\cdots=\widehat s_{2n}=0`$。
@@ -126,9 +134,10 @@ RH-V\ge \sum_{j=1}^{2n}\widehat s_j u_j,\qquad
 
 若 $`n=2`$，价格表 (7) 的两个额外紧切割是 $`E=(3,3)`$ 与 $`F=(4,4)`$，其全坐标向量满足
 
+**(9)**
+
 ```math
 T_E=qT_B+\alpha T_C,\qquad T_F=\alpha T_D+qT_E .
-\tag{9}
 ```
 
 所以可把这两个切割的权重重新分配给选定的四个切割，并保留各处余量。四个价格差都为正，同一组方程仍唯一确定 (2)。这证明了必要性，且判据失败时有 $`R_3\gt R`$。
@@ -137,12 +146,13 @@ T_E=qT_B+\alpha T_C,\qquad T_F=\alpha T_D+qT_E .
 
 设早段单独的系数为 $`P(\beta)=(2n-2\beta)/H_0`$。解 $`P(\beta)=r/q`$ 得 $`\beta_*`$，且
 
+**(10)**
+
 ```math
 \frac{\beta_*}{P(\beta_*)}=\frac{H_0-2nq}{2(n-1)},\qquad
 \alpha h_1\lt \frac{\beta_*}{P(\beta_*)}\lt \alpha h_0
 \quad\Longleftrightarrow\quad
 \alpha_-\lt \alpha\lt \alpha_+ .
-\tag{10}
 ```
 
 由 $`H_0=n-\alpha h_0`$，(10) 两侧的不等式分别化为 $`\alpha(n+2-h_0)\gt n`$ 与 $`\alpha(n+1)\lt n`$。在所述范围内，$`H_0-2nq\gt 0`$ 且 $`H_0\lt 2n-2\alpha`$，所以 $`0\lt \beta_*\lt \alpha`$。又 $`h_0\lt 1`$，故 $`\alpha`$ 区间非空。
@@ -153,22 +163,24 @@ T_E=qT_B+\alpha T_C,\qquad T_F=\alpha T_D+qT_E .
 
 为确定投影左端，先由 $`v_D\ge0`$ 得 $`\beta\le\beta_*`$。当 $`n=2`$ 时，$`\alpha\lt \alpha_-`$ 即有 $`\beta_*\lt 0`$，故无法取等。对 $`n\ge3`$，记 $`c_R=-\partial_\beta R=(2+T/q)/(H_0+T)`$、$`c_D=-\partial_\beta v_D=(H_0-2q)/(H_0+T)`$。有 $`0\lt c_D\lt 1`$，下列第一式给出 $`c_R\gt \alpha`$。
 
+**(10a)**
+
 ```math
 \begin{gathered}
 (H_0+T)(c_R-\alpha)=2-\alpha+wq(nq+\alpha^2)\gt 0,\\ \partial_\beta s_2=(2n-2)(1/\alpha-c_D)+(n-2)(c_R-\alpha c_D)\gt 0 .
 \end{gathered}
-\tag{10a}
 ```
 
 若 $`\alpha\lt \alpha_-`$ 且 $`\beta_*\ge0`$，由 (10) 得 $`s_2(\beta_*)\lt 0`$，故所有 $`\beta\le\beta_*`$ 均失败。在 $`\alpha=\alpha_-`$、$`\beta=\beta_*`$ 处，两项早割权为正，两项尾相关割权为零。对 $`n\ge3`$，(10) 给出 $`s_2=0`$ 且其余中间余量非负，$`s_2`$ 的严格递增性排除更小的 $`\beta`$。对 $`n=2`$，则由 $`\beta_*=0`$ 直接得到唯一性。
 
 例如 $`n=3,\alpha=7/10`$ 时，(3) 给出的完整区间与系数为
 
+**(11)**
+
 ```math
 \frac{12789}{45317}\le\beta\le\frac{23}{53},
 \qquad
 R_3=\frac{39890-19890\beta}{16567}.
-\tag{11}
 ```
 
 左端由 $`s_2=0`$ 决定，右端的 $`v_D=v_C=0`$。[有序切割通用枚举](three-ordered-profiles.zh-CN.md)

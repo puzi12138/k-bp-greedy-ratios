@@ -6,19 +6,21 @@ Fix $`N\ge2`$, a positive real capacity direction $`p=(p_1,\ldots,p_N)`$, and ac
 
 Set
 
+**(A1)**
+
 ```math
 M=\frac{2r+(1+\alpha)q}{q^2 p_{\min}}.
-\tag{A1}
 ```
 
 The supremum defining $`R(p)`$ is unchanged if one imposes $`H=1`$ and restricts all prices to $`[0,M]`$. For $`\eta>0`$, let $`B=\lceil M/\eta\rceil`$, and use the $`B`$ prices $`\eta,2\eta,\ldots,B\eta`$ in decreasing order. Denote the resulting grid coefficient by $`R^{\rm ar}_\eta(p)`$. Then
+
+**(A2)**
 
 ```math
 R^{\rm ar}_\eta(p)\le R(p)\le(1+P\eta)R^{\rm ar}_\eta(p),
 \qquad
 \frac{r}{(1+P\eta)R^{\rm ar}_\eta(p)}
 \le\gamma(p)\le\frac{r}{R^{\rm ar}_\eta(p)}.
-\tag{A2}
 ```
 
 The interval has width at most $`rP\eta/2`$. A predetermined $`O_{p,\alpha,\beta}(1/\varepsilon)`$ price levels therefore suffice for absolute error $`\varepsilon`$.
@@ -31,40 +33,44 @@ Choose a feasible profile with $`H=1`$ and $`R_0=V\ge2`$. Use the cumulative bud
 
 For each surviving column, remove from its loss the share it received from the deleted rows. The ordinary and common demand formulas reduce its required share by at least that amount until the requirement reaches zero. Every retained boundary had already received the deleted share. The surviving allocation therefore still pays all demands. Each deleted comparison column has its own row's deadline price, since no label fills in the deleted prefix. Its effective value is at most its deadline price plus its allocated loss. The decreases in surviving comparison value are at most their removed shares. All lost shares use the deleted row budget, at most $`\alpha x`$. Thus the retained effective comparison value satisfies
 
+**(A3)**
+
 ```math
 V'\ge R_0-(1+\alpha)x.
-\tag{A3}
 ```
 
 In particular $`V'>0`$. If $`H'=0`$, every retained row of positive mass has price zero, and all surviving comparison deadlines have price zero. The curvature constraint would force their losses and effective values to zero. Thus $`H'>0`$.
 
 For each label $`a`$ restore its deleted mass $`\delta_a`$ as rows with no paired comparison at its last retained occupied level. The existing deadlines remain valid. Every retained row on label $`a`$ costs at least the price of that last level. The total restored greedy cost $`H_{\rm add}`$ obeys
 
+**(A4)**
+
 ```math
 H_{\rm add}\le H'\sum_a\frac{\delta_a}{p_a-\delta_a}
 \le H'\frac{t}{p_{\min}-t}
 \le\frac{(1-x)x}{T p_{\min}-x}
 \le\frac{x}{T p_{\min}}.
-\tag{A4}
 ```
 
 The last inequality follows from $`T p_{\min}\ge1`$. Since $`R_0\ge2`$, we have $`R_0/(T p_{\min})\le R_0-1-\alpha`$. Equations (A3) and (A4) give $`V'\ge R_0(H'+H_{\rm add})`$.
 
 Let $`H''=H'+H_{\rm add}`$. The bound $`t\le1/T`$ in (A4) gives $`H'\ge (1-q/2)H''`$. Applying $`V'\le U H''`$ to (A3) yields
 
+**(A5)**
+
 ```math
 R_0-1-\alpha\le U H''-(1+\alpha)H'
 \le [r+(1+\alpha)q/2]H''.
-\tag{A5}
 ```
 
 Since $`R_0-1-\alpha\ge q`$, rescaling the restored profile to $`H=1`$ gives maximum price at most $`T[r+(1+\alpha)q/2]/q=M`$. The coefficient has weakly increased. Choosing such profiles with $`R_0`$ tending to $`R(p)`$ proves the restriction.
 
 A verified coefficient lower bound $`R_*\ge2`$ can reduce the cap if $`R_*<R(p)`$ or a feasible profile attains $`R_*`$. Write $`d=R_*-1-\alpha`$ and take $`T=R_* /(d p_{\min})`$ in the same argument for $`R_0\ge R_*`$. Equation (A4) gives $`R_0H_{\rm add}\le(R_0-1-\alpha)x`$, and $`H'\ge(1-d/R_*)H''`$. Equation (A5) with $`d/R_*`$ in place of $`q/2`$ gives the cap
 
+**(A6)**
+
 ```math
 M_*=\frac{1}{p_{\min}}\left(\frac{U}{d}+\frac{r(1+\alpha)}{d^2}\right).
-\tag{A6}
 ```
 
 In each case the supremum is determined by profiles with $`R_0\ge R_*`$. At $`R_*=2`$ the cap is (A1).
