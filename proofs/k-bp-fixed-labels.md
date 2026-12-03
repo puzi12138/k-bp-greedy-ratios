@@ -74,6 +74,8 @@ Fix $`C=(C_1,\ldots,C_N)`$ and put $`T=\sum_j C_j`$. Choose a length-$`T`$ label
 
 Write $`\Gamma(C;\alpha,\beta)`$ for the worst ratio with capacities fixed to $`C`$. Let $`P(\pi)`$ be the maximum of the linear program in §2.2 for template $`\pi`$. Then
 
+**(LP)**
+
 ```math
 \begin{aligned}
 \Gamma(C;\alpha,\beta)
@@ -82,7 +84,6 @@ Write $`\Gamma(C;\alpha,\beta)`$ for the worst ratio with capacities fixed to $`
   \frac{1}{\displaystyle
   \max_{\substack{C\in\mathbb Z_{\gt 0}^{N},\ \sum_j C_j\le K\\\pi\in\Pi(C)}}P(\pi)} .
 \end{aligned}
-\tag{LP}
 ```
 
 For $`K\ge N`$ the second formula gives a nonincreasing sequence converging to the exact ratio. Each capacity cutoff gives a finite computation, and the formula itself gives no uniform bound on its truncation error.
@@ -91,19 +92,23 @@ For $`K\ge N`$ the second formula gives a nonincreasing sequence converging to t
 
 For the submodular component, give each active action $`a`$ a private resource of weight $`p_a\ge0`$. Whenever $`s_i\notin O`$ and the element of $`o\in O`$ has yet to be selected after step $`i`$, allow a separate resource shared only by $`s_i`$ and $`o`$. Its weight is another nonnegative variable. Let $`F(X)`$ be the total weight of resources covered by at least one action in $`X`$, and let $`v_a`$ be the sum of the shared weights incident to $`a`$. Impose
 
+**(2a)**
+
 ```math
 qv_a\le\alpha p_a.
-\tag{2a}
 ```
 
 For any prescribed $`X`$, $`F(X)`$ is a linear expression in the resource weights. Coverage has nonnegative diminishing marginals on the full action set, so its restriction to legal assignments is monotone $`N`$-submodular. By (2a) its marginals lie between $`qF(a)`$ and $`F(a)`$.
 
 For the supermodular component, give each action a modular weight $`M_a\ge0`$ and lengths $`e_a,x_{1a},\ldots,x_{Ta}\ge0`$ on $`T+1`$ disjoint intervals. The interval for $`e_a`$ lies outside the $`T`$ indexed intervals. Every action starts its coverage at the left endpoint of each interval. Set $`A_i=x_{i,s_i}`$ and impose
 
+**(2b)**
+
 ```math
-0\le x_{ia}\le A_i,\qquad x_{i,s_j}=0\quad(i\gt j),\qquad
-e_{s_j}=0,\qquad e_a+\sum_{i=1}^{T}x_{ia}\le\beta M_a.
-\tag{2b}
+\begin{aligned}
+&0\le x_{ia}\le A_i,\qquad x_{i,s_j}=0\quad(i\gt j),\\
+&e_{s_j}=0,\qquad e_a+\sum_{i=1}^{T}x_{ia}\le\beta M_a.
+\end{aligned}
 ```
 
 Define the second component by
@@ -121,9 +126,10 @@ g_t(a)=M_a-e_a-\sum_{i=t}^{T}x_{ia}.
 
 Write $`b_t(a)=F(S_{t-1}\cup\{a\})-F(S_{t-1})+g_t(a)`$. Impose $`\sum_t b_t(s_t)=1`$, and at step $`t`$ impose $`b_t(s_t)\ge b_t(a)`$ for each active action $`a`$ whose element is still free and whose label has room in $`S_{t-1}`$. Finally, introduce $`Z_0,Z_1,\ldots,Z_T\ge0`$ with $`Z_0\ge e_o`$ and $`Z_i\ge x_{io}`$ for every $`o\in O`$. Maximize
 
+**(2c)**
+
 ```math
 F(O)+\sum_{o\in O}M_o-Z_0-\sum_{i=1}^{T} Z_i.
-\tag{2c}
 ```
 
 The maximizing heights can be chosen as the respective maxima over $`O`$, so the objective is $`F(O)+G(O)`$. Each template has $`O(T^2)`$ variables and constraints. At the first step every active action is feasible, so its singleton value under $`F+G`$ is at most $`b_1(s_1)\le1`$. Thus all coverage weights are bounded and $`M_a\le1/r`$. The remaining length variables are bounded by (2b), and the heights can be bounded by $`\beta/r`$ without affecting the maximum. This bounds all variables on a closed feasible set. Taking equal positive modular weights on the active actions and rescaling gives a feasible point with comparison value one. In particular the maximum exists and $`P(\pi)\ge1`$.
@@ -222,22 +228,26 @@ Take positive integers $`m_1,\ldots,m_{N-1}`$, let $`t_0=0`$, $`t_j=\sum_{p=1}^j
 
 For $`a\in\mathcal A`$ let $`x_a,y_a\ge0`$ be its coverage and complementarity singleton values. For $`i\lt d(a)`$ let $`w_{ia}\ge0`$ be the weight shared between early greedy step $`i`$ and $`a`$. Set all other $`w_{ia}`$ to zero. Let $`W,G\ge0`$ be the total coverage and the sum of complementarity singleton values for the final-stage comparison actions. Let $`\ell_i\ge0`$ be the portion of $`W`$ covered at early step $`i`$ and set $`L=\sum_i\ell_i`$. The feasible region is
 
+**(C1)**
+
 ```math
 \begin{aligned}
 &\sum_{a\in\mathcal A}w_{ia}+\ell_i\le\alpha b_i &&(1\le i\le M),\\ &\sum_i w_{ia}\le\alpha x_a &&(a\in\mathcal A),\\ &x_a+y_a-\sum_{i\lt k}w_{ia}\le b_k &&(a\in\mathcal A,\ 1\le k\le d(a)),\\ &L\le\alpha W .
 \end{aligned}
-\tag{C1}
 ```
 
 Define
 
+**(C2)**
+
 ```math
 \mathcal T_\alpha(W,L,G)
 =\int_0^1\max\{qW+G,\,(W-L+G)e^{-\alpha u}\}\,du.
-\tag{C2}
 ```
 
 Then
+
+**(C3)**
 
 ```math
 \Gamma_N(\alpha,\beta)=\frac{r}{R_N},
@@ -245,7 +255,6 @@ Then
 R_N=\sup
 \frac{r\sum_{a\in\mathcal A}x_a+\sum_{a\in\mathcal A}y_a+rW+G}
 {\sum_i b_i+\mathcal T_\alpha(W,L,G)}.
-\tag{C3}
 ```
 
 The supremum ranges over the lengths and the feasible variables in (C1) with positive denominator. The guarantee holds for every finite instance and every tie rule. Conversely, every feasible value can be approached or exceeded in the ratio $`r h(O)/h(S)`$ by finite instances with exactly $`N`$ labels and the stipulated actual curvatures, under every tie rule. With the lengths fixed, homogeneity allows the denominator to be capped by one and the numerator maximized. This gives $`O(M^2)`$ variables and linear constraints plus one convex constraint for the denominator. The unrestricted formula still takes a supremum over the integer lengths.
@@ -375,9 +384,10 @@ F-X_t=\sum_{i\le t,a}w_{ia}\le\min\{\alpha F,\alpha H_t-L_t\}.
 
 The quantity $`\alpha H_t-L_t`$ is nondecreasing. With $`k_0=\min\{F,H-L/\alpha\}`$ and $`C_0=F+Y`$, this gives
 
+**(C4)**
+
 ```math
 C_0\le H_t+(2m-t)b_{t+1}+\alpha\min\{H_t,k_0\}.
-\tag{C4}
 ```
 
 If $`H=0`$, (C1) forces $`F=Y=L=0`$ and a positive denominator gives value $`r/c_\alpha\lt 2`$. Assume $`H\gt 0`$ and define
@@ -411,12 +421,13 @@ L\le\alpha\Lambda Q(\theta).
 
 Writing $`z=W/\Lambda`$ gives the following upper bound on the supremum in (C3).
 
+**(C5)**
+
 ```math
 R_2\le
 \max_{\substack{0\le\theta\le1\\z\ge0}}
 \frac{2-\beta I(\theta)+rz}
 {J(\theta)+\displaystyle\int_0^1\max\{qz,(z-\alpha Q(\theta))e^{-\alpha u}\}\,du}.
-\tag{C5}
 ```
 
 The fraction equals $`2`$ at $`\theta=z=0`$. Since $`q\lt e^{-\alpha}`$ and $`Q`$ is bounded, the exponential term eventually dominates for large $`z`$ uniformly in $`\theta,u`$. The fraction tends uniformly to $`r/c_\alpha\lt 2`$, so the maximum exists. For $`0\le z\le Q(\theta)`$ the integral is $`qz`$ and the fraction is linear fractional in $`z`$. Thus it suffices to reach $`z=0`$ and $`z\ge Q(\theta)`$.

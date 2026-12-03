@@ -74,6 +74,8 @@ p_{j+1}=\max\left\{p_j,\frac{\alpha-\beta}{\alpha}
 
 记 $`\Gamma(C;\alpha,\beta)`$ 为固定容量向量 $`C`$ 时的最坏近似比，令 $`P(\pi)`$ 为模板 $`\pi`$ 对应的第 2.2 节线性规划的最大值。则
 
+**(LP)**
+
 ```math
 \begin{aligned}
 \Gamma(C;\alpha,\beta)
@@ -82,7 +84,6 @@ p_{j+1}=\max\left\{p_j,\frac{\alpha-\beta}{\alpha}
   \frac{1}{\displaystyle
   \max_{\substack{C\in\mathbb Z_{\gt 0}^{N},\ \sum_j C_j\le K\\\pi\in\Pi(C)}}P(\pi)} .
 \end{aligned}
-\tag{LP}
 ```
 
 第二式在 $`K\ge N`$ 时给出一个单调不增的序列，收敛到精确比值。每个容量截断对应有限计算，公式本身尚不给出统一的截断误差界。
@@ -91,19 +92,23 @@ p_{j+1}=\max\left\{p_j,\frac{\alpha-\beta}{\alpha}
 
 对于次模分量，为每个活跃动作 $`a`$ 分配权重 $`p_a\ge0`$ 的私有资源。若 $`s_i\notin O`$，且 $`o\in O`$ 的元素在第 $`i`$ 步后尚未被选中，允许 $`s_i,o`$ 独占一块共享资源，其权重是另一个非负变量。记 $`F(X)`$ 为 $`X`$ 中至少一个动作覆盖的资源总权，$`v_a`$ 为动作 $`a`$ 的各项共享权重之和。加入约束
 
+**(2a)**
+
 ```math
 qv_a\le\alpha p_a.
-\tag{2a}
 ```
 
 对于每个指定集合 $`X`$，$`F(X)`$ 是资源权重的线性式。覆盖在全部动作子集上单调，且具有递减边际，因此限制到合法分配后是单调 $`N`$-子模函数。由 (2a)，它的边际在 $`qF(a)`$ 与 $`F(a)`$ 之间。
 
 对于超模分量，为每个动作引入模权重 $`M_a\ge0`$ 以及 $`T+1`$ 个互不相交的区间上的覆盖长度 $`e_a,x_{1a},\ldots,x_{Ta}\ge0`$。其中 $`e_a`$ 对应外部区间，另外 $`T`$ 个区间各有编号。每个动作都从相应区间的左端点开始覆盖。令 $`A_i=x_{i,s_i}`$，加入约束
 
+**(2b)**
+
 ```math
-0\le x_{ia}\le A_i,\qquad x_{i,s_j}=0\quad(i\gt j),\qquad
-e_{s_j}=0,\qquad e_a+\sum_{i=1}^{T}x_{ia}\le\beta M_a.
-\tag{2b}
+\begin{aligned}
+&0\le x_{ia}\le A_i,\qquad x_{i,s_j}=0\quad(i\gt j),\\
+&e_{s_j}=0,\qquad e_a+\sum_{i=1}^{T}x_{ia}\le\beta M_a.
+\end{aligned}
 ```
 
 定义第二分量为
@@ -121,9 +126,10 @@ g_t(a)=M_a-e_a-\sum_{i=t}^{T}x_{ia}.
 
 记 $`b_t(a)=F(S_{t-1}\cup\{a\})-F(S_{t-1})+g_t(a)`$，加入归一化约束 $`\sum_t b_t(s_t)=1`$。在第 $`t`$ 步，对每个元素未被选中、标签在 $`S_{t-1}`$ 下尚有名额的活跃动作 $`a`$，加入 $`b_t(s_t)\ge b_t(a)`$。最后引入 $`Z_0,Z_1,\ldots,Z_T\ge0`$，对所有 $`o\in O`$ 要求 $`Z_0\ge e_o`$ 和 $`Z_i\ge x_{io}`$，并最大化
 
+**(2c)**
+
 ```math
 F(O)+\sum_{o\in O}M_o-Z_0-\sum_{i=1}^{T} Z_i.
-\tag{2c}
 ```
 
 最优时各 $`Z`$ 可以取为 $`O`$ 在对应区间上的覆盖长度最大值，因此目标就是 $`F(O)+G(O)`$。每个模板的变量和约束数为 $`O(T^2)`$。第一步所有活跃动作都可行，它们在 $`F+G`$ 下的单点值不超过 $`b_1(s_1)\le1`$。所以资源权重有界，且 $`M_a\le1/r`$。其余长度变量由 (2b) 得到上界，也可把 $`Z`$ 限制在 $`\beta/r`$ 以内而不影响最大值。于是可以在有界闭可行集上取最大值。给所有活跃动作取相同的正模权重再归一化，即得比较值为 1 的一个可行点。因此最大值存在，且 $`P(\pi)\ge1`$。
@@ -222,22 +228,26 @@ f_a=f(\{a\}),\quad g_a=g(\{a\}).
 
 每个 $`a\in\mathcal A`$ 的覆盖单点和互补单点分别记为 $`x_a,y_a\ge0`$。当 $`i\lt d(a)`$ 时，$`w_{ia}\ge0`$ 表示前期贪心步 $`i`$ 与动作 $`a`$ 共享的权重。其余 $`w_{ia}`$ 取零。设末段比较动作的覆盖总权为 $`W\ge0`$，互补单点和为 $`G\ge0`$。前期第 $`i`$ 步覆盖了其中 $`\ell_i\ge0`$ 的权重，记 $`L=\sum_i\ell_i`$。可行域为
 
+**(C1)**
+
 ```math
 \begin{aligned}
 &\sum_{a\in\mathcal A}w_{ia}+\ell_i\le\alpha b_i &&(1\le i\le M),\\ &\sum_i w_{ia}\le\alpha x_a &&(a\in\mathcal A),\\ &x_a+y_a-\sum_{i\lt k}w_{ia}\le b_k &&(a\in\mathcal A,\ 1\le k\le d(a)),\\ &L\le\alpha W .
 \end{aligned}
-\tag{C1}
 ```
 
 定义
 
+**(C2)**
+
 ```math
 \mathcal T_\alpha(W,L,G)
 =\int_0^1\max\{qW+G,\,(W-L+G)e^{-\alpha u}\}\,du.
-\tag{C2}
 ```
 
 则
+
+**(C3)**
 
 ```math
 \Gamma_N(\alpha,\beta)=\frac{r}{R_N},
@@ -245,7 +255,6 @@ f_a=f(\{a\}),\quad g_a=g(\{a\}).
 R_N=\sup
 \frac{r\sum_{a\in\mathcal A}x_a+\sum_{a\in\mathcal A}y_a+rW+G}
 {\sum_i b_i+\mathcal T_\alpha(W,L,G)}.
-\tag{C3}
 ```
 
 上确界取遍所有阶段长度及 (C1) 中分母为正的可行变量。保证适用于任意有限实例及任何平局规则。反过来，任一可行变分值都能由只用 $`N`$ 个标签、实际曲率为指定值的有限实例，在任意平局规则下，用比值 $`r h(O)/h(S)`$ 逼近或达到更高值。固定阶段长度后，可借齐次性把分母约束为至多 1，再最大化分子。这样有 $`O(M^2)`$ 个变量和线性约束，另有一条关于分母的凸约束。总公式仍需遍历所有正整数阶段长度。
@@ -375,9 +384,10 @@ F-X_t=\sum_{i\le t,a}w_{ia}\le\min\{\alpha F,\alpha H_t-L_t\}.
 
 $`\alpha H_t-L_t`$ 单调不减。取 $`k_0=\min\{F,H-L/\alpha\}`$、$`C_0=F+Y`$，得到
 
+**(C4)**
+
 ```math
 C_0\le H_t+(2m-t)b_{t+1}+\alpha\min\{H_t,k_0\}.
-\tag{C4}
 ```
 
 若 $`H=0`$，(C1) 强制 $`F=Y=L=0`$，而分母为正时变分值为 $`r/c_\alpha\lt 2`$。下设 $`H\gt 0`$，定义
@@ -411,12 +421,13 @@ L\le\alpha\Lambda Q(\theta).
 
 记 $`z=W/\Lambda`$，得到 (C3) 的上界。
 
+**(C5)**
+
 ```math
 R_2\le
 \max_{\substack{0\le\theta\le1\\z\ge0}}
 \frac{2-\beta I(\theta)+rz}
 {J(\theta)+\displaystyle\int_0^1\max\{qz,(z-\alpha Q(\theta))e^{-\alpha u}\}\,du}.
-\tag{C5}
 ```
 
 分式在 $`\theta=z=0`$ 时等于 $`2`$。由于 $`q\lt e^{-\alpha}`$ 且 $`Q`$ 有界，对充分大的 $`z`$，指数项对所有 $`\theta,u`$ 一致占优。因此分式一致趋于 $`r/c_\alpha\lt 2`$，故最大值存在。在 $`0\le z\le Q(\theta)`$ 时，积分等于 $`qz`$，分式关于 $`z`$ 为线性分式。只需实现 $`z=0`$ 和 $`z\ge Q(\theta)`$。
