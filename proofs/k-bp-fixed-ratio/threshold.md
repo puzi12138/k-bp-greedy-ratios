@@ -1,47 +1,47 @@
 # An explicit threshold for the large-ratio formula
 
-[Main results](fixed-ratio.md) · [简体中文](threshold.zh-CN.md) · [The exact conditional value of a single-label tail](conditional-tail.md) · [An exact two-label formula for sufficiently unequal capacities](large-ratio.md) · [An explicit threshold for $(\alpha,\beta)=(0.9,0.2)$](large-certificate.md)
+[Main results](fixed-ratio.md) · [简体中文](threshold.zh-CN.md) · [The exact conditional value of a single-label tail](conditional-tail.md) · [An exact two-label formula for sufficiently unequal capacities](large-ratio.md) · [An explicit threshold for $`(\alpha,\beta)=(0.9,0.2)`$](large-certificate.md)
 
-Fix $0\le\beta<\alpha<1$ and $r/q>M$, where $q=1-\alpha$, $r=1-\beta$, and $M=\max_\theta(2-\beta I)/J$. For $0\le\theta\le1$, use $w(\theta)=(1-\theta/2)^\alpha$, $I(\theta)=\int_0^\theta w(x)\,dx$, $Q(\theta)=(1-\theta)w(\theta)$, and $J=I+Q$. Write
+Fix $`0\le\beta\lt \alpha\lt 1`$ and $`r/q\gt M`$, where $`q=1-\alpha`$, $`r=1-\beta`$, and $`M=\max_\theta(2-\beta I)/J`$. For $`0\le\theta\le1`$, use $`w(\theta)=(1-\theta/2)^\alpha`$, $`I(\theta)=\int_0^\theta w(x)\,dx`$, $`Q(\theta)=(1-\theta)w(\theta)`$, and $`J=I+Q`$. Write
 
-$$
+```math
 c(t)=\frac{1-e^{-\alpha t}}{\alpha},\qquad
 c_\alpha=c(1),\qquad
 t_0=\frac{-\log q}{\alpha},\qquad
 \phi_t(A,B)=\int_0^t\max\{0,B,Ae^{-\alpha x}\}\,dx.
-$$
+```
 
-At each $(\theta,z)$ with $z\ge0$, put $A=z-\alpha\min\{Q,z\}$, $B=qz$, and $N(\theta,z)=2-\beta I+rz$. Clipping the loss at $\alpha z$ leaves the integrand unchanged, because the constant branch dominates for $z\le Q$. For a real $K>1$, set $t_K=K/(K-1)$ and $R_K=\max_{\theta,z}N(\theta,z)/(J+\phi_{t_K}(A,B))$. Let $R_*$ be this maximum at horizon $1$, with its unique maximizing pair $(\theta_*,z_*)$, and put $D_*=J(\theta_*)+\phi_1(z_*-\alpha Q(\theta_*),qz_*)$.
+At each $`(\theta,z)`$ with $`z\ge0`$, put $`A=z-\alpha\min\{Q,z\}`$, $`B=qz`$, and $`N(\theta,z)=2-\beta I+rz`$. Clipping the loss at $`\alpha z`$ leaves the integrand unchanged, because the constant branch dominates for $`z\le Q`$. For a real $`K\gt 1`$, set $`t_K=K/(K-1)`$ and $`R_K=\max_{\theta,z}N(\theta,z)/(J+\phi_{t_K}(A,B))`$. Let $`R_*`$ be this maximum at horizon $`1`$, with its unique maximizing pair $`(\theta_*,z_*)`$, and put $`D_*=J(\theta_*)+\phi_1(z_*-\alpha Q(\theta_*),qz_*)`$.
 
 The following constants depend only on the curvatures.
 
-$$
+```math
 R_{\mathrm{cap}}=\max\left\{M,\max_{0\le\theta\le1}
 \frac{2-\beta I+rQ}{J+qQ}\right\},\qquad
 Z=\frac{2-2\cdot2^{-\alpha}+2c_\alpha\alpha}{2c_\alpha-r},
 \qquad \omega=\frac{2^{-\alpha}}4.
-$$
+```
 
-We have $R_{\mathrm{cap}}<R_*$. The horizon-$1$ quotient on $z=0$ and $z=Q(\theta)$ has no maximizer of the full problem, because $z_*>Q(\theta_*)>0$. Compactness of these two sets gives the strict gap.
+We have $`R_{\mathrm{cap}}\lt R_*`$. The horizon-$`1`$ quotient on $`z=0`$ and $`z=Q(\theta)`$ has no maximizer of the full problem, because $`z_*\gt Q(\theta_*)\gt 0`$. Compactness of these two sets gives the strict gap.
 
 For the second term of $R_{\mathrm{cap}}$, a trial coefficient $R\ge2$ leads to the maximum of $2-(\beta+R)I-[R(1+q)-r]Q$. The sign of the derivative of the subtracted expression $(\beta+R)I+[R(1+q)-r]Q$ is the sign of $\beta+R-[R(1+q)-r][1+\alpha(1-\theta)/(2-\theta)]$, which increases with $\theta$. The angle in the sign test is therefore an endpoint or the unique stationary point.
 
 If $s=K-1$ satisfies
 
-$$
-s>\frac1{t_0-1},\qquad
-s>\frac{qz_*}{D_*(R_*/R_{\mathrm{cap}}-1)},\qquad
-R_*Z\,\frac{s+1}{s^2}\le\omega,\qquad s>2^\alpha Z,
-$$
+```math
+s\gt \frac1{t_0-1},\qquad
+s\gt \frac{qz_*}{D_*(R_*/R_{\mathrm{cap}}-1)},\qquad
+R_*Z\,\frac{s+1}{s^2}\le\omega,\qquad s\gt 2^\alpha Z,
+```
 
 then the infimum $\Gamma_{\le K}$ over all finite capacity pairs of ratio at most $K$ and the fixed-direction limit $\gamma(1,K)$ both equal $r/R_K$. The last condition already follows from the preceding one. For example, an explicit threshold valid for every $K\ge K_0$ is
 
-$$
+```math
 a_0=\frac{R_*Z}{\omega},\qquad
 K_0=2+\max\left\{\frac1{t_0-1},
 \frac{qz_*}{D_*(R_*/R_{\mathrm{cap}}-1)},
 \frac{a_0+\sqrt{a_0^2+4a_0}}2,\ 2^\alpha Z\right\}.
-$$
+```
 
 ## A tail bound that allows matches
 
@@ -69,16 +69,16 @@ A-(A-B)(b_t-q)/\alpha,& B>b_t A.
 \end{cases}
 $$
 
-For $0\le B<A$, the exponential part of the integrand at $X$ has length $\min\{t,\alpha^{-1}\log((A-X)/(B-X))\}$ if $X<B$, and length $t$ if $B\le X<A$. This length increases until it reaches $t$. At exponential length $\tau$ the derivative of the minimized expression is $1-t+\tau-c(\tau)$, an increasing function of $\tau$. It vanishes at $\tau_t$, since the function is negative at $0$ and equals $1-c(t)>0$ at $t$. The minimizing $X$ is zero if $B/A\le b_t$. Otherwise it is $(B-b_t A)/(1-b_t)$. At this choice the weights on $A$ and $B$ in the result are $c(\tau_t)$ and $1-c(\tau_t)$, giving the displayed formula. If $A=B$, choosing $X=A$ gives the minimum $A$, also covered by the formula.
+For $`0\le B\lt A`$, the exponential part of the integrand at $`X`$ has length $`\min\{t,\alpha^{-1}\log((A-X)/(B-X))\}`$ if $`X\lt B`$, and length $`t`$ if $`B\le X\lt A`$. This length increases until it reaches $`t`$. At exponential length $`\tau`$ the derivative of the minimized expression is $`1-t+\tau-c(\tau)`$, an increasing function of $`\tau`$. It vanishes at $`\tau_t`$, since the function is negative at $`0`$ and equals $`1-c(t)\gt 0`$ at $`t`$. The minimizing $`X`$ is zero if $`B/A\le b_t`$. Otherwise it is $`(B-b_t A)/(1-b_t)`$. At this choice the weights on $`A`$ and $`B`$ in the result are $`c(\tau_t)`$ and $`1-c(\tau_t)`$, giving the displayed formula. If $`A=B`$, choosing $`X=A`$ gives the minimum $`A`$, also covered by the formula.
 
-For the variational parameters $A=z-\alpha\min\{Q,z\}$, $B=qz$, the minimum is $qz$ when $0\le z\le Q$. If $Q>0$, it is affine in $z$ on $[Q,z_c]$, where $z_c=b_t\alpha Q/(b_t-q)>Q$, and equals $\phi_t(A,B)$ for $z\ge z_c$. This follows because $B/A=qz/(z-\alpha Q)$ decreases to $q$ on $z\ge Q$. At $z_c$ the two branches agree. On each of the first two intervals the quotient $N/(J+V_t)$ is linear fractional in $z$, so its maximum occurs at an endpoint. The endpoints $z=0,Q$ are bounded by $R_{\mathrm{cap}}$, and $z_c$ is a value of the quotient with $\phi_t$. If $Q=0$, the latter quotient applies everywhere. Thus, at $t=t_K$,
+For the variational parameters $`A=z-\alpha\min\{Q,z\}`$, $`B=qz`$, the minimum is $`qz`$ when $`0\le z\le Q`$. If $`Q\gt 0`$, it is affine in $`z`$ on $`[Q,z_c]`$, where $`z_c=b_t\alpha Q/(b_t-q)\gt Q`$, and equals $`\phi_t(A,B)`$ for $`z\ge z_c`$. This follows because $`B/A=qz/(z-\alpha Q)`$ decreases to $`q`$ on $`z\ge Q`$. At $`z_c`$ the two branches agree. On each of the first two intervals the quotient $`N/(J+V_t)`$ is linear fractional in $`z`$, so its maximum occurs at an endpoint. The endpoints $`z=0,Q`$ are bounded by $`R_{\mathrm{cap}}`$, and $`z_c`$ is a value of the quotient with $`\phi_t`$. If $`Q=0`$, the latter quotient applies everywhere. Thus, at $`t=t_K`$,
 
-$$
+```math
 R_K\le\max_{\theta,z}\frac{N(\theta,z)}{J+V_{t_K}(A,B)}
 \le \max\{R_K,R_{\mathrm{cap}}\}.
-$$
+```
 
-The unrestricted maximizing pair has its constant branch active by time $1$. Testing it at $t_K$ gives $R_K\ge R_*D_*/(D_*+qz_*/(K-1))$. The second threshold inequality therefore makes both ends of the last display equal $R_K$.
+The unrestricted maximizing pair has its constant branch active by time $`1`$. Testing it at $`t_K`$ gives $`R_K\ge R_*D_*/(D_*+qz_*/(K-1))`$. The second threshold inequality therefore makes both ends of the last display equal $`R_K`$.
 
 ## Absorbing the count deficit for every finite instance
 
@@ -110,23 +110,23 @@ $$
 
 Allowing all $X\ge0$ in the definition of $V_t$ leaves its minimum unchanged, since the expression is $X$ for $X\ge A$. Thus $V_t$ is nondecreasing in both arguments on $A\ge B\ge0$ and homogeneous. For $G\ge0$, $V_t(A+G,B+G)\ge V_t(A,B)+c_\alpha G$. If $X\ge G$, subtract $G$ from $X$ and retain the extra cost $G$. If $X\le G$, both arguments rise by $G-X$ and the integral rises at least $c_\alpha(G-X)$ over the first unit of time. Also $V_{t_K}(A,B)-V_t(A,B)\le A(t_K-t)_+$, by testing a minimizing $X$ for $V_t$ in the longer potential when $t<t_K$, and by monotonicity otherwise.
 
-Apply these facts with $A=z-\alpha\min\{Q,z\}$, $B=qz$, using $W-L\ge\lambda A$. Then
+Apply these facts with $`A=z-\alpha\min\{Q,z\}`$, $`B=qz`$, using $`W-L\ge\lambda A`$. Then
 
-$$
+```math
 T\ge\lambda V_{t_K}(A,B)+c_\alpha G
 -\lambda z\,\frac{K\delta}{(K-1)^2}.
-$$
+```
 
 If $\ell=0$, then $W=L=G=0$ and the same displayed bound is immediate. Combining the prefix estimate, the variational bound using $V_{t_K}$, and the tail inequality gives
 
-$$
+```math
 rh(O)-R_Kh(S)
 \le (1-R_Kc_\alpha)G+
 \lambda\delta\left[R_K z\,\frac{K}{(K-1)^2}-\omega\right]\le0.
-$$
+```
 
 The final inequality uses $R_K\ge M>2$, $R_K\le R_*$, $z<Z$, and the third threshold inequality. This contradicts the putative violation for every finite instance, including when $\delta=0$.
 
 ## Matching at the same finite $K$
 
-For every maximizing pair $(\theta_K,z_K)$, $z_K>Q(\theta_K)>0$. Indeed, the quotient for $z\le Q$ is at most $R_{\mathrm{cap}}$. When $Q=0$, $\phi_{t_K}\ge c_\alpha z$ and the quotient is at most $\max\{M,r/c_\alpha\}=M$. Since $z_K<Z$ and $K-1>2^\alpha Z$, the largest new singleton tends to $z_K/(K-1)<2^{-\alpha}\le w(\theta_K)$ in the two-label construction at $(n,\lfloor Kn\rfloor)$. It has $\ell=\lfloor Kn\rfloor-n$ tail comparison actions, so the previous prefix comparisons stay strict and its tail recurrence integrates up to $t_K$ in the limit. Its feasible comparison fits both capacities, and the original curvature witnesses remain valid. The greedy value divided by that comparison value tends to $r/R_K$. The finite lower bound and the existence of the fixed-direction limit now give $\Gamma_{\le K}=\gamma(1,K)=r/R_K$.
+For every maximizing pair $`(\theta_K,z_K)`$, $`z_K\gt Q(\theta_K)\gt 0`$. Indeed, the quotient for $`z\le Q`$ is at most $`R_{\mathrm{cap}}`$. When $`Q=0`$, $`\phi_{t_K}\ge c_\alpha z`$ and the quotient is at most $`\max\{M,r/c_\alpha\}=M`$. Since $`z_K\lt Z`$ and $`K-1\gt 2^\alpha Z`$, the largest new singleton tends to $`z_K/(K-1)\lt 2^{-\alpha}\le w(\theta_K)`$ in the two-label construction at $`(n,\lfloor Kn\rfloor)`$. It has $`\ell=\lfloor Kn\rfloor-n`$ tail comparison actions, so the previous prefix comparisons stay strict and its tail recurrence integrates up to $`t_K`$ in the limit. Its feasible comparison fits both capacities, and the original curvature witnesses remain valid. The greedy value divided by that comparison value tends to $`r/R_K`$. The finite lower bound and the existence of the fixed-direction limit now give $`\Gamma_{\le K}=\gamma(1,K)=r/R_K`$.

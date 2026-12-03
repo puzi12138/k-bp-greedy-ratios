@@ -87,7 +87,7 @@ For another bound on $`X_t`$, start with $`O`$ and enforce $`s_1,\ldots,s_t`$ in
 Let $`C=f(O)+G_O`$ and $`K=\min\{f(O),H_k\}`$. Combining the preceding inequalities yields
 
 ```math
-C\le H_t+(2k-t)b_{t+1}+\alpha\min\{H_t,K\}\qquad(0\le t<k).
+C\le H_t+(2k-t)b_{t+1}+\alpha\min\{H_t,K\}\qquad(0\le t\lt k).
 ```
 
 Here $`H_k>0`$, since $`r>0`$ and a positive optimum force at least one positive singleton in $`h`$, which greedy can compare on its first step. Choose the unique $`\theta\in[0,1]`$ with $`I(\theta)/J(\theta)=K/H_k`$, and put $`\lambda=H_k/J(\theta)`$. The ratio $`I/J`$ increases strictly from $`0`$ to $`1`$ because $`I`$ strictly increases and $`Q`$ strictly decreases.
@@ -161,7 +161,7 @@ For $`\beta=0`$, the equal-capacity ratio has an exact finite formula. Set $`l_1
 Use the equal-capacity prefix bound with $`C=f(O)+\sum_{o\in O}g_o=h(O)`$. The last equality holds because at curvature zero every positive $`g`$-marginal equals its singleton. Keep the inequality $`C\le(1+\alpha)H_t+(2k-t)b_{t+1}`$ for $`0\le t<k`$. With $`A_0=0`$, compare $`H_t`$ to the equality recursion
 
 ```math
-A_{t+1}=A_t+\frac{C-(1+\alpha)A_t}{2k-t},\qquad 0\le t<k .
+A_{t+1}=A_t+\frac{C-(1+\alpha)A_t}{2k-t},\qquad 0\le t\lt k .
 ```
 
 Each update is nondecreasing in $`A_t`$, because $`2k-t\ge k+1\ge 1+\alpha`$. Therefore $`H_t\ge A_t`$. For $`1\le i\le k`$ put $`a_i'=A_i-A_{i-1}`$. Then $`a_1'=C/(2k)`$. The residual $`C-(1+\alpha)A_i`$ equals $`(2k-i-\alpha)a_i'`$. Dividing it by the next divisor $`2k-i`$ gives $`a_{i+1}'=a_i'(1-\alpha/(2k-i))`$ through $`i=k-1`$. Hence $`A_k=(C/(2k))\sum_{i=1}^k l_i`$. The same residual identity at row $`i=k`$ gives $`C-(1+\alpha)A_k=k (C/(2k))l_{k+1}`$, yielding the product with final factor $`1-\alpha/k`$.
@@ -343,7 +343,7 @@ For $`v=G_D/\lambda`$, the actual coefficient $`r h(O)/(H+T)`$ is bounded above 
 Here $`Q_*=Q(\theta_*)`$. If some subsequence had $`L/\lambda`$ bounded away below $`\alpha Q_*`$, its limit would make the normalized initial exponential coefficient strictly larger than $`z_*-\alpha Q_*`$. The latter already exceeds $`qz_*`$. By continuity on an interval of positive length at $`x=0`$, this would make the normalized lower bound for $`T`$ strictly larger than $`\tau_*`$. Hence $`L/\lambda\to\alpha Q_*`$. Finally,
 
 ```math
-\tau_*<z_*-\alpha Q_* .
+\tau_*\lt z_*-\alpha Q_* .
 ```
 
 This follows because the constant branch is strictly smaller than $`z_*-\alpha Q_*`$ and the exponential branch is strictly smaller at every $`x>0`$.
@@ -370,7 +370,7 @@ C\le H_t+\min\{2m-t,2m-p\}a_{t+1}
 For $`m\ge2`$, compare it with $`y'=C-y-\alpha\min\{y,\lambda I\}`$, $`y(0)=0`$, using a time increment $`-\log(1-1/u)`$ for a denominator $`u`$. The right-hand side as a function of $`y`$ has slopes in $`[-(1+\alpha),-1]`$. The flow increment from a nonnegative derivative is at most the starting derivative divided by $`u`$, and the discrete update is increasing since $`u\ge2`$. Thus $`H`$ bounds the corresponding flow endpoint from above. The first $`p`$ increments have denominator $`2m-p`$. Their total is at least $`p/(2m-p)`$, while the original first $`p`$ increments sum to $`\log(2m/(2m-p))`$. The remaining increments are the same as in the original argument, so the total time is at least $`\log2+\phi(\delta)`$, where
 
 ```math
-\phi(x)=x/(2-x)+\log(1-x/2)>0\qquad(0<x\le1).
+\phi(x)=x/(2-x)+\log(1-x/2)\gt 0\qquad(0\lt x\le1).
 ```
 
 For $`C=2\lambda`$, the flow is $`H`$ at time $`\log2`$, with derivative $`\lambda w(\theta)`$. Beyond that time it has passed the cutoff $`\lambda I`$, so it increases by $`\lambda w(\theta)(1-e^{-s})`$ after an additional time $`s`$. At each fixed time the flow is Lipschitz with constant at most one in $`C`$. This follows by comparing the two ordered flows and using the upper slope $`-1`$ for their difference. Consequently
@@ -401,7 +401,7 @@ The limiting value of $`r h(O)/\lambda`$ is $`\mathcal A(\theta_*,z_*)`$. Since 
 Conversely, consider any prescribed sequence of capacity pairs $`(a_j,b_j)`$ with $`a_j\le b_j`$, $`a_j\to\infty`$ and $`b_j/a_j\to\infty`$. Use the published positive-tail matching construction at $`(\theta_*,z_*)`$. In each instance set the size of the prefix to $`n=a_j`$, the final label capacity to $`d=b_j`$, and the number of tail comparison elements to $`\ell=d-n`$. Choose a cutoff $`p`$ with $`1\le p<n`$ and $`p/n\to\theta_*`$. Write $`l`$ for the frozen prefix price of the construction, $`Q_n=(n-p)l/n`$, $`z_n=\max\{z_*,Q_n\}`$, and $`B_n=nz_n/\ell`$. Then $`Q_n\to Q_*`$, $`B_n\to0`$, and $`d/\ell\to1`$. The tail competition begins at $`y_0=B_n-\alpha nQ_n/\ell`$ and evolves by
 
 ```math
-y_{i+1}=\max\{qB_n,(1-\alpha/\ell)y_i\},\qquad 0\le i<d .
+y_{i+1}=\max\{qB_n,(1-\alpha/\ell)y_i\},\qquad 0\le i\lt d .
 ```
 
 Give each prescribed tail competitor $`i+1`$ singleton value $`y_i+\eta_n`$, with $`\eta_n=\min\{d^{-2},(B_n-y_0)/2\}>0`$. The prefix comparisons hold for large $`j`$, since all tail singleton values vanish and the frozen prefix price is bounded below. There are exactly $`d`$ tail competitors and the comparison solution fits exactly $`n+\ell=d`$ actions on the last label. The shared coverage still respects the curvature budgets, and the same compatible prefix comparison actions certify both actual curvatures. The tail bonus contributes at most $`1/(dn)`$ after dividing by $`n`$. Its tail gain divided by $`n`$ tends to $`\tau_*`$ by the original Riemann sum, since $`d/\ell\to1`$. The prefix and comparison values have the same normalized limits as in the original matching construction. Thus the greedy ratio tends to $`\Gamma_2`$ under all tie rules at these prescribed capacities.
@@ -625,7 +625,7 @@ Add zero-valued elements to fill all capacities along the given greedy path. Cut
 For one stage write $`m=m_j`$, $`P=|P_j|`$, and let $`V`$ be the total price of these $`P`$ actions at the start of the stage. A comparison price is the remaining coverage singleton plus the $`g`$-singleton in the stepwise representation. Let $`D'`$ be their total shared coverage from greedy steps in their own stage, and $`H_t`$ the sum of the nonincreasing greedy prices $`b_i`$ over the first $`t`$ steps of the stage, using local step indices. These $`b_i`$ are the running minima of the actual greedy gains from the start of the full path. For $`t<m`$, take $`E_t`$ to be the steps up to $`t`$ at which a real comparison action reaches its same-element cutoff. Record each of those price values at its cutoff, and record the other prices just before step $`t+1`$. The total recorded price is at most $`\sum_{i\in E_t}b_i+(P-|E_t|)b_{t+1}\le H_t+(P-t)b_{t+1}`$. The total price decrease from the start of the stage is at most $`\min\{\alpha H_t,D'\}`$. Thus
 
 ```math
-V\le H_t+(P-t)b_{t+1}+\min\{\alpha H_t,D'\}\qquad(0\le t<m).
+V\le H_t+(P-t)b_{t+1}+\min\{\alpha H_t,D'\}\qquad(0\le t\lt m).
 \tag{P2}
 ```
 
@@ -704,7 +704,7 @@ Assume $`r/q\le R_N`$ and $`\xi\ge1/2`$. Choose an optimal point in (F2) with $`
 
 ```math
 \frac{\lambda_{j+1}}{\lambda_j}
-=\frac{qQ(\theta_j)}{2-I(\theta_{j+1})}\le q\qquad(1\le j<K).
+=\frac{qQ(\theta_j)}{2-I(\theta_{j+1})}\le q\qquad(1\le j\lt K).
 \tag{P8}
 ```
 

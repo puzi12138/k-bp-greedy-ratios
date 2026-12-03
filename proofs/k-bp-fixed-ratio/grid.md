@@ -4,14 +4,14 @@
 
 Fix $0\le\beta<\alpha<1$ and a positive capacity direction $p=(p_1,p_2)$, such as $(1,\rho)$. Keep $q=1-\alpha$, $r=1-\beta$, and the price variational problem from the preceding section. Let $\mathcal R=\mathcal R(p)$ be its supremum of effective comparison value $V$ divided by greedy value $H$, so $\gamma(p)=r/\mathcal R$. Set $U=2+\alpha-\beta$, $p_{\min}=\min_j p_j$, and $P=p_1+p_2$. The exchange guarantee gives $\mathcal R\le U$.
 
-Choose $0<\eta<\min\{1,p_{\min}/2\}$ and define
+Choose $`0\lt \eta\lt \min\{1,p_{\min}/2\}`$ and define
 
-$$
+```math
 L=\left\lceil
 \frac{\log\!\bigl((r+U)/(q\eta^2)\bigr)}{\log(1+\eta)}
 \right\rceil,\qquad
 A(\eta)=(1+2\eta/p_{\min})(1+(1+P)\eta).
-$$
+```
 
 Let $\mathcal R_\eta$ be the maximum when the permissible prices are $\eta,\eta(1+\eta),\ldots,\eta(1+\eta)^L$, with one price allowed to split into two consecutive levels at the first label saturation. At most $2(L+1)$ linear programs determine this maximum. The price grid gives the certified interval
 
@@ -66,13 +66,13 @@ $$
 \sum_i m_i\Delta_i\le(1+P)\eta.
 $$
 
-For every ordinary column choose the new loss $\widehat\ell_o=(\ell_o-\Delta_{d_o})_+$. If $\ell_o\ge\Delta_{d_o}$, the initial quote $\widehat b_{d_o}+\widehat\ell_o$ is unchanged and all earlier greedy prices have risen weakly. If $\ell_o<\Delta_{d_o}$, its new quote is $\widehat b_{d_o}$ and needs no sharing. The new demand at each boundary is weakly smaller. Its effective value increases by
+For every ordinary column choose the new loss $`\widehat\ell_o=(\ell_o-\Delta_{d_o})_+`$. If $`\ell_o\ge\Delta_{d_o}`$, the initial quote $`\widehat b_{d_o}+\widehat\ell_o`$ is unchanged and all earlier greedy prices have risen weakly. If $`\ell_o\lt \Delta_{d_o}`$, its new quote is $`\widehat b_{d_o}`$ and needs no sharing. The new demand at each boundary is weakly smaller. Its effective value increases by
 
-$$
+```math
 \Delta_{d_o}-(1-\beta/\alpha)\min\{\ell_o,\Delta_{d_o}\}\ge0.
-$$
+```
 
-For a common column at level $j$, take $\widehat\ell_j=(\ell_j-\Delta_j)_+$. If $\ell_j\ge\Delta_j$, the prior quote changes by $[r-(1+\beta q/\alpha)]\Delta_j\le0$. Otherwise the prior quote is $r\widehat b_j$ and needs no sharing. The mandatory loss at selection also drops weakly, and its effective value increases by $r[\Delta_j-\min\{\ell_j,\Delta_j\}]\ge0$. Both curvature constraints still hold because losses decrease and prices rise. Every noncommon supply budget increases weakly. Rounding therefore preserves feasibility, and the ratio decreases by at most a factor $1+(1+P)\eta$.
+For a common column at level $`j`$, take $`\widehat\ell_j=(\ell_j-\Delta_j)_+`$. If $`\ell_j\ge\Delta_j`$, the prior quote changes by $`[r-(1+\beta q/\alpha)]\Delta_j\le0`$. Otherwise the prior quote is $`r\widehat b_j`$ and needs no sharing. The mandatory loss at selection also drops weakly, and its effective value increases by $`r[\Delta_j-\min\{\ell_j,\Delta_j\}]\ge0`$. Both curvature constraints still hold because losses decrease and prices rise. Every noncommon supply budget increases weakly. Rounding therefore preserves feasibility, and the ratio decreases by at most a factor $`1+(1+P)\eta`$.
 
 Combine consecutive blocks with the same rounded price into one level, splitting that level at the first saturation if necessary. Within each level group by greedy label and whether the comparison uses the same element with the same label, an alternate label, or no label. Thus there are at most six greedy types per level. Add masses within a type and use the mass-weighted mean loss. The deadline price of an ordinary column stays the same under this grouping. It is determined by the element's greedy level or an earlier label saturation. Within the level its demand is constant, including across its deadline. Each such demand is a convex function of the loss.
 

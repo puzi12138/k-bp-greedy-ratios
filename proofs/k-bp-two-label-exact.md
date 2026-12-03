@@ -10,15 +10,15 @@ Consider maximum-marginal greedy for a sum of a monotone $2$-submodular function
 
 ## 1. Model and result
 
-An action $o=(e,i)$ assigns element $e$ to label $i\in\{1,2\}$. A legal assignment is a set of actions with at most one action per element. Two assignments are compatible if their union is legal. The objective $h=f+g$ is defined on all legal assignments. Both $f$ and $g$ are normalized (zero on the empty assignment), nonnegative and monotone under inclusion. The function $f$ is $2$-submodular and has diminishing marginals under compatible extension. The $2$-submodular inequality is $f(X)+f(Y)\ge f(X\sqcap Y)+f(X\sqcup Y)$, where the meet is the action intersection and the join removes both actions on each conflicting element from the union. The function $g$ has increasing marginals under compatible extension, also called orthant supermodularity.
+An action $`o=(e,i)`$ assigns element $`e`$ to label $`i\in\{1,2\}`$. A legal assignment is a set of actions with at most one action per element. Two assignments are compatible if their union is legal. The objective $`h=f+g`$ is defined on all legal assignments. Both $`f`$ and $`g`$ are normalized (zero on the empty assignment), nonnegative and monotone under inclusion. The function $`f`$ is $`2`$-submodular and has diminishing marginals under compatible extension. The $`2`$-submodular inequality is $`f(X)+f(Y)\ge f(X\sqcap Y)+f(X\sqcup Y)`$, where the meet is the action intersection and the join removes both actions on each conflicting element from the union. The function $`g`$ has increasing marginals under compatible extension, also called orthant supermodularity.
 
-Write $f_o=f(\{o\})$, $g_o=g(\{o\})$, and $\Delta_o f(X)=f(X\cup\{o\})-f(X)$ whenever $o$ is addable to $X$. Let $\alpha=\kappa_f$ and $\beta=\kappa_g$. With $q=1-\alpha$ and $r=1-\beta$, the curvature definitions are
+Write $`f_o=f(\{o\})`$, $`g_o=g(\{o\})`$, and $`\Delta_o f(X)=f(X\cup\{o\})-f(X)`$ whenever $`o`$ is addable to $`X`$. Let $`\alpha=\kappa_f`$ and $`\beta=\kappa_g`$. With $`q=1-\alpha`$ and $`r=1-\beta`$, the curvature definitions are
 
-$$
-q=\min_{X,o:\, f_o>0}\frac{\Delta_o f(X)}{f_o},
+```math
+q=\min_{X,o:\, f_o\gt 0}\frac{\Delta_o f(X)}{f_o},
 \qquad
-r=\min_{X,o:\, \Delta_o g(X)>0}\frac{g_o}{\Delta_o g(X)}.
-$$
+r=\min_{X,o:\, \Delta_o g(X)\gt 0}\frac{g_o}{\Delta_o g(X)}.
+```
 
 The minima range over addable actions and the full legal domain, including assignments beyond the capacity constraints. We use curvature zero for an identically zero component. In particular, $q f_o\le\Delta_o f(X)\le f_o$ and $g_o\le\Delta_o g(X)$. If $r>0$, then $\Delta_o g(X)\le g_o/r$.
 
@@ -26,24 +26,23 @@ The capacities $c_1,c_2$ are positive integers. A legal assignment is feasible i
 
 For $0\le\beta<\alpha<1$, define the following quantities on $[0,1]$.
 
-$$
+```math
 \begin{aligned}
 w(\theta)&=(1-\theta/2)^\alpha, &
 I(\theta)&=\int_0^\theta w(x)\,dx
- =\frac{2[1-(1-\theta/2)^{1+\alpha}]}{1+\alpha},\\
-Q(\theta)&=(1-\theta)w(\theta), &
+ =\frac{2[1-(1-\theta/2)^{1+\alpha}]}{1+\alpha},\\ Q(\theta)&=(1-\theta)w(\theta), &
 J(\theta)&=I(\theta)+Q(\theta).
 \end{aligned}
-$$
+```
 
 In formulas with a free parameter $\theta$, $I,Q,J$ are evaluated at that parameter. Define $R_*$ by
 
-$$
+```math
 R_*=\max_{\substack{0\le\theta\le1\\z\ge0}}
 \frac{2-\beta I+r z}
 {J+\displaystyle\int_0^1\max\{qz,(z-\alpha Q)e^{-\alpha x}\}\,dx}.
 \tag{1}
-$$
+```
 
 **Theorem.** The complete ratio is
 
@@ -81,12 +80,12 @@ $$
 
 Diminishing marginals and the curvature bound give
 
-$$
+```math
 0\le L_{t+1}-L_t
 =\Delta_{s_{t+1}}f(S_t)-\Delta_{s_{t+1}}f(S_t\cup D)
-\le \alpha a_{t+1}\quad(0\le t<m),\qquad 0\le L\le\alpha W.
+\le \alpha a_{t+1}\quad(0\le t\lt m),\qquad 0\le L\le\alpha W.
 \tag{3}
-$$
+```
 
 For the last inequality, add $D$ in the same order from $S_m$ and from the empty assignment. Each marginal in the first sequence is at least $q$ times the corresponding marginal in the second sequence.
 
@@ -105,28 +104,28 @@ F\le X_t+\alpha f(S_t)-L_t.
 \tag{5}
 $$
 
-To prove (5), start with $D\cup P$. At step $i\le t$, retain $s_i$ if the hybrid assignment already contains it. Otherwise remove the action of $P$ on that element, if any, and insert $s_i$. Before any removal the rest of the hybrid assignment contains $S_{i-1}$. The $f$-loss of removing the action is therefore at most its recorded $f$-marginal. Each insertion has $f$-gain at least $q\,\Delta_{s_i}f(S_{i-1})$. The final hybrid consists of $D\cup S_t$ and the surviving actions of $P$ on unassigned elements. Their combined gain over $D\cup S_t$ is at most the sum of their $f$-marginals at $S_t$. Also, $f(S_t\mid D)=f(S_t)-L_t$. Summing the changes, and observing that the $f$-marginals of the retained actions also appear in $X_t$, proves (5). The hybrid at every step is legal, and its value is defined regardless of its label counts.
+To prove (5), start with $`D\cup P`$. At step $`i\le t`$, retain $`s_i`$ if the hybrid assignment already contains it. Otherwise remove the action of $`P`$ on that element, if any, and insert $`s_i`$. Before any removal the rest of the hybrid assignment contains $`S_{i-1}`$. The $`f`$-loss of removing the action is therefore at most its recorded $`f`$-marginal. Each insertion has $`f`$-gain at least $`q\,\Delta_{s_i}f(S_{i-1})`$. The final hybrid consists of $`D\cup S_t`$ and the surviving actions of $`P`$ on unassigned elements. Their combined gain over $`D\cup S_t`$ is at most the sum of their $`f`$-marginals at $`S_t`$. Also, $`f(S_t\mid D)=f(S_t)-L_t`$. Summing the changes, and observing that the $`f`$-marginals of the retained actions also appear in $`X_t`$, proves (5). The hybrid at every step is legal, and its value is defined regardless of its label counts.
 
 Now $V_t=H_t-L_t/\alpha$ is nondecreasing from zero by (3). Let
 
-$$
+```math
 k_0=\min\{F,H-L/\alpha\},\qquad C=F+G_P.
-$$
+```
 
-From (4) and (5), $F-X_t\le\alpha\min\{H_t,k_0\}$. Consequently
+From (4) and (5), $`F-X_t\le\alpha\min\{H_t,k_0\}`$. Consequently
 
-$$
+```math
 C\le H_t+(2m-t)a_{t+1}+\alpha\min\{H_t,k_0\}.
 \tag{6}
-$$
+```
 
 The assumption of a positive optimum gives $H>0$. Otherwise the first greedy marginal is zero, all singletons have zero value, and the bounds on both components imply that $h$ is identically zero. Since $0\le k_0\le H$, choose the unique $\theta$ with $k_0/H=I/J$, and put $\lambda=H/J$. The continuous ratio $I/J$ strictly increases from 0 to 1 because $I$ strictly increases, $Q$ strictly decreases, $I(0)=Q(1)=0$, and $J=I+Q$ is always positive.
 
 To bound $C$ for finite $m$, let $x=t/m$, set $s=-\log(1-x/2)$, and compare (6) with the differential equation
 
-$$
+```math
 \frac{dy}{ds}=C-y-\alpha\min\{y,k_0\},\qquad y(0)=0.
-$$
+```
 
 After any time interval of length $v$ along the nondecreasing solution, its derivative is at most $e^{-v}$ times its starting value. This follows from the slopes $-1-\alpha$ and $-1$ of the right-hand side as a function of $y$. On a grid step with $u=2m-t$, the time increment is $-\log(1-1/u)$, so the flow adds at most its initial derivative divided by $u$. The discrete map $y\mapsto y+[C-y-\alpha\min(y,k_0)]/u$ is nondecreasing since $u\ge 2$. Applying (6) on each step therefore shows that $H$ is at least the endpoint of the flow.
 
@@ -142,10 +141,10 @@ $$
 
 We prove the finite-instance bound
 
-$$
+```math
 T\ge\int_0^1\max\{qW+G_D,(W-L+G_D)e^{-\alpha x}\}\,dx.
 \tag{8}
-$$
+```
 
 After some of the last $d$ steps, let $Z$ be their total gain and $X$ the part contributed by actions in $D$. Let $c$ be the number of these matched actions, $u$ the number of steps left, and $K=d-c\ge u$. Define
 
@@ -153,18 +152,18 @@ $$
 A=W-L+G_D-\alpha(Z-X)-X,\qquad B=qW+G_D-X.
 $$
 
-If $u>0$, the next greedy gain $a$ satisfies $Ka\ge\max\{0,A,B\}$. To show $A\le Ka$, add all previous unmatched actions of the last $d$ steps, in greedy order, to $S_m\cup D$. Each such $f$-gain is at least $q$ times its gain on the greedy path. The resulting assignment can also be obtained by adding the remaining actions of $D$ to the current greedy assignment. In the latter order their combined $f$-gain is bounded by the sum of their current $f$-marginals. It follows that $W-L$ is at most the matched $f$-gain, plus $\alpha$ times the unmatched $f$-gain, plus this sum of current marginals. The singleton sum $G_D$ is bounded by the matched $g$-gain plus the sum of the remaining $g$-marginals. Each of the at most $K$ remaining actions is individually feasible. Adding the two bounds proves $A\le Ka$. The inequality $qW+G_D\le\sum_{o\in D}(qf_o+g_o)$ similarly gives $B\le Ka$, since each summand is no larger than its actual matched gain or current marginal.
+If $`u\gt 0`$, the next greedy gain $`a`$ satisfies $`Ka\ge\max\{0,A,B\}`$. To show $`A\le Ka`$, add all previous unmatched actions of the last $`d`$ steps, in greedy order, to $`S_m\cup D`$. Each such $`f`$-gain is at least $`q`$ times its gain on the greedy path. The resulting assignment can also be obtained by adding the remaining actions of $`D`$ to the current greedy assignment. In the latter order their combined $`f`$-gain is bounded by the sum of their current $`f`$-marginals. It follows that $`W-L`$ is at most the matched $`f`$-gain, plus $`\alpha`$ times the unmatched $`f`$-gain, plus this sum of current marginals. The singleton sum $`G_D`$ is bounded by the matched $`g`$-gain plus the sum of the remaining $`g`$-marginals. Each of the at most $`K`$ remaining actions is individually feasible. Adding the two bounds proves $`A\le Ka`$. The inequality $`qW+G_D\le\sum_{o\in D}(qf_o+g_o)`$ similarly gives $`B\le Ka`$, since each summand is no larger than its actual matched gain or current marginal.
 
 For $0\le t\le1$ define the potential
 
-$$
+```math
 \mathcal P(A,B,t)=\int_0^t\max\{0,B,Ae^{-\alpha x}\}\,dx,
 \qquad t=u/K.
-$$
+```
 
 When the new greedy action belongs to $D$, the parameters become $A-a,B-a,K-1$. Otherwise they become $A-\alpha a,B,K$. In both cases $u$ decreases by one. We show that the old potential is at most the new potential plus $a$, taking the terminal potential to be zero.
 
-If $K=1$, there is just one step left and the potential is at most the gain. Suppose $K>1$ and put $\epsilon=1/K$. Write $D_0=\max\{0,A,B\}$, so $a\ge\epsilon D_0$.
+If $`K=1`$, there is just one step left and the potential is at most the gain. Suppose $`K\gt 1`$ and put $`\epsilon=1/K`$. Write $`D_0=\max\{0,A,B\}`$, so $`a\ge\epsilon D_0`$.
 
 **Matched step.** The new integration length is $t'=(t-\epsilon)/(1-\epsilon)$, and $t-t'=\epsilon(1-t')$. Each branch of the integrand falls by at most $a$, and the old integrand is at most $D_0$. Therefore the drop in potential is at most
 
@@ -172,21 +171,21 @@ $$
 at'+D_0(t-t')=at'+\epsilon D_0(1-t')\le a .
 $$
 
-**Unmatched step.** Let $B_+=\max\{0,B\}$. If $A\le B_+$, the integrand remains constant at $B_+$ and the potential drops by $\epsilon B_+\le a$. If $A>B_+$, it suffices to check $a=\epsilon A$. An increase in $a$ changes the future potential by at most $\alpha(t-\epsilon)$ times that increase, so the gain plus new potential is nondecreasing in $a$. At $a=\epsilon A$ put
+**Unmatched step.** Let $`B_+=\max\{0,B\}`$. If $`A\le B_+`$, the integrand remains constant at $`B_+`$ and the potential drops by $`\epsilon B_+\le a`$. If $`A\gt B_+`$, it suffices to check $`a=\epsilon A`$. An increase in $`a`$ changes the future potential by at most $`\alpha(t-\epsilon)`$ times that increase, so the gain plus new potential is nondecreasing in $`a`$. At $`a=\epsilon A`$ put
 
-$$
+```math
 \sigma=-\log(1-\alpha\epsilon)/\alpha\ge\epsilon,\qquad
 p(x)=\max\{B_+,Ae^{-\alpha x}\}.
-$$
+```
 
-The new potential is $\int_\sigma^{t+\sigma-\epsilon}p(x)\,dx$. On $x\ge0$,
+The new potential is $`\int_\sigma^{t+\sigma-\epsilon}p(x)\,dx`$. On $`x\ge0`$,
 $p(x)\le B_++(A-B_+)e^{-\alpha x}$, which implies
 
-$$
+```math
 \int_0^\sigma p(x)\,dx\le A\epsilon+B_+(\sigma-\epsilon),
 \qquad
 \int_t^{t+\sigma-\epsilon}p(x)\,dx\ge B_+(\sigma-\epsilon).
-$$
+```
 
 Subtracting these estimates bounds the potential drop by $\epsilon A$.
 
@@ -202,12 +201,12 @@ $$
 
 Set $c_\alpha=(1-e^{-\alpha})/\alpha>1/2$ and $z=W/\lambda$. In (8), increasing both $A$ and $B$ by $G_D$ increases the integrand by at least $G_De^{-\alpha x}$. Since $L\le\alpha\lambda Q$,
 
-$$
+```math
 H+T\ge\lambda\left[J+\int_0^1\max\{qz,(z-\alpha Q)e^{-\alpha x}\}\,dx\right]
   +c_\alpha G_D .
-$$
+```
 
-At $z=0,\theta=0$ the quotient in (1) is 2, and its right derivative in $\theta$ there is $\alpha-\beta>0$. The quotient tends uniformly to $r/c_\alpha<2$ as $z\to\infty$. Indeed $q<e^{-\alpha}$, so for large $z$ the exponential branch dominates uniformly. The denominator is bounded below by the positive minimum of $J$, and the maximum exists by continuity on a bounded closed parameter set. Thus $R_*>2$ and $c_\alpha R_*>1$. Comparing the last two displayed bounds yields $R_*h(S)\ge r h(O)$.
+At $`z=0,\theta=0`$ the quotient in (1) is 2, and its right derivative in $`\theta`$ there is $`\alpha-\beta\gt 0`$. The quotient tends uniformly to $`r/c_\alpha\lt 2`$ as $`z\to\infty`$. Indeed $`q\lt e^{-\alpha}`$, so for large $`z`$ the exponential branch dominates uniformly. The denominator is bounded below by the positive minimum of $`J`$, and the maximum exists by continuity on a bounded closed parameter set. Thus $`R_*\gt 2`$ and $`c_\alpha R_*\gt 1`$. Comparing the last two displayed bounds yields $`R_*h(S)\ge r h(O)`$.
 
 For fixed $\theta$ and $0\le z\le Q$, the integral in (1) equals $qz$. The quotient on this interval is a linear fractional function and takes its maximum at $z=0$ or $z=Q$. Accordingly, tightness follows from constructing limits for $z=0$ and for $z\ge Q$.
 
@@ -222,7 +221,7 @@ g_v(X)=\frac{\sum_{o\in X}v_o-\beta\max_{o\in X}v_o}{r},
 \qquad \max\varnothing=0 .
 $$
 
-If the current maximum weight is $b$, the marginal of weight $v$ is $[v-\beta(v-b)_+]/r$, where $x_+=\max\{x,0\}$. It increases with $b$ and lies in $[v,v/r]$. Whenever an action of positive weight can be added to a compatible action of at least that weight, the actual curvature is $\beta$.
+If the current maximum weight is $`b`$, the marginal of weight $`v`$ is $`[v-\beta(v-b)_+]/r`$, where $`x_+=\max\{x,0\}`$. It increases with $`b`$ and lies in $`[v,v/r]`$. Whenever an action of positive weight can be added to a compatible action of at least that weight, the actual curvature is $`\beta`$.
 
 ### Common prefix
 
@@ -251,9 +250,9 @@ For $z=0$, give label 2 capacity $n$ and give each $b_i$ with $i>p$ its remainin
 
 Fix $z>0$ with $z\ge Q$. Add $\ell=n^2$ elements, each with a label-2 comparison action, and $d=n+\ell$ more elements, each with a label-2 competing action. Give label 2 capacity $d$. Define
 
-$$
+```math
 Q_n=(n-p)l/n,\qquad z_n=\max\{z,Q_n\},\qquad B_n=nz_n/\ell .
-$$
+```
 
 For $i>p$, spread $\alpha l$ of $b_i$'s coverage evenly over separate resources shared with the $\ell$ new comparison actions. Give $b_i$ private weight $q l+\varepsilon_n$. Each new comparison action will have singleton $B_n$, so its marginal after label 1 fills is
 
@@ -263,11 +262,11 @@ $$
 
 For $j=0,\ldots,d-1$, define
 
-$$
+```math
 y_{j+1}=\max\{qB_n,(1-\alpha/\ell)y_j\}.
-$$
+```
 
-Give competing action $j+1$ an independent shared resource of weight $y_j-y_{j+1}$ with each new comparison action. Add private weight to make its singleton $y_j+\eta_n$, where $\eta_n=\min\{n^{-3},(B_n-y_0)/2\}>0$. This is possible because its total shared weight is at most $\alpha y_j$. Give each new comparison action private weight $y_d$. Its total coverage is $B_n$ by the telescoping sum of all shared weights.
+Give competing action $`j+1`$ an independent shared resource of weight $`y_j-y_{j+1}`$ with each new comparison action. Add private weight to make its singleton $`y_j+\eta_n`$, where $`\eta_n=\min\{n^{-3},(B_n-y_0)/2\}\gt 0`$. This is possible because its total shared weight is at most $`\alpha y_j`$. Give each new comparison action private weight $`y_d`$. Its total coverage is $`B_n`$ by the telescoping sum of all shared weights.
 
 The share of coverage that any action can lose is at most $\alpha$ of its singleton. A main comparison action $c_i'$ receives positive shared weight and loses exactly this fraction in the legal assignment containing the $p$ actions that share with it. Thus $\kappa_f=\alpha$ in both versions of the construction. All unspecified actions are zero.
 
@@ -285,14 +284,14 @@ $$
 
 For the zero-gain version use $z_n=0$ and omit the final sum. Taking logarithms in the product for $l_i$ gives $l_i=(1-(i-1)/(2n))^\alpha+O(1/n)$, uniformly over the prefix. Hence $I_p/n\to I$ and $Q_n\to Q$. For positive $z$,
 
-$$
+```math
 y_j/B_n=\max\{q,(y_0/B_n)(1-\alpha/\ell)^j\},\qquad
 y_0/B_n\longrightarrow 1-\alpha Q/z,\qquad d/\ell\longrightarrow1 .
-$$
+```
 
 The sum of the $y_j$, divided by $n$, therefore tends to the integral in (1) by Riemann summation. The two perturbation totals vanish after division by $n$. At $\theta=0$ and $\theta=1$ we can use $p=1$ and $p=n-1$, respectively, so all instances still exhibit the actual curvatures.
 
-Choose parameters that maximize (1). Then $h(S)/V_n\to r/R_*$. Since $V_n\le h(O)$, and the lower bound already holds for the actual optimum of every instance, $h(S)/h(O)\to r/R_*$ as well.
+Choose parameters that maximize (1). Then $`h(S)/V_n\to r/R_*`$. Since $`V_n\le h(O)`$, and the lower bound already holds for the actual optimum of every instance, $`h(S)/h(O)\to r/R_*`$ as well.
 
 ## 6. A scalar equation for the ratio
 
@@ -300,10 +299,10 @@ Let $M=\max_{0\le\theta\le1}(2-\beta I)/J$, the value in (1) restricted to $z=0$
 
 Now suppose $r/q>M$. Put
 
-$$
+```math
 \Phi(s)=\int_0^1\max\{q,se^{-\alpha x}\}\,dx,\qquad
 \Psi(s)=\Phi(s)+(1-s)\Phi'(s).
-$$
+```
 
 For $Q>0$ and $z\ge Q$, the tail integral in (1) is $z\Phi(s)$ with $s=1-\alpha Q/z$. On $q\le s\le q e^\alpha<1$,
 
@@ -317,13 +316,13 @@ On this interval $\Psi$ strictly increases from $q$ to $c_\alpha$. Beyond it, $\
 
 Subtract $R$ times the denominator in (1) from the numerator and maximize over $z$. For $z\le Q$ the $z$-dependent part is $(r-Rq)z$, which is nondecreasing. For $z\ge Q>0$ its derivative is $r-R\Psi(s)$. Thus a maximizing choice is $z=\alpha Q/(1-s(R))$. As $\alpha\Phi'(s)=1-q/s$, substitution gives maximum contribution $(R-K(R))Q$. If $Q=0$, the maximum contribution is zero since $R c_\alpha>r$. Consequently $R_*$ is the unique solution in $(M,r/q)$ of
 
-$$
+```math
 \max_{0\le\theta\le1}
 \bigl\{2-(\beta+R)I(\theta)-K(R)Q(\theta)\bigr\}=0.
 \tag{10}
-$$
+```
 
-The left side is continuous. Before elimination it is the maximum of affine functions of $R$ with slopes bounded above by $-\min_\theta J(\theta)<0$, so it strictly decreases. At $R=r/q$, $K=R>M$, giving a strictly negative value. At $R=M$, $K<M$. For $\beta>0$, the prefix quotient decreases as $\theta$ approaches 1 from the left, because $I'=w$ and $J'(1)=0$. A prefix maximizer therefore has $Q>0$, giving strict positivity at $R=M$. For $\beta=0$, the prefix maximizer is $\theta=1$. The expression in braces has derivative $(K-M)w(1)<0$ there, so moving left gives strict positivity in this case as well. To evaluate the maximization in (10), minimize $(\beta+R)I+KQ$. Its derivative has the sign of $\beta+R-K[1+\alpha(1-\theta)/(2-\theta)]$, which increases with $\theta$. The minimum occurs at an endpoint or at the unique interior stationary point. At $R=R_*$ in the positive-tail regime, $K(R_*)<R_*$, so the derivative is positive at $\theta=1$. The maximizing parameter $\theta_*<1$ is unique and $Q(\theta_*)>0$. The associated parameter $z_*=\alpha Q(\theta_*)/[1-s(R_*)]>Q(\theta_*)$ is also unique.
+The left side is continuous. Before elimination it is the maximum of affine functions of $`R`$ with slopes bounded above by $`-\min_\theta J(\theta)\lt 0`$, so it strictly decreases. At $`R=r/q`$, $`K=R\gt M`$, giving a strictly negative value. At $`R=M`$, $`K\lt M`$. For $`\beta\gt 0`$, the prefix quotient decreases as $`\theta`$ approaches 1 from the left, because $`I'=w`$ and $`J'(1)=0`$. A prefix maximizer therefore has $`Q\gt 0`$, giving strict positivity at $`R=M`$. For $`\beta=0`$, the prefix maximizer is $`\theta=1`$. The expression in braces has derivative $`(K-M)w(1)\lt 0`$ there, so moving left gives strict positivity in this case as well. To evaluate the maximization in (10), minimize $`(\beta+R)I+KQ`$. Its derivative has the sign of $`\beta+R-K[1+\alpha(1-\theta)/(2-\theta)]`$, which increases with $`\theta`$. The minimum occurs at an endpoint or at the unique interior stationary point. At $`R=R_*`$ in the positive-tail regime, $`K(R_*)\lt R_*`$, so the derivative is positive at $`\theta=1`$. The maximizing parameter $`\theta_*\lt 1`$ is unique and $`Q(\theta_*)\gt 0`$. The associated parameter $`z_*=\alpha Q(\theta_*)/[1-s(R_*)]\gt Q(\theta_*)`$ is also unique.
 
 | $\alpha$ | $\beta$ | $\theta$ | $s$ | $\Gamma_2(\alpha,\beta)$ |
 |---:|---:|---:|---:|---:|
@@ -332,7 +331,7 @@ The left side is continuous. Before elimination it is the maximum of affine func
 | 0.9 | 0 | 0.323409054481 | 0.136319643297 | 0.361607532598 |
 | 0.9 | 0.2 | 0.299925085427 | 0.127180830659 | 0.310748898120 |
 
-For the last row, the matching family has $J\simeq0.884417$ and $z\simeq0.623673$. When label 1 fills, each of the $\ell$ comparison actions has about $12.72\%$ of its singleton value left as marginal gain. Over the first $26.72\%$ of the remaining steps in the limit, that gain drops to the curvature floor of $10\%$. The last $d$ steps yield about $6.80\%$ of the greedy value.
+For the last row, the matching family has $`J\simeq0.884417`$ and $`z\simeq0.623673`$. When label 1 fills, each of the $`\ell`$ comparison actions has about $`12.72\%`$ of its singleton value left as marginal gain. Over the first $`26.72\%`$ of the remaining steps in the limit, that gain drops to the curvature floor of $`10\%`$. The last $`d`$ steps yield about $`6.80\%`$ of the greedy value.
 
 When $r/q>M$, a positive fraction of greedy value after the first label fills is necessary in any sequence approaching the worst ratio. Equations (7) and (8) give $r h(O)\le M H+(r/q)T$. Thus for every sequence with $h(S)/h(O)\to r/R_*$,
 
@@ -364,24 +363,24 @@ $$
 
 The bracket is zero at $\theta=0$ and has derivative $\alpha w(\theta)\theta/(2-\theta)>0$ for $\theta>0$. The full expression is positive also at $\theta=0$, so $M<B_0$. With $x=T/(H+T)$, the bound from Section 6 now gives
 
-$$
+```math
 \frac{r h(O)}{h(S)}\le
 \min\{B_0-x,M+(r/q-M)x\}.
-$$
+```
 
 The right-hand side is continuous on $[0,1]$ and strictly less than $B_0$ at every point. By the matching instances, $R_*<B_0$.
 
-**The case $0\le\alpha\le\beta<1$.** Use $n\ge2$ element pairs $u_i,v_i$ and capacities $(n,n)$. Assign complementarity weight 1 to $(u_i,2)$ and $(v_i,1)$ in $g_v$ from Section 5, and add a modular bonus $1+\varepsilon$ to each $(u_i,1)$. Give other actions weight zero. On an assignment with $t$ elements take $f=0$ at $t=0$ and $f=\eta[1+q(t-1)]$ at $t\ge1$, for $\eta>0$. This nondecreasing concave count function extends to a monotone submodular function of the cardinality of an ordinary action set, so its restriction to legal assignments is $2$-submodular. Its actual curvature is $\alpha$. The component $g$ has actual curvature $\beta$, attained on two compatible unit-weight actions. Greedy first fills label 1 with all $(u_i,1)$, then fills label 2 with zero-$g$ actions. Its $g$-value is $n(1+\varepsilon)$. The assignment of all unit-weight actions has $g$-value $(2n-\beta)/r$. Both assignments have the same $f$-value. As $n\to\infty$ with $\varepsilon,\eta\to0$, the ratio approaches $r/2$ by (11) and comparison with this feasible value.
+**The case $`0\le\alpha\le\beta\lt 1`$.** Use $`n\ge2`$ element pairs $`u_i,v_i`$ and capacities $`(n,n)`$. Assign complementarity weight 1 to $`(u_i,2)`$ and $`(v_i,1)`$ in $`g_v`$ from Section 5, and add a modular bonus $`1+\varepsilon`$ to each $`(u_i,1)`$. Give other actions weight zero. On an assignment with $`t`$ elements take $`f=0`$ at $`t=0`$ and $`f=\eta[1+q(t-1)]`$ at $`t\ge1`$, for $`\eta\gt 0`$. This nondecreasing concave count function extends to a monotone submodular function of the cardinality of an ordinary action set, so its restriction to legal assignments is $`2`$-submodular. Its actual curvature is $`\alpha`$. The component $`g`$ has actual curvature $`\beta`$, attained on two compatible unit-weight actions. Greedy first fills label 1 with all $`(u_i,1)`$, then fills label 2 with zero-$`g`$ actions. Its $`g`$-value is $`n(1+\varepsilon)`$. The assignment of all unit-weight actions has $`g`$-value $`(2n-\beta)/r`$. Both assignments have the same $`f`$-value. As $`n\to\infty`$ with $`\varepsilon,\eta\to0`$, the ratio approaches $`r/2`$ by (11) and comparison with this feasible value.
 
 **The case $\alpha=1,\ \beta<1$.** Use $n\ge2$ element triples $u_i,v_i,w_i$ and capacities $(n,2n)$. The action $(u_i,1)$ covers a unit resource and a private resource of weight $\varepsilon>0$. The action $(v_i,2)$ covers just that unit resource. Use complementarity weight 1 in $g_v$ for $(u_i,2)$ and $(w_i,1)$, and weight zero elsewhere. Unspecified coverage is also zero. The action $(v_i,2)$ can lose its entire marginal, so the actual curvature of $f$ is 1. Two compatible unit-weight actions certify $\beta$ for $g$. Greedy fills label 1 with all $(u_i,1)$ and then gains zero. Its value is $n(1+\varepsilon)$. Choosing all $(v_i,2),(u_i,2),(w_i,1)$ gives $n+(2n-\beta)/r$. Letting $n\to\infty,\ \varepsilon\to0$ matches (11) at $r/(3-\beta)$.
 
 **The case $\beta=1$.** Take elements $u,v$ with capacities $(1,1)$ and actions $a=(u,1)$, $b=(u,2)$, $c=(v,1)$. Set
 
-$$
+```math
 g(X)=\varepsilon\,\mathbf 1_{\{a\in X\}}+\mathbf 1_{\{\{b,c\}\subseteq X\}}.
-$$
+```
 
-This is monotone and orthant-supermodular. Action $b$ has singleton zero and marginal 1 in the presence of $c$, so the actual curvature is 1. For $f$, give assignments of sizes $0,1,2$ the respective values $0,\varepsilon,(2-\alpha)\varepsilon$. Extending this nondecreasing concave count function with constant values beyond size 2 gives a monotone submodular function on the ordinary action set, so the restriction is $2$-submodular. The actual curvature on legal assignments is $\alpha$. Greedy starts with $a$ and then can only assign $v$ to label 2, for value $(3-\alpha)\varepsilon$. The feasible assignment $\{b,c\}$ has value at least 1. The infimum is zero as $\varepsilon\downarrow0$.
+This is monotone and orthant-supermodular. Action $`b`$ has singleton zero and marginal 1 in the presence of $`c`$, so the actual curvature is 1. For $`f`$, give assignments of sizes $`0,1,2`$ the respective values $`0,\varepsilon,(2-\alpha)\varepsilon`$. Extending this nondecreasing concave count function with constant values beyond size 2 gives a monotone submodular function on the ordinary action set, so the restriction is $`2`$-submodular. The actual curvature on legal assignments is $`\alpha`$. Greedy starts with $`a`$ and then can only assign $`v`$ to label 2, for value $`(3-\alpha)\varepsilon`$. The feasible assignment $`\{b,c\}`$ has value at least 1. The infimum is zero as $`\varepsilon\downarrow0`$.
 
 ## 8. Related results and verification
 
@@ -389,7 +388,7 @@ Ohsaka and Yoshida study maximum-marginal greedy for monotone $k$-submodular obj
 
 Bai and Bilmes study curvature guarantees for sums of a submodular and a supermodular function on ordinary sets. Their supplementary Lemma D.2 gives a cardinality-greedy prefix linear program that tracks when the greedy and comparison solutions share an action. The potential in (8) additionally keeps the curvature floor and the loss inherited from the first label. [Bai and Bilmes, ICML 2018](https://proceedings.mlr.press/v80/bai18a.html) · [Supplement](https://proceedings.mlr.press/v80/bai18a/bai18a-supp.pdf)
 
-Theorem 2 in the proceedings version of Matsuoka and Ohsaka states a factor $1/(1+2c)$ for the individual-capacity greedy algorithm, with $c$ the objective curvature in their Definition 1. A label-modular objective with weights $\left(\begin{smallmatrix}11&10\\10&1\end{smallmatrix}\right)$, two elements as rows and two unit-capacity labels as columns, has curvature zero under that definition. Greedy obtains $12$ and the optimum is $20$. This example contradicts the stated factor at $c=0$ for their maximum-marginal rule. [Matsuoka and Ohsaka, ACML 2021](https://proceedings.mlr.press/v157/matsuoka21b/matsuoka21b.pdf)
+Theorem 2 in the proceedings version of Matsuoka and Ohsaka states a factor $`1/(1+2c)`$ for the individual-capacity greedy algorithm, with $`c`$ the objective curvature in their Definition 1. A label-modular objective with weights $`\left(\begin{smallmatrix}11&10\\10&1\end{smallmatrix}\right)`$, two elements as rows and two unit-capacity labels as columns, has curvature zero under that definition. Greedy obtains $`12`$ and the optimum is $`20`$. This example contradicts the stated factor at $`c=0`$ for their maximum-marginal rule. [Matsuoka and Ohsaka, ACML 2021](https://proceedings.mlr.press/v157/matsuoka21b/matsuoka21b.pdf)
 
 The references above identify the results used for comparison. We make no claim about priority.
 

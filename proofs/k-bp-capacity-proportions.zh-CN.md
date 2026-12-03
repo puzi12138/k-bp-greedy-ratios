@@ -87,7 +87,7 @@ X_t\ge q f(O),\qquad r g(O)\le G_O.
 令 $`C=f(O)+G_O`$、$`K=\min\{f(O),H_k\}`$。以上不等式合并为
 
 ```math
-C\le H_t+(2k-t)b_{t+1}+\alpha\min\{H_t,K\}\qquad(0\le t<k).
+C\le H_t+(2k-t)b_{t+1}+\alpha\min\{H_t,K\}\qquad(0\le t\lt k).
 ```
 
 由于 $`r>0`$，最优值为正意味着至少一个 $`h`$ 单点值为正，且首步能比较所有单点。因此 $`H_k>0`$。取唯一的 $`\theta\in[0,1]`$ 使 $`I(\theta)/J(\theta)=K/H_k`$，再令 $`\lambda=H_k/J(\theta)`$。由于 $`I`$ 严格递增、$`Q`$ 严格递减，$`I/J`$ 从 $`0`$ 严格递增至 $`1`$。
@@ -161,7 +161,7 @@ M=\frac{4+\sqrt{16-24\beta+12\beta^2}}{3}.
 使用等容量前段界，令 $`C=f(O)+\sum_{o\in O}g_o=h(O)`$。最后一个等号成立，是因为 $`g`$ 的曲率为零时，每个正边际都等于单点值。保留不等式 $`C\le(1+\alpha)H_t+(2k-t)b_{t+1}`$，其中 $`0\le t<k`$。取 $`A_0=0`$，用下列等号递推与 $`H_t`$ 比较。
 
 ```math
-A_{t+1}=A_t+\frac{C-(1+\alpha)A_t}{2k-t},\qquad 0\le t<k .
+A_{t+1}=A_t+\frac{C-(1+\alpha)A_t}{2k-t},\qquad 0\le t\lt k .
 ```
 
 由于 $`2k-t\ge k+1\ge1+\alpha`$，每一步更新关于当前值不减，因而 $`H_t\ge A_t`$。对 $`1\le i\le k`$，令 $`a_i'=A_i-A_{i-1}`$。首项为 $`a_1'=C/(2k)`$，而第 $`i`$ 步后的剩余量 $`C-(1+\alpha)A_i`$ 等于 $`(2k-i-\alpha)a_i'`$。对 $`i\le k-1`$，再除以下一步的分母 $`2k-i`$，得 $`a_{i+1}'=a_i'(1-\alpha/(2k-i))`$。因此 $`A_k=(C/(2k))\sum_{i=1}^k l_i`$。在**第 $`i=k`$ 步**使用同一个剩余量恒等式，得 $`C-(1+\alpha)A_k=k(C/(2k))l_{k+1}`$。这说明乘积的末因子为 $`1-\alpha/k`$。
@@ -343,7 +343,7 @@ H+T\ge\lambda\mathcal B+c_\alpha G_D .
 这里 $`Q_*=Q(\theta_*)`$。若有子序列使 $`L/\lambda`$ 的极限严格小于 $`\alpha Q_*`$，归一化指数初值将严格大于 $`z_*-\alpha Q_*`$。后者又已经大于 $`qz_*`$，故在 $`x=0`$ 附近的正长度区间内，指数初值的增大会使归一化尾段下界严格超过 $`\tau_*`$。因此 $`L/\lambda\to\alpha Q_*`$。最后有
 
 ```math
-\tau_*<z_*-\alpha Q_* .
+\tau_*\lt z_*-\alpha Q_* .
 ```
 
 这是因为常数支严格小于 $`z_*-\alpha Q_*`$，指数支在每个 $`x>0`$ 处也严格小于该值。
@@ -370,7 +370,7 @@ C\le H_t+\min\{2m-t,2m-p\}a_{t+1}
 当 $`m\ge2`$ 时，与 $`y'=C-y-\alpha\min\{y,\lambda I\}`$、$`y(0)=0`$ 比较。分母为 $`u`$ 的离散步，对应流逝 $`-\log(1-1/u)`$ 的时间。右端作为 $`y`$ 的函数，斜率介于 $`-(1+\alpha)`$ 与 $`-1`$。从非负导数出发，该段流增长至多为初始导数除以 $`u`$，且离散更新因 $`u\ge2`$ 而保序。因此相应流的终值至多为 $`H`$。头 $`p`$ 步分母相同，均为 $`2m-p`$，其累计时间至少为 $`p/(2m-p)`$。原比较的头 $`p`$ 步累计时间为 $`\log(2m/(2m-p))`$，其后时间相同。故总时间至少为 $`\log2+\phi(\delta)`$，其中
 
 ```math
-\phi(x)=x/(2-x)+\log(1-x/2)>0\qquad(0<x\le1).
+\phi(x)=x/(2-x)+\log(1-x/2)\gt 0\qquad(0\lt x\le1).
 ```
 
 取 $`C=2\lambda`$ 的流，在 $`\log2`$ 处达到 $`H`$，导数为 $`\lambda w(\theta)`$。此后已达到截点 $`\lambda I`$，再经过时间 $`s`$ 的增量为 $`\lambda w(\theta)(1-e^{-s})`$。在固定时间，流对参数 $`C`$ 的 Lipschitz 常数至多为一。这可由两条有序流的差分不等式和右端对 $`y`$ 的斜率上界 $`-1`$ 得到。因而
@@ -401,7 +401,7 @@ C\le 2\lambda-\eta H,\qquad
 反过来，考虑任意预先指定的容量对 $`(a_j,b_j)`$，满足 $`a_j\le b_j`$、$`a_j\to\infty`$ 且 $`b_j/a_j\to\infty`$。在极值参数 $`(\theta_*,z_*)`$ 处使用已发表的正收益尾段匹配构造。对每个实例，令前段规模 $`n=a_j`$、末标签容量 $`d=b_j`$、尾段比较元素数 $`\ell=d-n`$。取截点 $`1\le p<n`$，使 $`p/n\to\theta_*`$。记原构造冻结后的前段价格为 $`l`$，并取 $`Q_n=(n-p)l/n`$、$`z_n=\max\{z_*,Q_n\}`$、$`B_n=nz_n/\ell`$。则 $`Q_n\to Q_*`$、$`B_n\to0`$、$`d/\ell\to1`$。尾段竞争价初值为 $`y_0=B_n-\alpha nQ_n/\ell`$，之后按下式递推。
 
 ```math
-y_{i+1}=\max\{qB_n,(1-\alpha/\ell)y_i\},\qquad 0\le i<d .
+y_{i+1}=\max\{qB_n,(1-\alpha/\ell)y_i\},\qquad 0\le i\lt d .
 ```
 
 给第 $`i+1`$ 个尾段竞争动作单点值 $`y_i+\eta_n`$，其中 $`\eta_n=\min\{d^{-2},(B_n-y_0)/2\}>0`$。尾段动作单点值趋于零，冻结后的前段价格有正下界，所以充分大的 $`j`$ 保证原前段竞争顺序。尾段竞争动作数恰为 $`d`$，比较解在末标签恰好使用 $`n+\ell=d`$ 个位置。共享覆盖仍满足曲率约束，同样的相容前段比较动作见证两项实际曲率。除以 $`n`$ 后，尾段奖励至多为 $`1/(dn)`$。由于 $`d/\ell\to1`$，原黎曼和比较给出尾段总收益除以 $`n`$ 后趋于 $`\tau_*`$。前段收益和比较值仍取得原匹配构造的归一化极限。因此，在这组预先指定的容量下，任意平局处理的贪心比都趋于 $`\Gamma_2`$。
@@ -622,7 +622,7 @@ r/q\le R_N \qquad\text{and}\qquad \xi\ge\tfrac12 .
 固定一段，记 $`m=m_j`$、$`P=|P_j|`$，写 $`V`$ 为这 $`P`$ 个实际比较动作的段初价格之和。逐步表示中的价格，是剩余覆盖边际加上 $`g`$ 单点值。令 $`D'`$ 为它们从本段贪心步骤获得的共享覆盖总量，$`H_t`$ 为本段前 $`t`$ 步贪心价格 $`b_i`$ 之和，下标在本段内编号。各 $`b_i`$ 是全程实际贪心收益到该步为止的最小值。对 $`t<m`$，令 $`E_t`$ 为前 $`t`$ 步中恰有一个实际比较动作因同元素而到达截止步的那些步。对这些动作记录截止步的价格，其余动作记录在第 $`t+1`$ 步前的价格。记账总价至多为 $`\sum_{i\in E_t}b_i+(P-|E_t|)b_{t+1}\le H_t+(P-t)b_{t+1}`$。从段初至记账时的总价下降量至多为 $`\min\{\alpha H_t,D'\}`$。因此
 
 ```math
-V\le H_t+(P-t)b_{t+1}+\min\{\alpha H_t,D'\}\qquad(0\le t<m).
+V\le H_t+(P-t)b_{t+1}+\min\{\alpha H_t,D'\}\qquad(0\le t\lt m).
 \tag{P2}
 ```
 
@@ -701,7 +701,7 @@ T-\tau_G\ge\left(1-\frac{\ell}{d}\right)(A_0-\tau_G).
 
 ```math
 \frac{\lambda_{j+1}}{\lambda_j}
-=\frac{qQ(\theta_j)}{2-I(\theta_{j+1})}\le q\qquad(1\le j<K).
+=\frac{qQ(\theta_j)}{2-I(\theta_{j+1})}\le q\qquad(1\le j\lt K).
 \tag{P8}
 ```
 

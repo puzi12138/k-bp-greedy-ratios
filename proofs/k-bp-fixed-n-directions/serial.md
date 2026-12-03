@@ -49,8 +49,7 @@ Here $`z\le1`$ is harmless because $`x_o+y_o\le b_1\le1`$. All variables are bou
 
 ```math
 \max_{\pi\ {\rm admissible}}R_\pi
-\ \le\ \frac r{\Gamma(C)}\ \le\
-\max_{\pi}R_\pi .
+\ \le\ \frac r{\Gamma(C)}\ \le\ \max_{\pi}R_\pi .
 \tag{S5}
 ```
 

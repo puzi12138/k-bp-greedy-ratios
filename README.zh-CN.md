@@ -10,7 +10,7 @@
 
 $`\beta=1`$ 时最坏比为零。$`\alpha\le\beta<1`$ 时为 $`(1-\beta)/2`$。$`\alpha=1`$ 且 $`\beta<1`$ 时为 $`(1-\beta)/(3-\beta)`$。在 $`0\le\beta<\alpha<1`$ 的情形，精确值由包含 $`N-2`$ 次反向更新的一元方程确定。它随 $`N`$ 严格下降，并以 $`((1-\alpha)/2)^N`$ 的阶趋近 $`(1-\beta)/(2+\alpha-\beta)`$。证明还刻画了哪些参数下，逼近最坏比的实例在倒数第二个标签满载后，必须取得占总贪心收益正比例的收益。[主定理与证明](proofs/k-bp-fixed-labels.zh-CN.md)
 
-如果预先指定容量向量，$`\beta<1`$ 时可用有限多个线性规划刻画精确最坏比。$`\beta=1`$ 时，每组指定容量对应的精确最坏比均为零。[指定容量的刻画](proofs/k-bp-fixed-labels.zh-CN.md#2-固定容量的有限线性规划) · [曲率边界](proofs/k-bp-fixed-labels.zh-CN.md#9-曲率边界)
+如果预先指定容量向量，$`\beta<1`$ 时可用有限多个线性规划刻画精确最坏比。$`\beta=1`$ 时，每组指定容量对应的精确最坏比均为零。[指定容量的刻画](proofs/k-bp-fixed-labels.zh-CN.md#2-固定容量的有限线性规划) · [曲率边界](proofs/k-bp-fixed-labels-sections-7-9.zh-CN.md#9-曲率边界)
 
 次模曲率 $`\alpha=1`$ 时，任意预定正整数容量向量的精确最坏比均可通过对贪心价格降幅作标量递推得到。逆系数是关于互补曲率的有限仿射函数上包络。例如容量 (2, 2, 5)、$`\beta=1/2`$ 时，锐值为 **61/279**。[一般定理与算例](proofs/k-bp-alpha-one-capacities/general.zh-CN.md)
 

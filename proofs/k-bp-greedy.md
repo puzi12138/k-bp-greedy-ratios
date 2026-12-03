@@ -6,33 +6,32 @@ For separate capacities, a companion proof determines the exact ratio at each fi
 
 Consider a greedy assignment algorithm with a total capacity or with separate label capacities. Each element can receive at most one label. The objective is the sum of a component with diminishing marginal gains and a component with increasing marginal gains. Let their respective curvatures be $\alpha$ and $\beta$. For $\beta<1$, the sharp worst-case approximation ratio of greedy is
 
-$$
+```math
 \boxed{\displaystyle
 \frac{1-\beta}{p+\max\{\alpha-\beta,0\}}},
 \qquad
 p=
 \begin{cases}
-1 & \text{for a total capacity},\\
-2 & \text{for separate label capacities}.
+1 & \text{for a total capacity},\\ 2 & \text{for separate label capacities}.
 \end{cases}
 \tag{1}
-$$
+```
 
 The lower bound holds for every resolution of ties. Sharpness means an infimum over instances with the specified actual curvatures and with arbitrarily large ground sets. Two labels suffice for the total-capacity constructions. For separate capacities, the construction with $\beta<\alpha<1$ allows the number of labels to grow. The matching constructions for $\alpha\le\beta$ and $\alpha=1$ use two labels. At $(\alpha,\beta)=(3/5,1/5)$, the two ratios in (1) are $4/7$ and $1/3$.
 
 ## Model and curvatures
 
-Let $V$ be a finite set of elements and let $[k]=\{1,\ldots,k\}$ be the label set. An action $s=(e,i)$ assigns label $i$ to element $e$. A legal assignment is a set of actions with at most one action per element. Assignments are compatible if they agree on every element they both assign. For a legal assignment $A$ and an action $s$ on an unassigned element, write $\Delta_s f(A)=f(A\cup\{s\})-f(A)$, and write $f_s=\Delta_s f(\varnothing)$. Use the same notation for other functions.
+Let $`V`$ be a finite set of elements and let $`[k]=\{1,\ldots,k\}`$ be the label set. An action $`s=(e,i)`$ assigns label $`i`$ to element $`e`$. A legal assignment is a set of actions with at most one action per element. Assignments are compatible if they agree on every element they both assign. For a legal assignment $`A`$ and an action $`s`$ on an unassigned element, write $`\Delta_s f(A)=f(A\cup\{s\})-f(A)`$, and write $`f_s=\Delta_s f(\varnothing)`$. Use the same notation for other functions.
 
 The objective $h=f+g$ is defined on all legal assignments, including assignments that exceed the capacities. Both components are normalized at the empty assignment, nonnegative and monotone. The component $f$ is $k$-submodular. The property used below is diminishing marginals under extension within the legal domain. For $A\subseteq B$ and $s$ addable to $B$, $\Delta_s f(A)\ge\Delta_s f(B)$. The component $g$ has increasing marginals under such extensions, so $\Delta_s g(A)\le\Delta_s g(B)$. Monotonicity also implies that the marginals of any two alternative labels on an unassigned element sum to a nonnegative value.
 
 Use the following full-domain curvatures, with both minima taken over legal additions.
 
-$$
-\alpha=1-\min_{\substack{A,s\\ f_s>0}}\frac{\Delta_s f(A)}{f_s},
+```math
+\alpha=1-\min_{\substack{A,s\\ f_s\gt 0}}\frac{\Delta_s f(A)}{f_s},
 \qquad
-\beta=1-\min_{\substack{A,s\\ \Delta_s g(A)>0}}\frac{g_s}{\Delta_s g(A)}.
-$$
+\beta=1-\min_{\substack{A,s\\ \Delta_s g(A)\gt 0}}\frac{g_s}{\Delta_s g(A)}.
+```
 
 An empty minimum in these definitions is taken to be $1$. Set $q=1-\alpha$ and $r=1-\beta>0$. For every legal addition,
 
@@ -55,7 +54,7 @@ where $S$ is the final greedy assignment and $O$ is an optimal assignment. Ratio
 
 ## Two elements and a conflict between labels
 
-Take elements $u,v$, two labels and total capacity $2$. Let $f$ count the weight of covered resources. Action $(u,1)$ covers resources of weights $10$ and $1$. Action $(u,2)$ covers a separate resource of weight $10$. Either label on $v$ covers only the weight-$10$ resource used by $(u,1)$. Let $g(A)=|A|$.
+Take elements $`u,v`$, two labels and total capacity $`2`$. Let $`f`$ count the weight of covered resources. Action $`(u,1)`$ covers resources of weights $`10`$ and $`1`$. Action $`(u,2)`$ covers a separate resource of weight $`10`$. Either label on $`v`$ covers only the weight-$`10`$ resource used by $`(u,1)`$. Let $`g(A)=|A|`$.
 
 | Status of $u$ | $v$ unassigned | $v$ labeled 1 | $v$ labeled 2 |
 | --- | ---: | ---: | ---: |
@@ -82,12 +81,12 @@ For the first bound, delete old actions one at a time. The background after each
 
 For the second bound, add the actions of $O$ in any order. Their $f$ gains are at most the corresponding singleton values. The charged gain for each action is at least $q$ times that value. For the third bound, (2) gives $rg(O)\le\sum_{s\in O}g_s$, and each charged $g$ gain is at least $g_s$.
 
-Put $b=\max\{r-q,0\}=\max\{\alpha-\beta,0\}$. When $r\le q$, (3) gives $rf(O)\le X$. When $r>q$, combine the first two bounds in (3) with respective weights $(r-q)/\alpha$ and $(1-r)/\alpha$. Both are nonnegative and sum to $1$, giving $rf(O)\le X+b F_I$. Thus
+Put $`b=\max\{r-q,0\}=\max\{\alpha-\beta,0\}`$. When $`r\le q`$, (3) gives $`rf(O)\le X`$. When $`r\gt q`$, combine the first two bounds in (3) with respective weights $`(r-q)/\alpha`$ and $`(1-r)/\alpha`$. Both are nonnegative and sum to $`1`$, giving $`rf(O)\le X+b F_I`$. Thus
 
-$$
+```math
 r\,\mathrm{OPT}\le pH+b F_I\le pH+b f(S)\le(p+b)H.
 \tag{4}
-$$
+```
 
 This proves the lower bound in (1). The term $pH+b f(S)$ also gives a bound using the component value $f(S)$ from the greedy run.
 
@@ -103,7 +102,7 @@ G_w(A)=\frac{\sum_{s\in A}w_s-\beta\max_{s\in A}w_s}{r},
 \tag{5}
 $$
 
-If the current maximum weight is $M$, an action of weight $w$ gains $[w-\beta(w-M)_+]/r$, with $(z)_+=\max\{z,0\}$. This is nondecreasing in $M$, and lies between $w$ and $w/r$. When two compatible actions have unit weight and the first is present, the second gains $1/r$ from a singleton value of $1$. The constructions have such actions, so the actual curvature of $G_w$ is $\beta$.
+If the current maximum weight is $`M`$, an action of weight $`w`$ gains $`[w-\beta(w-M)_+]/r`$, with $`(z)_+=\max\{z,0\}`$. This is nondecreasing in $`M`$, and lies between $`w`$ and $`w/r`$. When two compatible actions have unit weight and the first is present, the second gains $`1/r`$ from a singleton value of $`1`$. The constructions have such actions, so the actual curvature of $`G_w`$ is $`\beta`$.
 
 ### The case $\alpha>\beta$
 
@@ -144,7 +143,7 @@ The two assignments compared in each construction use the same number of element
 
 In each family the choices that determine the value have a strict gain gap from the competing actions. Ties within a layer or among the final zero-gain choices leave the value unchanged. Since $J\le\mathrm{OPT}$, every limit of $H/J$ above is an upper bound on the worst-case ratio, and (4) gives the matching lower bound. With separate capacities and exactly two labels, the guarantee improves strictly for every $0\le\beta<\alpha<1$. The companion proof gives the exact two-label ratio for every curvature pair, with capacities allowed to vary across instances. [Exact two-label theorem and proof](k-bp-two-label-exact.md)
 
-At $\beta=1$ the sharp uniform ratio is zero for either capacity model. Take two elements and keep the same count-based $f$. Its second increment is $q$ times its first, so its actual curvature remains $\alpha$. With total capacity $2$, give each label-$1$ action a modular gain $\varepsilon>0$ in $g$ and reward the two label-$2$ actions with a unit bonus only when both are present. With separate capacities of $1$, give $(u,1)$ gain $\varepsilon$ and grant the unit bonus only when $(u,2)$ and $(v,1)$ are both present. The unit bonus has increasing marginals and gives curvature $\beta=1$, since each of its actions has singleton value zero. Greedy chooses a positive-gain modular action first and thereby forfeits the bonus. Its value tends to zero as $\varepsilon,\eta\to0$. The bonus assignment is feasible and gives $\mathrm{OPT}\ge1$.
+At $`\beta=1`$ the sharp uniform ratio is zero for either capacity model. Take two elements and keep the same count-based $`f`$. Its second increment is $`q`$ times its first, so its actual curvature remains $`\alpha`$. With total capacity $`2`$, give each label-$`1`$ action a modular gain $`\varepsilon\gt 0`$ in $`g`$ and reward the two label-$`2`$ actions with a unit bonus only when both are present. With separate capacities of $`1`$, give $`(u,1)`$ gain $`\varepsilon`$ and grant the unit bonus only when $`(u,2)`$ and $`(v,1)`$ are both present. The unit bonus has increasing marginals and gives curvature $`\beta=1`$, since each of its actions has singleton value zero. Greedy chooses a positive-gain modular action first and thereby forfeits the bonus. Its value tends to zero as $`\varepsilon,\eta\to0`$. The bonus assignment is feasible and gives $`\mathrm{OPT}\ge1`$.
 
 ## Related results and verification
 

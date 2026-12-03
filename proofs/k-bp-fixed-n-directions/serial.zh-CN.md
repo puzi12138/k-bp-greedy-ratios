@@ -49,8 +49,7 @@ r\sum_{o=1}^P x_o+\sum_{o=1}^P y_o-\beta z
 
 ```math
 \max_{\pi\ {\rm admissible}}R_\pi
-\ \le\ \frac r{\Gamma(C)}\ \le\
-\max_{\pi}R_\pi .
+\ \le\ \frac r{\Gamma(C)}\ \le\ \max_{\pi}R_\pi .
 \tag{S5}
 ```
 

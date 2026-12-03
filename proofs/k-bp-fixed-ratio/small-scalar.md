@@ -1,6 +1,6 @@
 # An explicit scalar equation for positive supermodular curvature
 
-[Main results](fixed-ratio.md) · [简体中文](small-scalar.zh-CN.md) · [Exact ratio for proportions close to equality](near-equality.md) · [The right derivative at equal capacities](derivative.md) · [A certified ratio interval at $(\alpha,\beta)=(0.9,0.2)$](small-certificate.md)
+[Main results](fixed-ratio.md) · [简体中文](small-scalar.zh-CN.md) · [Exact ratio for proportions close to equality](near-equality.md) · [The right derivative at equal capacities](derivative.md) · [A certified ratio interval at $`(\alpha,\beta)=(0.9,0.2)`$](small-certificate.md)
 
 Suppose $0<\beta<\alpha<1$ and $r>qM$. Keep $q=1-\alpha$, $r=1-\beta$, the equal-capacity coefficient $M$, and its optimizing angle $\theta_*$. Write $\rho=1+\delta>1$. The following formula gives the exact coefficient $R_\delta=r/\gamma_{1+\delta}$ for all sufficiently small $\delta>0$. It also certifies the coefficient at any particular positive $\delta$ for which the stated realization conditions hold.
 
@@ -31,12 +31,12 @@ $$
 
 The realization conditions are
 
-$$
-0<u<1,\qquad 0<x_c<t<1,\qquad
-p>qu,\qquad
+```math
+0\lt u\lt 1,\qquad 0\lt x_c\lt t\lt 1,\qquad
+p\gt qu,\qquad
 (1-t)p+\frac{\delta(u-p)}{\alpha}\ge\delta u .
 \tag{S15}
-$$
+```
 
 Here $x_c$ is the point where the extra comparison actions first reach the common comparison price. The main comparison prices stop decreasing at time $t$ at price $p$. The last inequality guarantees enough early coverage to reduce the extra actions to their curvature floor.
 
@@ -44,14 +44,12 @@ Here $x_c$ is the point where the extra comparison actions first reach the commo
 
 Let $Y_\delta(C,F,U)$ be the terminal height of the flow starting at zero with derivative
 
-$$
+```math
 \max\left\{
-\frac{C-y-\alpha F}{2-x},\
-\frac{C-(1+\alpha)y}{2-x},\
-\frac{C+U-(1+\alpha)y}{2+\delta-x}
+\frac{C-y-\alpha F}{2-x},\ \frac{C-(1+\alpha)y}{2-x},\ \frac{C+U-(1+\alpha)y}{2+\delta-x}
 \right\}.
 \tag{S16}
-$$
+```
 
 Write $Y_\delta(F,U)=Y_\delta(2,F,U)$ as in (S1). The extraction in (E2) uses just the first $a$ steps, where $a$ is the smaller capacity. It yields $H\ge Y_\delta(C,F,W)-o(1)$ along a sequence with both capacities growing and ratio tending to $1+\delta$, after normalizing $h(S)=1$. Indeed, the candidate inequality for $D$ in (E2) has $W+G$, so replacing it by $W$ gives a valid lower bound. The three discrete inequalities then compare with (S16) by an increasing Euler update. Under this normalization $qW+G\le T\le1$, and $F\le C\le 2^{1+\alpha}$ by the ordinary $2a$-comparison flow applied to the first inequality of (E2) with $L_t$ omitted. Thus the flow parameters are bounded. The Euler error is $O(1/a)$ and the difference caused by a vanishing capacity ratio error is $o(1)$.
 
@@ -112,12 +110,12 @@ The construction with two groups of comparison actions used for (S2) now realize
 
 ## Local uniqueness and sample substitutions
 
-At $R=M$, put $D_*=2-\theta_*$ and recall $\beta=M\alpha(1-\theta_*)/D_*$ and $M J(\theta_*)=2-\beta I(\theta_*)$. These give $Q_M=\alpha M/D_*$ and
+At $`R=M`$, put $`D_*=2-\theta_*`$ and recall $`\beta=M\alpha(1-\theta_*)/D_*`$ and $`M J(\theta_*)=2-\beta I(\theta_*)`$. These give $`Q_M=\alpha M/D_*`$ and
 
-$$
+```math
 2(M+\beta-1-\alpha)=D_*w(\theta_*)Q_M/\alpha,\qquad
 \kappa_M=D_*/2,\qquad v_M=z_* .
-$$
+```
 
 Here $z_*$ is the strictly positive quantity below one in the right derivative formula (E1). Thus the right side of (S14) is zero at $M$. Its numerator has positive derivative there, because
 
@@ -128,9 +126,9 @@ $$
 \frac{d}{dR}\frac{\alpha R}{Q_R}=-\frac{\alpha\beta}{Q_R^2}.
 $$
 
-The analytic inverse function theorem gives a unique root near $M$ for small $\delta$. The limiting $x_c$ and $u$ are precisely $x_*$ and $u_*$ from (E7), and $t\to\theta_*<1$. At $\delta=0$ the last expression on the left of (S15) is $(1-\theta_*)w(\theta_*)>0$, while the right side is zero. Also $w(\theta_*)>q\ge qu_*$. All the conditions therefore hold for sufficiently small positive $\delta$.
+The analytic inverse function theorem gives a unique root near $`M`$ for small $`\delta`$. The limiting $`x_c`$ and $`u`$ are precisely $`x_*`$ and $`u_*`$ from (E7), and $`t\to\theta_*\lt 1`$. At $`\delta=0`$ the last expression on the left of (S15) is $`(1-\theta_*)w(\theta_*)\gt 0`$, while the right side is zero. Also $`w(\theta_*)\gt q\ge qu_*`$. All the conditions therefore hold for sufficiently small positive $`\delta`$.
 
-For $(\alpha,\beta)=(0.9,0.2)$, the following are rounded substitutions in (S14) and (S19). In both positive-$\delta$ rows, the scalar residual and the trial surplus residual were below $3\times10^{-84}$ in 85-digit arithmetic. The decimal rows do not determine the largest interval on which the realization conditions hold.
+For $`(\alpha,\beta)=(0.9,0.2)`$, the following are rounded substitutions in (S14) and (S19). In both positive-$`\delta`$ rows, the scalar residual and the trial surplus residual were below $`3\times10^{-84}`$ in 85-digit arithmetic. The decimal rows do not determine the largest interval on which the realization conditions hold.
 
 | $\delta$ | $R$ | $r/R$ | $Y-F-\delta u$ |
 |---:|---:|---:|---:|

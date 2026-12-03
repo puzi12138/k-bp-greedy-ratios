@@ -1,8 +1,8 @@
 # 正超模曲率时的显式标量方程
 
-[完整结论](fixed-ratio.zh-CN.md) · [English](small-scalar.md) · [近等容量时的精确比](near-equality.zh-CN.md) · [等容量处的右导数](derivative.zh-CN.md) · [曲率 $(\alpha,\beta)=(0.9,0.2)$ 下的认证比例区间](small-certificate.zh-CN.md)
+[完整结论](fixed-ratio.zh-CN.md) · [English](small-scalar.md) · [近等容量时的精确比](near-equality.zh-CN.md) · [等容量处的右导数](derivative.zh-CN.md) · [曲率 $`(\alpha,\beta)=(0.9,0.2)`$ 下的认证比例区间](small-certificate.zh-CN.md)
 
-设 $0<\beta<\alpha<1$ 且 $r>qM$。沿用 $q=1-\alpha$、$r=1-\beta$、等容量系数 $M$ 及其最优角 $\theta_*$。记 $\rho=1+\delta>1$。对所有充分小的 $\delta>0$，以下公式给出精确系数 $R_\delta=r/\gamma_{1+\delta}$。对具体的正数 $\delta$，只要满足所列实现条件，也可由此认证精确系数。
+设 $`0\lt \beta\lt \alpha\lt 1`$ 且 $`r\gt qM`$。沿用 $`q=1-\alpha`$、$`r=1-\beta`$、等容量系数 $`M`$ 及其最优角 $`\theta_*`$。记 $`\rho=1+\delta\gt 1`$。对所有充分小的 $`\delta\gt 0`$，以下公式给出精确系数 $`R_\delta=r/\gamma_{1+\delta}`$。对具体的正数 $`\delta`$，只要满足所列实现条件，也可由此认证精确系数。
 
 对试探系数 $R$，定义
 
@@ -20,7 +20,7 @@ $$
 \tag{S14}
 $$
 
-在 $M$ 附近，其根唯一。要认证某个给定 $\delta>0$ 所对应的根，要求 $R\ge2$、$Q_R>0$、$0<v_R<1$、$\kappa_R>0$。定义
+在 $`M`$ 附近，其根唯一。要认证某个给定 $`\delta\gt 0`$ 所对应的根，要求 $`R\ge2`$、$`Q_R\gt 0`$、$`0\lt v_R\lt 1`$、$`\kappa_R\gt 0`$。定义
 
 $$
 u=(\kappa_R/v_R)^\alpha,\qquad
@@ -31,27 +31,25 @@ $$
 
 实现条件为
 
-$$
-0<u<1,\qquad 0<x_c<t<1,\qquad
-p>qu,\qquad
+```math
+0\lt u\lt 1,\qquad 0\lt x_c\lt t\lt 1,\qquad
+p\gt qu,\qquad
 (1-t)p+\frac{\delta(u-p)}{\alpha}\ge\delta u .
 \tag{S15}
-$$
+```
 
-这里，$x_c$ 是新增比较动作首次与主要比较动作价格相等的时刻。在时刻 $t$，主要比较动作的价格停在 $p$。最后一个不等式保证有足够的早期覆盖预算将新增动作的价格压至曲率下限。
+这里，$`x_c`$ 是新增比较动作首次与主要比较动作价格相等的时刻。在时刻 $`t`$，主要比较动作的价格停在 $`p`$。最后一个不等式保证有足够的早期覆盖预算将新增动作的价格压至曲率下限。
 
 ## 由前 $a$ 步得到的全局界
 
 令 $Y_\delta(C,F,U)$ 为从零出发、导数为下式的流在终点的高度
 
-$$
+```math
 \max\left\{
-\frac{C-y-\alpha F}{2-x},\
-\frac{C-(1+\alpha)y}{2-x},\
-\frac{C+U-(1+\alpha)y}{2+\delta-x}
+\frac{C-y-\alpha F}{2-x},\ \frac{C-(1+\alpha)y}{2-x},\ \frac{C+U-(1+\alpha)y}{2+\delta-x}
 \right\}.
 \tag{S16}
-$$
+```
 
 记 $Y_\delta(F,U)=Y_\delta(2,F,U)$，与 (S1) 相同。式 (E2) 的提取只使用前 $a$ 步，其中 $a$ 为较小容量。把 $h(S)$ 归一化为一后，对两个容量都增长、比例趋于 $1+\delta$ 的序列，它给出 $H\ge Y_\delta(C,F,W)-o(1)$。具体地，(E2) 对 $D$ 的候选约束含有 $W+G$，把它替换为 $W$ 仍得有效下界。三个离散不等式对应 (S16) 的单调显式更新。在此归一化下有 $qW+G\le T\le1$。略去 (E2) 第一式中的 $L_t$，用通常的 $2a$ 项比较流得到 $F\le C\le 2^{1+\alpha}$。故流的参数有界。显式迭代误差为 $O(1/a)$，趋零的容量比例误差引起的变化为 $o(1)$。
 
@@ -65,7 +63,7 @@ $$
 
 这是 (E2) 的比较分子界及 $T\ge qW+G$ 的直接结果，允许前 $a$ 步中任意标签选择和任意共同动作。若对所有 $F,U\ge0$ 都有 $2-\beta F+rU-R(Y_\delta(F,U)+qU)\le0$，则 $(C,F,U)$ 的正齐次性给出对每个 $C>0$ 的同一界。由连续性，它对 $C=0$ 也成立。此时 (S17) 给出极限系数的上界 $R$。
 
-固定 $\delta$ 后，$Y_\delta(F,U)$ 是 $(F,U)$ 的凸函数。(S16) 中每个向量场关于 $(y,F,U)$ 都是仿射的，因此两个解的加权平均是相应参数对加权平均后的上解。标量比较即证此断言。故试探净收益
+固定 $`\delta`$ 后，$`Y_\delta(F,U)`$ 是 $`(F,U)`$ 的凸函数。(S16) 中每个向量场关于 $`(y,F,U)`$ 都是仿射的，因此两个解的加权平均是相应参数对加权平均后的上解。标量比较即证此断言。故试探净收益
 
 $$
 2-\beta F+rU-R\bigl(Y_\delta(F,U)+qU\bigr)
@@ -76,7 +74,7 @@ $$
 
 ## 求解驻点方程
 
-对 $0<u<1$，取 $U=\delta u$ 并令 $x_c=2(1-u^{1/\alpha})$。设 (S16) 的第一项在 $t\in(x_c,1)$ 开始取到最大值。令 $s=1+\delta$、$D=2+\delta-t$、$L=\delta+2u^{1/\alpha}$，记 $p=u(D/L)^\alpha$，并令 $A$ 为 $t$ 处的高度。第二项给出至 $x_c$ 为止的价格 $w(x)=(1-x/2)^\alpha$。第三项给出 $x_c$ 到 $t$ 的价格 $u[(2+\delta-x)/L]^\alpha$。第一项此后将价格固定在 $p$。使第一项与第三项在 $t$ 处相等，得到
+对 $`0\lt u\lt 1`$，取 $`U=\delta u`$ 并令 $`x_c=2(1-u^{1/\alpha})`$。设 (S16) 的第一项在 $`t\in(x_c,1)`$ 开始取到最大值。令 $`s=1+\delta`$、$`D=2+\delta-t`$、$`L=\delta+2u^{1/\alpha}`$，记 $`p=u(D/L)^\alpha`$，并令 $`A`$ 为 $`t`$ 处的高度。第二项给出至 $`x_c`$ 为止的价格 $`w(x)=(1-x/2)^\alpha`$。第三项给出 $`x_c`$ 到 $`t`$ 的价格 $`u[(2+\delta-x)/L]^\alpha`$。第一项此后将价格固定在 $`p`$。使第一项与第三项在 $`t`$ 处相等，得到
 
 $$
 A=\frac{2+\delta u-Dp}{1+\alpha},\qquad
@@ -85,7 +83,7 @@ Y=A+(D-s)p .
 \tag{S19}
 $$
 
-反过来，对任意 $0<x_c<t<1$，(S19) 都给出上述三阶段的解。在 $t$ 之前，$\alpha y-\delta(u-y')_+$ 严格增至 $\alpha F$，因此第一项不超过当前取到最大值的一项。$t$ 之后，该量在恒价路径上至少为 $\alpha F$。在价格递减段，$x_c$ 前由第二项取到最大值，之后由第三项取到。特别地，$\partial_t F=(2-t)p/D>0$。对固定的 $\delta>0$，$(t,u)\mapsto(F,U)$ 是局部光滑坐标变换，终点高度在该点可微。
+反过来，对任意 $`0\lt x_c\lt t\lt 1`$，(S19) 都给出上述三阶段的解。在 $`t`$ 之前，$`\alpha y-\delta(u-y')_+`$ 严格增至 $`\alpha F`$，因此第一项不超过当前取到最大值的一项。$`t`$ 之后，该量在恒价路径上至少为 $`\alpha F`$。在价格递减段，$`x_c`$ 前由第二项取到最大值，之后由第三项取到。特别地，$`\partial_t F=(2-t)p/D\gt 0`$。对固定的 $`\delta\gt 0`$，$`(t,u)\mapsto(F,U)`$ 是局部光滑坐标变换，终点高度在该点可微。
 
 令
 
@@ -112,12 +110,12 @@ $$
 
 ## 局部唯一性与数值代入
 
-在 $R=M$ 处，令 $D_*=2-\theta_*$，并回顾 $\beta=M\alpha(1-\theta_*)/D_*$ 及 $M J(\theta_*)=2-\beta I(\theta_*)$。由此得到 $Q_M=\alpha M/D_*$ 及
+在 $`R=M`$ 处，令 $`D_*=2-\theta_*`$，并回顾 $`\beta=M\alpha(1-\theta_*)/D_*`$ 及 $`M J(\theta_*)=2-\beta I(\theta_*)`$。由此得到 $`Q_M=\alpha M/D_*`$ 及
 
-$$
+```math
 2(M+\beta-1-\alpha)=D_*w(\theta_*)Q_M/\alpha,\qquad
 \kappa_M=D_*/2,\qquad v_M=z_* .
-$$
+```
 
 这里的 $z_*$ 是右导数公式 (E1) 中介于零和一之间的量。因此 (S14) 的右侧在 $M$ 处为零。其分子在该点的导数为正，因为
 
@@ -128,7 +126,7 @@ $$
 \frac{d}{dR}\frac{\alpha R}{Q_R}=-\frac{\alpha\beta}{Q_R^2}.
 $$
 
-解析反函数定理给出小 $\delta$ 时 $M$ 附近的唯一根。$x_c,u$ 的极限正是 (E7) 中的 $x_*,u_*$，而 $t\to\theta_*<1$。在 $\delta=0$ 处，(S15) 最后一个不等式的左边为 $(1-\theta_*)w(\theta_*)>0$，右边为零。还有 $w(\theta_*)>q\ge qu_*$。因此对充分小的正数 $\delta$，全部条件成立。
+解析反函数定理给出小 $`\delta`$ 时 $`M`$ 附近的唯一根。$`x_c,u`$ 的极限正是 (E7) 中的 $`x_*,u_*`$，而 $`t\to\theta_*\lt 1`$。在 $`\delta=0`$ 处，(S15) 最后一个不等式的左边为 $`(1-\theta_*)w(\theta_*)\gt 0`$，右边为零。还有 $`w(\theta_*)\gt q\ge qu_*`$。因此对充分小的正数 $`\delta`$，全部条件成立。
 
 对 $(\alpha,\beta)=(0.9,0.2)$，下表是将数值代入 (S14) 和 (S19) 后的近似值。两行正 $\delta$ 在 85 位运算下的标量残差与试探净收益残差均小于 $3\times10^{-84}$。这些小数仅检验所列参数点，(S15) 成立的最大区间另需确定。
 

@@ -16,7 +16,7 @@ The variational data are a finite list of nonincreasing prices, the masses of gr
 
 Take any finite price list $b_1\ge\cdots\ge b_B\ge0$. One unit of mass represents $n$ elements in the limit. The label capacities in mass units are $c_1=1$ and $c_2=\rho$. Choose a first full label $a_0$ and its cutoff level $u$. Write $a_1$ for the other label and set $D_{a_0}=u$, $D_{a_1}=B$. After level $u$ only label $a_1$ can be used by the greedy rows. Adjacent levels may have equal prices, so a level can also be split at the same price. If a label fills partway through its cutoff level, some competition ends earlier within that level.
 
-At level $i$ there are rows of type $(a,k)$ with mass $m_{iak}\ge0$. Here $a\in\{1,2\}$ is the greedy label and $k\in\{0,1,2\}$ is the label of the same element in the comparison assignment, with $k=0$ when the element is absent from that assignment. The sum of row masses on each label $a$ must equal $c_a$. Every positive-mass row type with $k\ne0$ has a corresponding comparison column with the same mass. If $k=a$ call it a **common column**, since its greedy and comparison actions coincide. All other columns are **ordinary**. On each label there may also be one independent ordinary column on elements used only by the comparison assignment. The total comparison mass on each label is at most its capacity. Write $m_o$ for the mass of column $o$, and put
+At level $`i`$ there are rows of type $`(a,k)`$ with mass $`m_{iak}\ge0`$. Here $`a\in\{1,2\}`$ is the greedy label and $`k\in\{0,1,2\}`$ is the label of the same element in the comparison assignment, with $`k=0`$ when the element is absent from that assignment. The sum of row masses on each label $`a`$ must equal $`c_a`$. Every positive-mass row type with $`k\ne0`$ has a corresponding comparison column with the same mass. If $`k=a`$ call it a **common column**, since its greedy and comparison actions coincide. All other columns are **ordinary**. On each label there may also be one independent ordinary column on elements used only by the comparison assignment. The total comparison mass on each label is at most its capacity. Write $`m_o`$ for the mass of column $`o`$, and put
 
 $$
 d_o=\min(i,D_k)\quad\text{for a same-element column},\qquad
@@ -36,7 +36,7 @@ $$
 U_o^-(i)=U_o^+(i)=\bigl(b_{d_o}+\ell_o-b_{\min(i,d_o)}\bigr)_+.
 $$
 
-For a common column with cutoff $j$, put $v_o=r b_j+(1+\beta q/\alpha)\ell_o$. For $i<j$, both requirements are $(v_o-b_i)_+$. At $i=j$ set $U_o^-(j)=(v_o-b_j)_+$ and $U_o^+(j)=\ell_o$. For $i>j$, both are $\ell_o$. Inequality (1) gives $U_o^-(j)\le\ell_o$. The increase within level $j$ allows other greedy rows at the same price to cover some resources before this common column is selected.
+For a common column with cutoff $`j`$, put $`v_o=r b_j+(1+\beta q/\alpha)\ell_o`$. For $`i\lt j`$, both requirements are $`(v_o-b_i)_+`$. At $`i=j`$ set $`U_o^-(j)=(v_o-b_j)_+`$ and $`U_o^+(j)=\ell_o`$. For $`i\gt j`$, both are $`\ell_o`$. Inequality (1) gives $`U_o^-(j)\le\ell_o`$. The increase within level $`j`$ allows other greedy rows at the same price to cover some resources before this common column is selected.
 
 Only rows whose actions are absent from the comparison assignment can supply coverage. Set
 
@@ -46,20 +46,20 @@ $$
 
 The cumulative budget conditions are
 
-$$
-\sum_o m_o U_o^-(i)\le\sum_{h<i}s_h,\qquad
+```math
+\sum_o m_o U_o^-(i)\le\sum_{h\lt i}s_h,\qquad
 \sum_o m_o U_o^+(i)\le\sum_{h\le i}s_h
 \qquad(1\le i\le B).
 \tag{2}
-$$
+```
 
 The greedy value is $H=\sum_{i,a,k}m_{iak}b_i>0$. The effective comparison value, which includes a factor of $r$, is
 
-$$
+```math
 V=\sum_{o\ {\rm ordinary}}m_o\,[b_{d_o}+(1-\beta/\alpha)\ell_o]
 +r\sum_{o\ {\rm common}}m_o\,(b_{d_o}+\ell_o).
 \tag{3}
-$$
+```
 
 **Theorem.** With the supremum over all the data above,
 
@@ -77,7 +77,7 @@ Consider a finite instance with capacities $(n,\lfloor\rho n\rfloor)$. Divide al
 
 Use the two-action coverage reduction on this greedy trajectory and $O$. It gives each comparison action $o$ a coverage singleton $x_o$ such that their sum is the density-scale $f(O)$, meaning $n$ times the normalized value. It sends shared coverage only from greedy actions outside $O$ to comparison actions whose elements remain free after that step. Each row supplies at most $\alpha F_i$ and each column loses at most $\alpha x_o$. Throughout the steps at which a comparison action is feasible, its coverage singleton minus the shared resources received so far is at most its original $f$-marginal. At the step selecting a common action, its remaining coverage is exactly $F_i$, and that common action supplies no resources. The reduction orders common actions first in greedy order, followed by the other comparison actions in reverse order of loss of element availability. A row's sharing equals the loss of the surviving columns' conditional marginals. Their sum telescopes to the change in the row marginal on adjoining all surviving columns. Discard any resource sent at or after a column's cutoff due to label capacity, since it never lowers a feasible comparison. All sharing used below is from steps strictly before the action is selected, its element is occupied, or its label fills. At the cutoff step the action may still be a candidate. [Full coverage reduction, §2.3](https://github.com/puzi12138/k-bp-greedy-ratios/blob/6db7137316a9b3e599d7d724c3c91e6bdfb09e17/proofs/k-bp-fixed-labels.md)
 
-**Ordinary columns.** Write $y_o=g(\{o\})$ on the density scale and $p=x_o+y_o$, and let $d$ be the cutoff step. The coverage remaining at a feasible comparison plus $y_o$ is nonincreasing along the prefix and is bounded by the actual candidate marginal at that step. It is therefore bounded by $b_i$ at step $i$, since the action could also compete at every earlier step. At least $\ell=(p-b_d)_+$ has already been received before the cutoff. The column curvature budget gives $\ell\le\alpha x_o$ and $q p\le b_d$. In the case $p\ge b_d$, the requirements in (2) follow by substituting $b_d+\ell=p$ in the ordinary column formula and by retaining the requirement at the cutoff for later levels. Its effective value satisfies
+**Ordinary columns.** Write $`y_o=g(\{o\})`$ on the density scale and $`p=x_o+y_o`$, and let $`d`$ be the cutoff step. The coverage remaining at a feasible comparison plus $`y_o`$ is nonincreasing along the prefix and is bounded by the actual candidate marginal at that step. It is therefore bounded by $`b_i`$ at step $`i`$, since the action could also compete at every earlier step. At least $`\ell=(p-b_d)_+`$ has already been received before the cutoff. The column curvature budget gives $`\ell\le\alpha x_o`$ and $`q p\le b_d`$. In the case $`p\ge b_d`$, the requirements in (2) follow by substituting $`b_d+\ell=p`$ in the ordinary column formula and by retaining the requirement at the cutoff for later levels. Its effective value satisfies
 
 $$
 b_d+(1-\beta/\alpha)\ell=p-\beta\ell/\alpha\ge r x_o+y_o.
@@ -85,12 +85,12 @@ $$
 
 If $p<b_d$, take $\ell=0$. The price $b_d$ then bounds its effective value and adds no coverage requirement.
 
-**Common columns.** Let $j$ be the selection step, and take $\ell=x_o-F_j$. The column budget gives $F_j\ge q\ell/\alpha$ and $x_o\ge\ell/\alpha$. The common action's $g$ gain at that step is $a_j-F_j$. Curvature implies $g(\{o\})\ge r(a_j-F_j)\ge r(b_j-F_j)$. Consequently the stated initial price satisfies
+**Common columns.** Let $`j`$ be the selection step, and take $`\ell=x_o-F_j`$. The column budget gives $`F_j\ge q\ell/\alpha`$ and $`x_o\ge\ell/\alpha`$. The common action's $`g`$ gain at that step is $`a_j-F_j`$. Curvature implies $`g(\{o\})\ge r(a_j-F_j)\ge r(b_j-F_j)`$. Consequently the stated initial price satisfies
 
-$$
+```math
 r b_j+(1+\beta q/\alpha)\ell
 \le x_o+r(b_j-F_j)\le x_o+g(\{o\}).
-$$
+```
 
 Before step $j$, the requirements in (2) are bounded by the coverage the original rows supplied by that point, since the original coverage remaining plus the $g$ singleton competes at every earlier step and is nonincreasing. By the time this action is selected it has received all of $\ell$. Adding the common actions to the empty assignment in greedy order first and then adding the ordinary columns gives, in densities,
 
@@ -104,9 +104,9 @@ Take one level per original greedy step and mass $1/n$ per action. The budgets f
 
 To place the extracted data in the exact real direction $(1,\rho)$, let $\delta=\rho-\lfloor\rho n\rfloor/n$. Adjoin mass $\delta$ of large-label rows of type $(2,0)$ at the level of that label's last original row. Keep the level order and the same price at this level. These new rows can be placed immediately before its original row, and they need not supply any coverage. The original column cutoff prices and demands remain unchanged, including when a common column occupies the original last row. When the larger label fills first, the enlarged cutoff level is still $u$. The added denominator is at most $\delta H/(\lfloor\rho n\rfloor/n)$, since all original rows of the larger label have price at least its last price. Together with the preceding allowance for $a_i-b_i$, this shows that the original ratio is at least
 
-$$
+```math
 \frac{r}{\mathcal R(1,\rho)\,[1+\delta/(\lfloor\rho n\rfloor/n)]}.
-$$
+```
 
 The factor in brackets tends to one. This proves the lower bound for the limit and also covers integer directions, in which $\delta=0$. The capacity-direction limit agrees with that along any positive integer sequence tending to the same direction after normalization. [Existence and continuity of capacity-direction limits](https://github.com/puzi12138/k-bp-greedy-ratios/blob/6db7137316a9b3e599d7d724c3c91e6bdfb09e17/proofs/k-bp-capacity-proportions.md)
 
@@ -132,19 +132,19 @@ x_o=\ell_o/\alpha,\qquad F_o=q\ell_o/\alpha,\qquad g_o^*=b_j-F_o.
 \tag{5}
 $$
 
-Here $F_o$ is the residual coverage after all assigned shared resources have been covered. Before the designated selection block its required $g$ singleton is $r g_o^*$, so the initial price is $x_o+r g_o^*=v_o$. At selection, its target gain is $F_o+g_o^*=b_j$.
+Here $`F_o`$ is the residual coverage after all assigned shared resources have been covered. Before the designated selection block its required $`g`$ singleton is $`r g_o^*`$, so the initial price is $`x_o+r g_o^*=v_o`$. At selection, its target gain is $`F_o+g_o^*=b_j`$.
 
 ## 4. Common-action complementarity and integer capacities
 
-For each positive-mass type, use $nm+O(1)$ main elements for mass $m$. Their actual per-action values are the price densities divided by $n$. Before each common block insert one trigger action on a separate element with the same greedy label. Fix such a block at level $j$, write $u$ for the number of its chosen main actions and $t\in\{0,1\}$ for whether the trigger has been chosen, and give this block an independent component
+For each positive-mass type, use $`nm+O(1)`$ main elements for mass $`m`$. Their actual per-action values are the price densities divided by $`n`$. Before each common block insert one trigger action on a separate element with the same greedy label. Fix such a block at level $`j`$, write $`u`$ for the number of its chosen main actions and $`t\in\{0,1\}`$ for whether the trigger has been chosen, and give this block an independent component
 
-$$
+```math
 G_{\rm group}(u,t)=
-\frac{g_o^* u+(b_j+\beta g_o^*)t-\beta g_o^*{\bf1}_{u+t>0}}{n}.
+\frac{g_o^* u+(b_j+\beta g_o^*)t-\beta g_o^*{\bf1}_{u+t\gt 0}}{n}.
 \tag{6}
-$$
+```
 
-This is a modular function minus a coverage term, and its marginals increase. A main action has singleton $r g_o^*/n$ and largest marginal $g_o^*/n$. The trigger has singleton $b_j/n$ and largest marginal at most $(b_j+\beta g_o^*)/n$. Since $g_o^*\le b_j$, its singleton is at least $r$ times its largest marginal. Along the specified path no main action of the block is selected before the trigger. Its main actions therefore have the smaller $g$ price before the trigger and the larger one afterwards. Selecting the entire common block for comparison without its trigger incurs only one deduction $\beta g_o^*/n$.
+This is a modular function minus a coverage term, and its marginals increase. A main action has singleton $`r g_o^*/n`$ and largest marginal $`g_o^*/n`$. The trigger has singleton $`b_j/n`$ and largest marginal at most $`(b_j+\beta g_o^*)/n`$. Since $`g_o^*\le b_j`$, its singleton is at least $`r`$ times its largest marginal. Along the specified path no main action of the block is selected before the trigger. Its main actions therefore have the smaller $`g`$ price before the trigger and the larger one afterwards. Selecting the entire common block for comparison without its trigger incurs only one deduction $`\beta g_o^*/n`$.
 
 Use a separate function $(\sum v-\beta\max v)/r$ on all ordinary comparison actions, with $v=y_o/n$ for each clone and $v=0$ elsewhere. Its marginals increase and its actual curvature is at most $\beta$. Because the specified path selects no ordinary comparison action, its contribution to each ordinary candidate marginal is $y_o/n$. On the comparison assignment, it incurs only one deduction $\beta\max v/r$. Both constructions are defined on the full legal domain.
 
@@ -164,11 +164,11 @@ The sum of actual greedy gains tends to $H$. All comparison coverage is disjoint
 
 Suppose both labels have room before each of the first $\lceil C/2\rceil$ greedy steps, where $C$ is the sum of the two capacities. A feasible comparison has at most $2\lceil C/2\rceil$ actions. The equal-capacity prefix argument uses only these two properties, so it gives the bound $r/M$ with
 
-$$
+```math
 w(\theta)=(1-\theta/2)^\alpha,\quad
 I(\theta)=\int_0^\theta w(x)\,dx,\quad
 Q(\theta)=(1-\theta)w(\theta),\quad
 M=\max_{0\le\theta\le1}\frac{2-\beta I(\theta)}{I(\theta)+Q(\theta)}.
-$$
+```
 
 In the strictly positive-tail region $r/q>M$, the result for fixed proportions gives $\gamma(1,\rho)<r/M$ for every $\rho>1$. Consequently any sequence of trajectories approaching this directional infimum eventually fills the smaller label before the half-capacity step. The larger label alone has capacity at least $\lceil C/2\rceil$. Formula (4) retains both orders for its universal bound, while extremizing sequences in this curvature region use the smaller-label-first case. [Equal-capacity prefix proof and strict unequal-capacity construction](https://github.com/puzi12138/k-bp-greedy-ratios/blob/6db7137316a9b3e599d7d724c3c91e6bdfb09e17/proofs/k-bp-capacity-proportions.md)

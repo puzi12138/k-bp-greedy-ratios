@@ -20,7 +20,7 @@ python -B price_grid_lp.py --rho 2 --first-label 1 --cutoff 8 --prices 1 .9 .9 .
 | Command file | What it checks / 复核内容 |
 |---|---|
 | `verify_price_profile.py` | Rebuilds integer instances from price levels, tests triggers and shared coverage in tied levels, and replays greedy. / 从价格档重建整数实例，核对触发动作、同价档共享及贪心轨迹。 |
-| `verify_small_ratio_stationary.py` | Uses rational inequalities and integer powers to certify the scalar formula throughout $1<\rho\le1.103$ at $(0.9,0.2)$, enclose its values at $1.05$ and $1.10$, and bracket the first zero of the construction's frozen budget in $(1.103,1.104)$. / 用有理数和整数幂比较认证整段简式，给出 $1.05$、$1.10$ 两个比例的数值括区，并验证匹配构造的冻结预算首次归零的区间。 |
+| `verify_small_ratio_stationary.py` | Uses rational inequalities and integer powers to certify the scalar formula throughout $`1\lt \rho\le1.103`$ at $`(0.9,0.2)`$, enclose its values at $`1.05`$ and $`1.10`$, and bracket the first zero of the construction's frozen budget in $`(1.103,1.104)`$. / 用有理数和整数幂比较认证整段简式，给出 $`1.05`$、$`1.10`$ 两个比例的数值括区，并验证匹配构造的冻结预算首次归零的区间。 |
 | `verify_near_equal_slope.py` | Evaluates the right derivative and checks it by quadrature and finite differences of a constructed family. / 求右导数，并用数值积分和紧例差商对照。 |
 | `verify_large_ratio_threshold.py` | Certifies the sufficient inequalities for every real $\rho\ge85$ at $(0.9,0.2)$ using rational bounds, then evaluates the roots numerically. / 先用有理数界认证大比例适用区间，再数值求根。 |
 | `verify_mixed_example.py` | Verifies the rational separation between a mixed construction and the optimized restricted construction at $\rho=21/20$. / 复核混合构造与受限构造族的有理数严格分离。 |

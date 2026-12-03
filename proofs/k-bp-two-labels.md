@@ -8,7 +8,7 @@ With two labels and a separate capacity for each, greedy admits a strictly stron
 
 ## Model and theorem
 
-An action $o=(e,i)$ assigns label $i\in\{1,2\}$ to element $e$ of a finite ground set. A legal assignment uses each element at most once. The objective $h=f+g$ is defined on all legal assignments. Both components are normalized and monotone. The component $f$ is bisubmodular, with diminishing marginals under extension of a legal assignment. The component $g$ has increasing marginals under such extensions. Write $f_o,g_o$ for singleton gains and $\Delta_o f(X),\Delta_o g(X)$ for gains on adding $o$ to a legal background $X$. The full-domain curvatures are
+An action $`o=(e,i)`$ assigns label $`i\in\{1,2\}`$ to element $`e`$ of a finite ground set. A legal assignment uses each element at most once. The objective $`h=f+g`$ is defined on all legal assignments. Both components are normalized and monotone. The component $`f`$ is bisubmodular, with diminishing marginals under extension of a legal assignment. The component $`g`$ has increasing marginals under such extensions. Write $`f_o,g_o`$ for singleton gains and $`\Delta_o f(X),\Delta_o g(X)`$ for gains on adding $`o`$ to a legal background $`X`$. The full-domain curvatures are
 
 $$
 \alpha=1-\min_{X,o:\ f_o>0}\frac{\Delta_o f(X)}{f_o},
@@ -35,21 +35,21 @@ Feasibility imposes positive integer capacities $C_1,C_2$ on the two labels. At 
 
 For $0\le\theta\le1$, define
 
-$$
+```math
 w(\theta)=(1-\theta/2)^\alpha,\qquad
 I(\theta)=\int_0^\theta w(x)\,dx
 =\frac{2[1-(1-\theta/2)^{1+\alpha}]}{1+\alpha},
 \qquad
 J(\theta)=I(\theta)+(1-\theta)w(\theta).
-$$
+```
 
 Set
 
-$$
+```math
 M=\max_{0\le\theta\le1}\frac{2-\beta I(\theta)}{J(\theta)},\qquad
 P=B-\frac{B-M}{1+(r/q-M)_+},
 \qquad (x)_+=\max\{x,0\}.
-$$
+```
 
 **Theorem.** One has $2<M<B$ and
 
@@ -65,9 +65,9 @@ When $r/q\le M$, the exact ratio is $r/M$. This includes every $0\le\beta<\alpha
 
 Let $S_t$ be the first $t$ greedy actions, with value $H_t=h(S_t)$ and step gain $a_t=H_t-H_{t-1}$. Let $H$ be the final value and let $O$ be an optimal assignment. We can assume both labels fill. If the ground set is smaller than $C_1+C_2$, add enough elements whose actions have zero gain on either label. Evaluate each component by restricting the assignment to the original ground set. The optimum and curvatures are preserved. Any original greedy run extends to a greedy run on the enlarged ground set by keeping its tie choices and then filling with zero-gain actions.
 
-Rename labels so that label $1$ fills first, at step $m$. Let $j=m-C_1$ be the number of label-$2$ actions at that time. The remaining $d=C_2-j$ steps use label $2$, and their total gain is $T=H-H_m$.
+Rename labels so that label $`1`$ fills first, at step $`m`$. Let $`j=m-C_1`$ be the number of label-$`2`$ actions at that time. The remaining $`d=C_2-j`$ steps use label $`2`$, and their total gain is $`T=H-H_m`$.
 
-Starting with $E_0=O$, maintain a feasible assignment $E_t$ containing $S_t$. If the next greedy action is already in $E_{t-1}$, retain it. Otherwise delete any action on the same element, delete an action outside the prefix from the target label if that label is still full, and insert the greedy action. The first $m$ steps require at most two deletions each. In the remaining steps all label-$1$ slots of $E_{t-1}$ are occupied by the prefix. A same-element conflict on label $1$ is therefore impossible, and a copy of the proposed action on label $2$ would be retained. Hence each remaining step requires at most one deletion.
+Starting with $`E_0=O`$, maintain a feasible assignment $`E_t`$ containing $`S_t`$. If the next greedy action is already in $`E_{t-1}`$, retain it. Otherwise delete any action on the same element, delete an action outside the prefix from the target label if that label is still full, and insert the greedy action. The first $`m`$ steps require at most two deletions each. In the remaining steps all label-$`1`$ slots of $`E_{t-1}`$ are occupied by the prefix. A same-element conflict on label $`1`$ is therefore impossible, and a copy of the proposed action on label $`2`$ would be retained. Hence each remaining step requires at most one deletion.
 
 Charge each action of $O$ at its deletion or at the step when greedy selects it while it is still retained. A deleted action that greedy later inserts keeps its original charge. All inserted actions are protected by the prefix. The exchange ends at the final greedy assignment because the prefix fills both labels. Thus each action of $O$ is charged exactly once. Each charged action is individually feasible at the greedy prefix when charged. Let $X,Y$ be the sums of the charged $f,g$ marginals over all actions of $O$. Since there are at most two charges per step in the first part and one per step in the second,
 
@@ -93,7 +93,7 @@ r[h(O)-h(K)]\le (r/q)T.
 \tag{3}
 $$
 
-For $t<m$, let $K_t$ be the actions of $K$ whose elements have yet to occur in $S_t$. At $m$, at most $C_1$ label-$1$ actions and $j$ label-$2$ actions of $K$ remain on unassigned elements, by the choice of $D$. Hence $|K_m|\le m$. Each step can remove at most one element from this set, so $|K_t|\le 2m-t$. Each member of $K_t$ is individually feasible at the next step because both labels are still open.
+For $`t\lt m`$, let $`K_t`$ be the actions of $`K`$ whose elements have yet to occur in $`S_t`$. At $`m`$, at most $`C_1`$ label-$`1`$ actions and $`j`$ label-$`2`$ actions of $`K`$ remain on unassigned elements, by the choice of $`D`$. Hence $`|K_m|\le m`$. Each step can remove at most one element from this set, so $`|K_t|\le 2m-t`$. Each member of $`K_t`$ is individually feasible at the next step because both labels are still open.
 
 Put $A=rh(K)$ and $F=f(K)$. Consider the legal assignment $Z_t=S_t\cup K_t$. It may exceed a label capacity, which is permitted for evaluating the components. Charge each action of $K$ just before greedy selects its element, or temporarily at time $t$ if it lies in $K_t$. Denote the resulting $f,g$ charges by $X_t,Y_t$. Each completed step accounts for at most one charge. Both labels were feasible at that step, so
 
@@ -110,19 +110,19 @@ $$
 
 If $F_{\rm ins,t}$ is the total greedy $f$ gain of the insertions through $t$, the deletion charges, retention gains and temporary charges therefore give $F\le X_t+\alpha F_{\rm ins,t}\le X_t+\alpha H_t$. The singleton bounds give $qF\le X_t$ and $r g(K)\le Y_t$. Using $rF=F-\beta F=qF+bF$ yields
 
-$$
+```math
 A\le H_t+(2m-t)a_{t+1}+\min\{\alpha H_t-\beta F,\ bF\},
-\qquad 0\le t<m.
+\qquad 0\le t\lt m.
 \tag{4}
-$$
+```
 
 ## 3. A bound for every finite prefix
 
 We show that $A\le M H_m$. If $A=0$ this is immediate. Otherwise let $\mu=F/A$, $y_t=H_t/A$, and
 
-$$
+```math
 R_\mu(y)=1-y-\min\{\alpha y-\beta\mu,\ b\mu\}.
-$$
+```
 
 Equation (4) gives $y_{t+1}\ge y_t+R_\mu(y_t)/(2m-t)$. Compare it with the solution $y(s)$ of $dy/ds=R_\mu(y)$ starting at $y(0)=0$. Use $s=-\log(1-x/2)$ with $0\le x\le1$. The function $R_\mu$ is continuous, positive at $0$, and has slope $-(1+\alpha)$ for $y<\mu$ and $-1$ for $y>\mu$. Its solution increases toward the unique equilibrium. Along this solution, $R_\mu(y(s+v))\le e^{-v}R_\mu(y(s))$ for $v\ge0$, by the two slopes.
 
@@ -152,10 +152,10 @@ Integrating $y'(s)+cy(s)\ge1$ from zero yields $y(\log2)\ge(1-2^{-c})/c$. Each $
 
 For $H>0$ set $\tau=T/H$. By (2) and (5),
 
-$$
+```math
 \frac{r h(O)}H\le
 \min\{B-\tau,\ M+(r/q-M)\tau\}.
-$$
+```
 
 If $r/q\le M$, the right side is at most $M$. Otherwise the two lines meet at $\tau=(B-M)/(1+r/q-M)\in(0,1)$, where the smaller of the two is maximized and equals $P$. Since $P<B$, these give the strict improvement in (1). Equation (2) handles $H=0$, which forces $h(O)=0$.
 
@@ -181,9 +181,9 @@ The marginal of an action of weight $v$ at current maximum $z$ is $[v-\beta(v-z)
 
 All good actions start with $h$ gain $1$. Before any good action is chosen, its $g$ gain stays at its singleton value. At the start of step $i\le p$, assuming greedy has chosen the first $i-1$ bad actions, each remaining good action has gain
 
-$$
-1-\sum_{j<i}\frac{\alpha l_j}{2n-j}=l_i.
-$$
+```math
+1-\sum_{j\lt i}\frac{\alpha l_j}{2n-j}=l_i.
+```
 
 The bad action $(u_i,1)$ has gain $l_i+\varepsilon$, which also exceeds the gains of later bad actions, since $l_i$ strictly decreases through this part. After step $p$, all remaining bad actions have gain $l_{p+1}+\varepsilon$, while the good actions have gain at most $l_{p+1}$. These bad actions fill label $1$. The remaining feasible actions then have zero gain.
 
@@ -191,18 +191,18 @@ The all-good assignment is optimal. Any feasible assignment can be extended to f
 
 Let $I_p=\sum_{i=1}^p l_i$. The good actions' total singleton coverage value is $I_p$, because the shared weights from bad action $i$ have total $\alpha l_i$. Their total $g$ weight is $2n-I_p$ and their largest weight is $1$. The finite values are
 
-$$
+```math
 H=I_p+(n-p)l_{p+1}+n\varepsilon,\qquad
 r\,\mathrm{OPT}=2n-\beta(I_p+1).
 \tag{6}
-$$
+```
 
 Let $n\to\infty$ with $p/n\to\theta$ and $\varepsilon\to0$. Taking logarithms of the product for $l_i$ gives
 
-$$
-\log l_i=-\alpha\sum_{j<i}\frac1{2n-j}+O(1/n)
+```math
+\log l_i=-\alpha\sum_{j\lt i}\frac1{2n-j}+O(1/n)
 =\alpha\log\left(1-\frac{i-1}{2n}\right)+O(1/n)
-$$
+```
 
 uniformly for $i\le n$, extending the recurrence as needed. The first error comes from summing the quadratic remainders in $\log(1-z)$, and the second from the integral estimate for the sum. Thus $I_p/n\to I(\theta)$ and $H/n\to J(\theta)$. For $\theta=0$ or $1$, take $p=1$ or $p=n-1$ respectively to preserve the actual curvatures. Choosing a maximizer in the definition of $M$ proves $\Gamma_2\le r/M$. This completes (1).
 
@@ -255,7 +255,7 @@ $$
 \tag{7}
 $$
 
-A second version combines this construction with Section 4. Keep the first $p$ bad actions of the coverage construction and all its original good actions. Each later bad action $(u_i,1)$ shares a new resource of weight $\alpha l_{p+1}$ with a distinct new element's label-$2$ action. Their private weights are $q l_{p+1}+\varepsilon$ and $q l_{p+1}$, respectively. The new element's other label has zero gain, and the new actions have zero weight in $g$. Set capacities to $(n,2n-p)$. Greedy still chooses the same first $n$ actions up to ties within the last layer, since each new action has gain at most $l_{p+1}$. After label $1$ fills, the $n-p$ new label-$2$ actions give positive gains $q l_{p+1}$ each. The comparison assignment can include all original good actions and all these new label-$2$ actions. The original witnesses for both curvatures still apply, and the new pairs obey the same curvature bounds.
+A second version combines this construction with Section 4. Keep the first $`p`$ bad actions of the coverage construction and all its original good actions. Each later bad action $`(u_i,1)`$ shares a new resource of weight $`\alpha l_{p+1}`$ with a distinct new element's label-$`2`$ action. Their private weights are $`q l_{p+1}+\varepsilon`$ and $`q l_{p+1}`$, respectively. The new element's other label has zero gain, and the new actions have zero weight in $`g`$. Set capacities to $`(n,2n-p)`$. Greedy still chooses the same first $`n`$ actions up to ties within the last layer, since each new action has gain at most $`l_{p+1}`$. After label $`1`$ fills, the $`n-p`$ new label-$`2`$ actions give positive gains $`q l_{p+1}`$ each. The comparison assignment can include all original good actions and all these new label-$`2`$ actions. The original witnesses for both curvatures still apply, and the new pairs obey the same curvature bounds.
 
 Thus the greedy value is $I_p+(1+q)(n-p)l_{p+1}+n\varepsilon$. The comparison value equals the all-good value in (6) plus $(n-p)l_{p+1}$. Writing $Q(\theta)=(1-\theta)w(\theta)$, the same limit as before gives, for every $0\le\theta\le1$,
 

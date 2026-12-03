@@ -80,8 +80,7 @@ A_j\le\sum_{k\ne j}v_k\quad(1\le j\le N).
 
 ```math
 \sum_{t\ge i}A_t^{\mathrm{row}}+\sum_{t\ge k}E_t
-\ \le\
-\sum_{j:D_j\ge k}u_j+\sum_{j:i\le D_j\lt k}z_j .
+\ \le\ \sum_{j:D_j\ge k}u_j+\sum_{j:i\le D_j\lt k}z_j .
 \tag{H7}
 ```
 

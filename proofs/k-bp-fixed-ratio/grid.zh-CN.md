@@ -2,16 +2,16 @@
 
 [完整结论](fixed-ratio.zh-CN.md) · [English](grid.md) · [固定不等标签容量比例的精确价格变分式](prices.zh-CN.md)
 
-固定 $0\le\beta<\alpha<1$ 和正容量方向 $p=(p_1,p_2)$，例如 $(1,\rho)$。沿用 $q=1-\alpha$、$r=1-\beta$ 及上一节的价格变分。记 $\mathcal R=\mathcal R(p)$ 为有效比较值 $V$ 与贪心值 $H$ 之比的上确界，因此 $\gamma(p)=r/\mathcal R$。设 $U=2+\alpha-\beta$、$p_{\min}=\min_j p_j$、$P=p_1+p_2$。通用交换界给出 $\mathcal R\le U$。
+固定 $`0\le\beta\lt \alpha\lt 1`$ 和正容量方向 $`p=(p_1,p_2)`$，例如 $`(1,\rho)`$。沿用 $`q=1-\alpha`$、$`r=1-\beta`$ 及上一节的价格变分。记 $`\mathcal R=\mathcal R(p)`$ 为有效比较值 $`V`$ 与贪心值 $`H`$ 之比的上确界，因此 $`\gamma(p)=r/\mathcal R`$。设 $`U=2+\alpha-\beta`$、$`p_{\min}=\min_j p_j`$、$`P=p_1+p_2`$。通用交换界给出 $`\mathcal R\le U`$。
 
-选择 $0<\eta<\min\{1,p_{\min}/2\}$，定义
+选择 $`0\lt \eta\lt \min\{1,p_{\min}/2\}`$，定义
 
-$$
+```math
 L=\left\lceil
 \frac{\log\!\bigl((r+U)/(q\eta^2)\bigr)}{\log(1+\eta)}
 \right\rceil,\qquad
 A(\eta)=(1+2\eta/p_{\min})(1+(1+P)\eta).
-$$
+```
 
 只允许价格取 $\eta,\eta(1+\eta),\ldots,\eta(1+\eta)^L$，并允许首个标签满载时将同一价格分成两个相邻档。记该问题的最大值为 $\mathcal R_\eta$。至多求解 $2(L+1)$ 个线性规划即可确定此值，所得认证区间为
 
@@ -47,7 +47,7 @@ $$
 
 第一个不等式用到标签 $j$ 的全部 $p_j-\delta_j$ 单位保留质量均不低于该标签的末块价格。
 
-利用上节的损失参数，可把这些显式数据重新写回价格变分，且有效比较值不下降。设某普通列当前单点和为 $x+y$，截止价为 $b_d$。取 $\ell=(x+y-b_d)_+$，再用 $\ell/\alpha$ 和 $b_d-q\ell/\alpha$ 作为新的覆盖权和互补权。若 $x+y\ge b_d$，新列单点和不变。在每个较早边界，已有的共享权足以将旧报价压到当时的价格。若 $x+y<b_d$，新报价 $b_d$ 不需要共享。由列曲率，新有效值至少为旧 $r x+y$。对共同列，设其保留损失为 $\ell=x-F$，其中 $F$ 是选中时保留的覆盖边际，$b=F+g$ 为选择价。将覆盖单点改为 $\ell/\alpha$，互补选择收益改为 $b-q\ell/\alpha$。旧 $F$ 至少为 $q\ell/\alpha$。新选择前报价降低 $\beta(F-q\ell/\alpha)$，选择价和有效值 $r(b+\ell)$ 保持。两类列的累计需求因此都可由旧边权见证。
+利用上节的损失参数，可把这些显式数据重新写回价格变分，且有效比较值不下降。设某普通列当前单点和为 $`x+y`$，截止价为 $`b_d`$。取 $`\ell=(x+y-b_d)_+`$，再用 $`\ell/\alpha`$ 和 $`b_d-q\ell/\alpha`$ 作为新的覆盖权和互补权。若 $`x+y\ge b_d`$，新列单点和不变。在每个较早边界，已有的共享权足以将旧报价压到当时的价格。若 $`x+y\lt b_d`$，新报价 $`b_d`$ 不需要共享。由列曲率，新有效值至少为旧 $`r x+y`$。对共同列，设其保留损失为 $`\ell=x-F`$，其中 $`F`$ 是选中时保留的覆盖边际，$`b=F+g`$ 为选择价。将覆盖单点改为 $`\ell/\alpha`$，互补选择收益改为 $`b-q\ell/\alpha`$。旧 $`F`$ 至少为 $`q\ell/\alpha`$。新选择前报价降低 $`\beta(F-q\ell/\alpha)`$，选择价和有效值 $`r(b+\ell)`$ 保持。两类列的累计需求因此都可由旧边权见证。
 
 补位所得比值至少为 $R_0/(1+2/(T p_{\min}))$。通用交换界还给出 $V'\le U(H'+H_{\rm add})$。合并两边的界得到
 
@@ -60,19 +60,19 @@ $$
 
 ## 向上舍入并合并同价档
 
-各价格向上舍入至网格，$0\le b_i\le\eta$ 时取 $\widehat b_i=\eta$。令 $\Delta_i=\widehat b_i-b_i$。每步最多增加 $\eta+\eta b_i$，故在 $H=1$ 的归一化下，
+各价格向上舍入至网格，$`0\le b_i\le\eta`$ 时取 $`\widehat b_i=\eta`$。令 $`\Delta_i=\widehat b_i-b_i`$。每步最多增加 $`\eta+\eta b_i`$，故在 $`H=1`$ 的归一化下，
 
 $$
 \sum_i m_i\Delta_i\le(1+P)\eta.
 $$
 
-对普通列，取新损失 $\widehat\ell_o=(\ell_o-\Delta_{d_o})_+$。当 $\ell_o\ge\Delta_{d_o}$，初始报价 $\widehat b_{d_o}+\widehat\ell_o$ 不变，较早贪心价格均不降。当 $\ell_o<\Delta_{d_o}$，新报价为 $\widehat b_{d_o}$，完全无需共享。各边界的新需求均不增加，有效值的增量为
+对普通列，取新损失 $`\widehat\ell_o=(\ell_o-\Delta_{d_o})_+`$。当 $`\ell_o\ge\Delta_{d_o}`$，初始报价 $`\widehat b_{d_o}+\widehat\ell_o`$ 不变，较早贪心价格均不降。当 $`\ell_o\lt \Delta_{d_o}`$，新报价为 $`\widehat b_{d_o}`$，完全无需共享。各边界的新需求均不增加，有效值的增量为
 
-$$
+```math
 \Delta_{d_o}-(1-\beta/\alpha)\min\{\ell_o,\Delta_{d_o}\}\ge0.
-$$
+```
 
-对档 $j$ 的共同列，同取 $\widehat\ell_j=(\ell_j-\Delta_j)_+$。若 $\ell_j\ge\Delta_j$，选择前报价改变量为 $[r-(1+\beta q/\alpha)]\Delta_j\le0$；否则新报价为 $r\widehat b_j$，无需共享。其选中所需的强制损失也不增，有效值增加 $r[\Delta_j-\min\{\ell_j,\Delta_j\}]\ge0$。两类列的新损失都不增，价格均不降，故曲率限制保持。每个非共同行的供给预算也不减。于是向上舍入保留可行性，比值下降的因子至多为 $1+(1+P)\eta$。
+对档 $`j`$ 的共同列，同取 $`\widehat\ell_j=(\ell_j-\Delta_j)_+`$。若 $`\ell_j\ge\Delta_j`$，选择前报价改变量为 $`[r-(1+\beta q/\alpha)]\Delta_j\le0`$；否则新报价为 $`r\widehat b_j`$，无需共享。其选中所需的强制损失也不增，有效值增加 $`r[\Delta_j-\min\{\ell_j,\Delta_j\}]\ge0`$。两类列的新损失都不增，价格均不降，故曲率限制保持。每个非共同行的供给预算也不减。于是向上舍入保留可行性，比值下降的因子至多为 $`1+(1+P)\eta`$。
 
 相邻同价块合成一个价格档。若这档跨过首次满载，则在该满载处拆成两个同价档。每档按贪心标签及比较分配是否在同元素用同标签、异标签或无动作分组，故最多六种贪心类型。每类质量相加，损失取质量加权平均。普通列的截止价由元素所在档或更早满载标签决定，合并后保持。普通列的需求在同档是常数，即使在同档内截止，也只是冻结在同一个量。这样的需求对损失量凸。
 
@@ -98,6 +98,6 @@ $$
 \frac1{P b_{\max}}\le\lambda\le\frac1{P b_{\min}},
 $$
 
-其中 $b_{\min}=\eta$、$b_{\max}=\eta(1+\eta)^L$。特别地，$\lambda>0$，所以从规划解除以 $\lambda$ 可以恢复原容量的质量和损失总量。每个规划有 $O((L+2)^2)$ 个变量和约束。它们的精确最优值的最大值就是 $\mathcal R_\eta$。
+其中 $`b_{\min}=\eta`$、$`b_{\max}=\eta(1+\eta)^L`$。特别地，$`\lambda\gt 0`$，所以从规划解除以 $`\lambda`$ 可以恢复原容量的质量和损失总量。每个规划有 $`O((L+2)^2)`$ 个变量和约束。它们的精确最优值的最大值就是 $`\mathcal R_\eta`$。
 
 由 $\mathcal R_\eta\ge2/A(\eta)$，所示区间的宽度至多为 $r[A(\eta)-1]/2$。再用 $A(\eta)-1=O_p(\eta)$ 和 $L=O_{p,\alpha,\beta}(\eta^{-1}\log(1/\eta))$，即得所述误差阶。若参数与 $\eta$ 取有理数，网格和线性规划数据也是有理数，可用精确的原始与对偶最优值认证区间端点。单个经验证的有理原始可行点可用其所达比值给出 $\gamma(p)$ 的上界。下界需要精确网格最大值或对它的经验证上界。

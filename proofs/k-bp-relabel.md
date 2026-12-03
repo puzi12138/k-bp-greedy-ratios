@@ -6,12 +6,12 @@ In a total-capacity K-BP instance, fixing a label early can lose value when othe
 
 Two assignments are compatible if they agree on all elements both assign. Let $\mathcal X_j$ consist of backgrounds of size at most $K-1$ that leave $e_j$ unassigned and are compatible with $S_{j-1}$. A background may omit previously selected elements. Define
 
-$$
+```math
 d_j=\max_{x\in\mathcal X_j,\,i\in[k]}
   \left(\Delta_{e_j,i}h(x)-\Delta_{e_j,\ell_j}h(x)\right),
 \qquad E=\sum_{j=1}^{K-1}d_j,\qquad
 \rho_K=\frac rK\sum_{t=0}^{K-1}(1-b/K)^t.
-$$
+```
 
 **Claim.** If $\mathrm{OPT}$ is the maximum feasible value, then $H\ge\rho_K(\mathrm{OPT}-E)$. In particular $H/\rho_K+E$ is an upper bound on the optimum. The loss is nonnegative because $i=\ell_j$ is available in the maximum. Any certified upper bounds on the $d_j$ can replace their exact values. For a general oracle, finding the exact maximum may require enumerating many backgrounds.
 
@@ -19,7 +19,7 @@ $$
 
 Fix an optimal assignment $O$ and a prefix length $t<K$. In the order $j=1,\ldots,t$, change the label on $e_j$ to $\ell_j$ whenever $O$ assigns that element. At each change, removing this element leaves a background in $\mathcal X_j$. Thus the resulting $R_t$ has the same support as $O$, is compatible with $S_t$, and has value at least $\mathrm{OPT}-E$.
 
-Let $M=\{j\le t:e_j\in\operatorname{supp}(O)\}$, $B=[t]\setminus M$ and $D=R_t\setminus S_t$, treating assignments as sets of labeled actions. Write $F_j$ and $G_j$ for the $f$ and $g$ contributions to $a_j$. Set
+Let $`M=\{j\le t:e_j\in\mathop{\mathrm{supp}}\nolimits(O)\}`$, $`B=[t]\setminus M`$ and $`D=R_t\setminus S_t`$, treating assignments as sets of labeled actions. Write $`F_j`$ and $`G_j`$ for the $`f`$ and $`g`$ contributions to $`a_j`$. Set
 
 $$
 X=\sum_{j\in M}F_j+\sum_{o\in D}\Delta_o f(S_t),\qquad

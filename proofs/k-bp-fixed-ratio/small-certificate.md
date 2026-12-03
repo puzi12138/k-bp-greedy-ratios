@@ -14,14 +14,14 @@ $$
 
 Thus both roots strictly increase on their positive domains, and $\kappa_R/v_R$ increases where both roots are positive. Also $\alpha R/Q_R$ strictly decreases, so $n(R)$ increases. The identity $n(M)=0$ was established in the local scalar analysis. The following bounds hold at $R_-=12/5$ and $R_+=1227/500$.
 
-$$
-n(R_-)<0<n(R_+),\qquad
-\frac{n(R_+)}{1-v_{R_+}}>\frac{104}{1000},\qquad
-\frac{78}{100}<\frac{\kappa_{R_-}}{v_{R_-}}
-\le\frac{\kappa_{R_+}}{v_{R_+}}<\frac{80}{100},
+```math
+n(R_-)\lt 0\lt n(R_+),\qquad
+\frac{n(R_+)}{1-v_{R_+}}\gt \frac{104}{1000},\qquad
+\frac{78}{100}\lt \frac{\kappa_{R_-}}{v_{R_-}}
+\le\frac{\kappa_{R_+}}{v_{R_+}}\lt \frac{80}{100},
 \qquad
-\frac{727}{1000}<v_{R_-}^{\alpha}\le v_{R_+}^{\alpha}<\frac{739}{1000}.
-$$
+\frac{727}{1000}\lt v_{R_-}^{\alpha}\le v_{R_+}^{\alpha}\lt \frac{739}{1000}.
+```
 
 All comparisons here are rational tests on positive powers. For example, a positive rational $A$ has $A^{10/19}$ between adjacent rational grid points $i/10^{30}$ and $(i+1)/10^{30}$ when $(i/10^{30})^{19}\le A^{10}<((i+1)/10^{30})^{19}$. The same test with exponents $9$ and $10$ encloses $A^{9/10}$. The verification program implements these comparisons using integers and performs the endpoint arithmetic on fractions.
 

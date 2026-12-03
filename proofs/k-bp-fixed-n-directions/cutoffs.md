@@ -2,7 +2,7 @@
 
 [Main theorem](capacity-directions.md) · [简体中文](cutoffs.zh-CN.md)
 
-Let $p_a>0$ be the capacity mass on label $a$, where $1\le a\le N$. Take prices $b_1\ge\cdots\ge b_B\ge0$ and a declared cutoff $D_a\in\{1,\ldots,B\}$ for each label. A greedy row of type $(a,k)$ on level $i$ has mass $m_{iak}\ge0$ and is allowed if $i\le D_a$. Here $k$ is the comparison label of the same element, with $k=0$ for an element outside the comparison. The row masses on label $a$ sum to $p_a$. An ordinary comparison column of label $k$ has deadline $d=\min(i,D_k)$ if attached to a row at level $i$, and $d=D_k$ if independent. A common column corresponds to a row of type $(a,a)$ and has deadline $i$ at its own level $i$.
+Let $`p_a\gt 0`$ be the capacity mass on label $`a`$, where $`1\le a\le N`$. Take prices $`b_1\ge\cdots\ge b_B\ge0`$ and a declared cutoff $`D_a\in\{1,\ldots,B\}`$ for each label. A greedy row of type $`(a,k)`$ on level $`i`$ has mass $`m_{iak}\ge0`$ and is allowed if $`i\le D_a`$. Here $`k`$ is the comparison label of the same element, with $`k=0`$ for an element outside the comparison. The row masses on label $`a`$ sum to $`p_a`$. An ordinary comparison column of label $`k`$ has deadline $`d=\min(i,D_k)`$ if attached to a row at level $`i`$, and $`d=D_k`$ if independent. A common column corresponds to a row of type $`(a,a)`$ and has deadline $`i`$ at its own level $`i`$.
 
 For an ordinary column with loss $\ell$, the required shared coverage per unit mass at either boundary of level $h$ is
 
@@ -32,9 +32,9 @@ $$
 
 If $\ell\ge\Delta$, the initial quote $b_d+\ell$ is preserved. Since $d'\le d$, the bound against which it is compared at each level increases weakly. If $\ell<\Delta$, the new initial quote is $b_{d'}$ and the new demand is zero. In both cases the loss bound remains valid and the demand does not increase at any level. The ordinary effective comparison increment per unit mass is
 
-$$
+```math
 \Delta-(1-\beta/\alpha)\min\{\ell,\Delta\}\ge0.
-$$
+```
 
 The common columns, supplies, and greedy gain are unaffected. The relaxed deadline branches therefore have the same maximum as the branches using the actual last occupied levels.
 
@@ -42,8 +42,8 @@ Consider now a positive geometric grid $b_i=\eta(1+\eta)^{B-i}$. In an assignmen
 
 The grid can include empty levels. Before a subsequent occupied level, every current demand is at most its demand at the start of that occupied level, and the accumulated supply is the same. After the last occupied level, all deadlines have passed and all demands are frozen. Thus empty levels preserve feasibility when the cutoffs are carried along with the occupied levels. To compute the grid optimum, it suffices to enumerate
 
-$$
+```math
 D\in\{1,\ldots,B\}^N,\qquad \max_a D_a=B.
-$$
+```
 
 There are $B^N-(B-1)^N\le N B^{N-1}$ branches. For fixed $D$, the row and comparison capacities and the positive-part budgets are linear after using the loss totals $z_o=m_o\ell_o$. Dividing mass and loss totals by the greedy gain and introducing its positive reciprocal gives a linear objective and linear constraints. There are $O(N^2B^2)$ variables and constraints per branch, since each pair of a column and a level contributes at most two positive parts. The grid optimum is the maximum of these linear programs. Labels of equal capacity can be permuted to put their cutoffs in increasing order. For equal capacities on all $N$ labels, this leaves $\binom{B+N-2}{N-1}$ branches.
